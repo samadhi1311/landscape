@@ -1,0 +1,23 @@
+{
+  "name": "@hyperreal/example-vanilla",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "echo \"no tests\""
+  },
+  "dependencies": {
+    "@hyperreal/landscape-core": "workspace:*",
+    "@hyperreal/landscape-schema": "workspace:*",
+    "valibot": "1.4.2"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.2.1"
+  }
+}

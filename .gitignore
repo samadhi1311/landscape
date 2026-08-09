@@ -1,0 +1,19 @@
+**/node_modules/
+dist
+.turbo
+*.log
+.DS_Store
+coverage
+*.tsbuildinfo
+
+# Agents
+**/.impeccable/
+**/.docs/
+
+# pnpm
+**/.pnpm-store/
+
+# IDEs
+**/.vscode/
+**/.idea/
+**/.cursor/

@@ -1,0 +1,51 @@
+import cors from "cors";
+import express from "express";
+
+interface StoredEvent {
+  id: string;
+  name: string;
+  properties: Record<string, unknown>;
+  timestamp: number;
+  sessionId: string;
+  visitorId: string;
+  userId?: string;
+  schemaVersion?: string;
+}
+
+const app = express();
+const port = Number(process.env.PORT ?? 4000);
+const events: StoredEvent[] = [];
+
+app.use(cors());
+app.use(express.json({ limit: "1mb" }));
+
+app.get("/health", (_req, res) => {
+  res.json({ ok: true });
+});
+
+app.post("/events", (req, res) => {
+  const batch = Array.isArray(req.body?.events) ? (req.body.events as StoredEvent[]) : [];
+  for (const event of batch) {
+    events.push(event);
+    console.log(`[ingest] ${event.name}`, {
+      id: event.id,
+      sessionId: event.sessionId,
+      visitorId: event.visitorId,
+      properties: event.properties,
+    });
+  }
+  res.status(202).json({ accepted: batch.length, total: events.length });
+});
+
+app.get("/events", (_req, res) => {
+  res.json({ events, total: events.length });
+});
+
+app.delete("/events", (_req, res) => {
+  events.length = 0;
+  res.json({ cleared: true });
+});
+
+app.listen(port, () => {
+  console.log(`Landscape example server listening on http://localhost:${port}`);
+});

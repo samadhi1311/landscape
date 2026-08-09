@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landscape Vanilla Example</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header>
+        <p class="eyebrow">@hyperreal/example-vanilla</p>
+        <h1>Landscape usage playground</h1>
+        <p>Track events against the local mock ingestion server.</p>
+      </header>
+
+      <section class="panel">
+        <h2>Actions</h2>
+        <div class="row">
+          <button id="track">Track button_clicked</button>
+          <button id="identify">Identify user</button>
+          <button id="page">Manual page()</button>
+          <button id="flush">Flush</button>
+        </div>
+        <p id="status" class="status">Ready</p>
+      </section>
+
+      <section class="panel">
+        <div class="row between">
+          <h2>Live dashboard</h2>
+          <button id="refresh" class="ghost">Refresh</button>
+        </div>
+        <pre id="dashboard">Loading…</pre>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

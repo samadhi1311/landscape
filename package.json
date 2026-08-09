@@ -1,0 +1,23 @@
+{
+  "name": "landscape",
+  "private": true,
+  "packageManager": "pnpm@11.20.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "pnpm --filter @hyperreal/example-server --filter @hyperreal/example-vanilla --filter @hyperreal/example-react --parallel run dev",
+    "dev:packages": "turbo run dev --filter=./packages/*",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@changesets/cli": "2.31.1",
+    "@types/node": "26.2.0",
+    "eslint": "10.8.1",
+    "prettier": "3.9.6",
+    "turbo": "2.10.9",
+    "typescript": "7.0.2",
+    "typescript-eslint": "8.66.0"
+  }
+}
