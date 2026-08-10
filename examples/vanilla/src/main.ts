@@ -24,10 +24,17 @@ const analytics = init({
 });
 
 const statusEl = document.querySelector<HTMLParagraphElement>("#status");
+const consentStatusEl = document.querySelector<HTMLParagraphElement>("#consent-status");
 const dashboardEl = document.querySelector<HTMLPreElement>("#dashboard");
 
 function setStatus(message: string): void {
   if (statusEl) statusEl.textContent = message;
+}
+
+function refreshConsentStatus(): void {
+  if (!consentStatusEl) return;
+  const granted = analytics.getConsent().analytics;
+  consentStatusEl.textContent = `Consent: ${granted ? "granted" : "denied"}`;
 }
 
 document.querySelector("#track")?.addEventListener("click", () => {
@@ -51,6 +58,13 @@ document.querySelector("#flush")?.addEventListener("click", async () => {
   await refreshDashboard();
 });
 
+document.querySelector("#consent")?.addEventListener("click", () => {
+  const next = !analytics.getConsent().analytics;
+  analytics.setConsent({ analytics: next });
+  refreshConsentStatus();
+  setStatus(`Consent ${next ? "granted" : "denied"}`);
+});
+
 document.querySelector("#refresh")?.addEventListener("click", () => {
   void refreshDashboard();
 });
@@ -66,6 +80,7 @@ async function refreshDashboard(): Promise<void> {
   }
 }
 
+refreshConsentStatus();
 void refreshDashboard();
 setInterval(() => {
   void refreshDashboard();

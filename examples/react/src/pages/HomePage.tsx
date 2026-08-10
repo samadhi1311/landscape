@@ -1,9 +1,11 @@
 import { useIdentify, useLandscape, useTrack } from "@hyperreal/landscape-react";
+import { useState } from "react";
 
 export function HomePage() {
   const track = useTrack();
   const identify = useIdentify();
   const client = useLandscape();
+  const [consent, setConsent] = useState(() => client.getConsent().analytics);
 
   return (
     <section className="panel">
@@ -21,6 +23,16 @@ export function HomePage() {
         </button>
         <button type="button" onClick={() => void client.flush()}>
           Flush
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            const next = !consent;
+            client.setConsent({ analytics: next });
+            setConsent(next);
+          }}
+        >
+          Consent: {consent ? "on" : "off"}
         </button>
       </div>
     </section>
