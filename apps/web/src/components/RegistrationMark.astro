@@ -1,0 +1,71 @@
+---
+interface Props {
+  corner: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+}
+
+const { corner } = Astro.props;
+---
+
+<svg
+  class={`reg-mark ${corner}`}
+  width="22"
+  height="22"
+  viewBox="0 0 22 22"
+  fill="none"
+  aria-hidden="true"
+>
+  <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1" />
+  <line x1="11" y1="0" x2="11" y2="22" stroke="currentColor" stroke-width="1" />
+  <line x1="0" y1="11" x2="22" y2="11" stroke="currentColor" stroke-width="1" />
+</svg>
+
+<style>
+  .reg-mark {
+    position: absolute;
+    z-index: 6;
+    color: color-mix(in srgb, var(--paper) 55%, var(--ink));
+    pointer-events: none;
+    animation: mark-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .top-left {
+    top: 4.5rem;
+    left: 1rem;
+    animation-delay: 0.72s;
+  }
+
+  .top-right {
+    top: 4.5rem;
+    right: 1rem;
+    animation-delay: 0.84s;
+  }
+
+  .bottom-left {
+    bottom: 1rem;
+    left: 1rem;
+    animation-delay: 0.96s;
+  }
+
+  .bottom-right {
+    bottom: 1rem;
+    right: 1rem;
+    animation-delay: 1.08s;
+  }
+
+  @keyframes mark-in {
+    from {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reg-mark {
+      animation: none;
+    }
+  }
+</style>

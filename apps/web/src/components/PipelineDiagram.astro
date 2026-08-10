@@ -1,0 +1,340 @@
+---
+const stages = [
+  { name: 'EMIT', note: 'track / identify / page' },
+  { name: 'VALIDATE', note: 'schema, runtime' },
+  { name: 'ENRICH', note: 'plugins, enrichers' },
+  { name: 'BUFFER', note: 'memory queue' },
+  { name: 'BATCH', note: 'size, interval, unload' },
+  { name: 'TRANSPORT', note: 'fetch + sendBeacon' },
+];
+---
+
+<section class="pipeline" id="how-it-fits" data-draft="pending">
+  <div class="pipeline__track">
+    <div class="pipeline__split">
+      <div class="pipeline__copy">
+        <header class="pipeline__head">
+          <h2>Six stages, one boundary.</h2>
+          <p>
+            Every call runs through pure, replaceable stages inside your own application. Nothing
+            leaves the boundary until you decide where it goes.
+          </p>
+        </header>
+        <p class="tick-label pipeline__caption">FIG. 1 &mdash; the event pipeline, emit to transport</p>
+      </div>
+
+      <div class="diagram">
+        <div class="boundary">
+          <span class="tick-label boundary__label">YOUR APPLICATION</span>
+
+          <div class="stages">
+            {
+              stages.map((stage, i) => (
+                <>
+                  {i > 0 && (
+                    <svg
+                      class="arrow"
+                      width="12"
+                      height="20"
+                      viewBox="0 0 12 20"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 0V18M6 18L1 13M6 18L11 13" stroke="currentColor" stroke-width="1.2" />
+                    </svg>
+                  )}
+                  <div class="stage">
+                    <span class="stage__name">{stage.name}</span>
+                    <span class="tick-label stage__note">{stage.note}</span>
+                  </div>
+                </>
+              ))
+            }
+          </div>
+
+          <div class="dimension" aria-hidden="true">
+            <svg class="dimension__svg" width="14" height="100%" preserveAspectRatio="none" viewBox="0 0 14 100">
+              <line
+                class="dimension__rule"
+                x1="7"
+                y1="0"
+                x2="7"
+                y2="100"
+                stroke="currentColor"
+                stroke-width="0.6"
+                pathLength="100"
+              />
+              <line x1="2" y1="0" x2="12" y2="0" stroke="currentColor" stroke-width="0.6" />
+              <line x1="2" y1="100" x2="12" y2="100" stroke="currentColor" stroke-width="0.6" />
+            </svg>
+            <span class="tick-label dimension__label">06 STAGES</span>
+          </div>
+        </div>
+
+        <div class="connector" aria-hidden="true">
+          <svg width="12" height="100%" preserveAspectRatio="none" viewBox="0 0 12 60">
+            <line
+              class="connector__rule"
+              x1="6"
+              y1="0"
+              x2="6"
+              y2="52"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-dasharray="4 4"
+              pathLength="100"
+            />
+            <path class="connector__head" d="M6 52L2.5 46M6 52L9.5 46" stroke="currentColor" stroke-width="1" />
+          </svg>
+        </div>
+
+        <div class="endpoint">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <ellipse cx="12" cy="5.5" rx="7.5" ry="2.5" stroke="currentColor" stroke-width="1.1" />
+            <path
+              d="M4.5 5.5V18.5C4.5 19.88 7.86 21 12 21C16.14 21 19.5 19.88 19.5 18.5V5.5"
+              stroke="currentColor"
+              stroke-width="1.1"
+            />
+            <path d="M4.5 12C4.5 13.38 7.86 14.5 12 14.5C16.14 14.5 19.5 13.38 19.5 12" stroke="currentColor" stroke-width="1.1" />
+          </svg>
+          <span class="tick-label">YOUR OWN ENDPOINT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/pipeline-draft';
+</script>
+
+<style>
+  .pipeline {
+    --title-bar-h: 2.75rem;
+    padding: 0 clamp(1.5rem, 6vw, 5rem);
+    border-bottom: var(--border);
+  }
+
+  .pipeline[data-draft='pending'] .boundary__label,
+  .pipeline[data-draft='pending'] .stage,
+  .pipeline[data-draft='pending'] .arrow,
+  .pipeline[data-draft='pending'] .dimension__label,
+  .pipeline[data-draft='pending'] .connector,
+  .pipeline[data-draft='pending'] .endpoint,
+  .pipeline[data-draft='pending'] .pipeline__caption {
+    opacity: 0;
+  }
+
+  .pipeline[data-draft='pending'] .dimension__rule,
+  .pipeline[data-draft='pending'] .connector__rule {
+    stroke-dashoffset: 100;
+  }
+
+  .pipeline__track {
+    position: relative;
+    height: 240vh;
+  }
+
+  .pipeline__split {
+    position: sticky;
+    top: var(--title-bar-h);
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    min-height: calc(100svh - var(--title-bar-h));
+    box-sizing: border-box;
+    padding-block: 1.5rem;
+  }
+
+  .pipeline__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.75rem;
+  }
+
+  .pipeline__head {
+    max-width: 34ch;
+  }
+
+  .pipeline__head h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+  }
+
+  .pipeline__head p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .pipeline__caption {
+    margin: 0;
+  }
+
+  .diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    min-width: 0;
+    max-height: calc(100svh - var(--title-bar-h) - 3rem);
+  }
+
+  .boundary {
+    position: relative;
+    border: 1px dashed var(--hairline);
+    padding: 2.5rem 1.5rem 2rem 2.75rem;
+    overflow: visible;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .boundary__label {
+    position: absolute;
+    top: -0.55rem;
+    left: 0.9rem;
+    background: var(--paper);
+    padding: 0 0.4rem;
+  }
+
+  .stages {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .dimension {
+    position: absolute;
+    left: 0.55rem;
+    top: 2.75rem;
+    bottom: 2rem;
+    width: 14px;
+    color: var(--ink-soft);
+    pointer-events: none;
+  }
+
+  .dimension__svg {
+    display: block;
+    width: 14px;
+    height: 100%;
+  }
+
+  .dimension__label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    writing-mode: vertical-rl;
+    transform: translate(-50%, -50%) rotate(180deg);
+    background: var(--paper);
+    padding: 0.55rem 0;
+    letter-spacing: 0.08em;
+  }
+
+  .dimension__rule {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0.85rem 1.1rem;
+    border: var(--border);
+    text-align: left;
+    background: var(--paper);
+  }
+
+  .stage__name {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .stage__note {
+    line-height: 1.3;
+    text-align: right;
+  }
+
+  .arrow {
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--ink-soft);
+    margin: 0.1rem 0;
+  }
+
+  .connector {
+    flex-shrink: 0;
+    width: 12px;
+    height: 2.75rem;
+    margin: 0.15rem auto 0;
+    color: var(--ink-soft);
+  }
+
+  .connector svg {
+    display: block;
+    width: 12px;
+    height: 100%;
+  }
+
+  .endpoint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 1rem 0.5rem 0;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .pipeline__split {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-content: center;
+    }
+
+    .pipeline__copy {
+      gap: 1rem;
+    }
+
+    .pipeline__head {
+      max-width: var(--measure);
+    }
+
+    .diagram {
+      max-height: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .boundary {
+      padding: 2.35rem 1rem 1.65rem 2.35rem;
+    }
+
+    .stage {
+      min-height: 3.15rem;
+      padding: 0.9rem 1rem;
+      gap: 0.75rem;
+    }
+
+    .stage__note {
+      font-size: 0.625rem;
+    }
+
+    .dimension__label {
+      font-size: 0.625rem;
+    }
+  }
+</style>

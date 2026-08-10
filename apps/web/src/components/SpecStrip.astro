@@ -1,0 +1,88 @@
+---
+const notes = [
+  {
+    icon: 'ph-package',
+    text: 'A dependency, not a destination. Reads like a library, not a SaaS product.',
+  },
+  {
+    icon: 'ph-shield-check',
+    text: 'Privacy-by-default. No PII, no fingerprinting, no cross-site tracking, ever.',
+  },
+  {
+    icon: 'ph-database',
+    text: 'Host owns the data and the UI: your database, your API, your dashboard.',
+  },
+];
+---
+
+<div class="notes-strip">
+  {
+    notes.map((note) => (
+      <div class="note">
+        <i class={`ph ${note.icon} note__icon`} aria-hidden="true"></i>
+        <p class="note__text">{note.text}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .notes-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    background: var(--paper);
+    border-top: var(--border);
+    border-bottom: var(--border);
+  }
+
+  .note {
+    position: relative;
+    padding: 1.5rem clamp(1.5rem, 5vw, 3rem) 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    border-left: var(--border);
+  }
+
+  .note:first-child {
+    border-left: none;
+  }
+
+  .note__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.1rem;
+    font-size: 1.125rem;
+    line-height: 1;
+    color: var(--ink-soft);
+  }
+
+  .note__text {
+    flex: 1;
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.45;
+    max-width: 40ch;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 640px) {
+    .notes-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .note {
+      border-left: none;
+      border-top: var(--border);
+    }
+
+    .note:first-child {
+      border-top: none;
+    }
+  }
+</style>

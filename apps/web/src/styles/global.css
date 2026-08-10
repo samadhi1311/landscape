@@ -1,0 +1,113 @@
+@import "@fontsource/ibm-plex-sans/300.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@phosphor-icons/web/regular";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --paper: #faf9f6;
+  --ink: #121212;
+  --ink-soft: #4a4a46;
+  --line: #121212;
+  --hairline: rgba(18, 18, 18, 0.16);
+  --grid: rgba(18, 18, 18, 0.06);
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  --border: 1px solid var(--line);
+  --measure: 68ch;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+html {
+  background: var(--paper);
+  color-scheme: light;
+  scrollbar-width: none;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  scrollbar-width: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-weight: 300;
+  letter-spacing: -0.05em;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+input[data-autocompleted] {
+  background-color: transparent !important;
+  font-family: inherit !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus,
+input:-webkit-autofill::first-line {
+  transition:
+    background-color 0s 0s,
+    color 0s 0s !important;
+  transition-delay: calc(infinity * 1s) !important;
+  font-family: inherit !important;
+}
+
+::-ms-reveal {
+  display: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.tick-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}

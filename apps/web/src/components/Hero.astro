@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import RegistrationMark from './RegistrationMark.astro';
+import SpecStrip from './SpecStrip.astro';
+import landscape from '../assets/landscape.png';
+---
+
+<section class="hero">
+  <div class="hero-image">
+    <Image
+      src={landscape}
+      alt="Rolling grassland hills at dusk"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <RegistrationMark corner="top-left" />
+  <RegistrationMark corner="top-right" />
+  <RegistrationMark corner="bottom-left" />
+  <RegistrationMark corner="bottom-right" />
+
+  <div class="hero-body">
+    <div class="hero-plate">
+      <h1>Analytics you own, <br /> not a destination you visit.</h1>
+      <p>
+        Landscape is an embedded, type-safe analytics library you install directly into your
+        application: your database, your API, your dashboard. No hosted platform, no separate
+        login.
+      </p>
+      <a class="cta" href="/docs">
+        <span>READ THE DOCS</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-notes">
+    <SpecStrip />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--paper);
+    pointer-events: none;
+  }
+
+  .hero-image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    animation: field-settle 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-body {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-top: 3.5rem;
+    padding-bottom: clamp(10rem, 28vh, 14rem);
+  }
+
+  .hero-notes {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 100%;
+    animation: strip-seat 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+  }
+
+  @media (max-width: 640px) {
+    .hero-body {
+      padding-bottom: 22rem;
+    }
+  }
+
+  .hero-plate {
+    margin: 0 clamp(1.5rem, 6vw, 5rem);
+    padding: 0;
+    color: var(--ink);
+  }
+
+  .hero-plate h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    line-height: 0.98;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    max-width: 24ch;
+    animation: plate-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+
+  .hero-plate p {
+    margin: 0 0 2rem;
+    max-width: 44ch;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    animation: plate-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.27s both;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.1rem;
+    border: var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    background: var(--paper);
+    color: var(--ink);
+    transition: background-color 0.15s ease, color 0.15s ease;
+    animation: plate-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+  }
+
+  @keyframes field-settle {
+    from {
+      opacity: 0.7;
+      clip-path: inset(18% 0 0 0);
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes strip-seat {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes plate-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-image :global(img),
+    .hero-notes,
+    .hero-plate h1,
+    .hero-plate p,
+    .cta {
+      animation: none;
+    }
+  }
+
+  .cta:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .cta svg {
+    transition: transform 0.15s ease;
+  }
+
+  .cta:hover svg {
+    transform: translateX(2px);
+  }
+</style>

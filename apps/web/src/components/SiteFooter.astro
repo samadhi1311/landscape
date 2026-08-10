@@ -1,0 +1,71 @@
+---
+const today = new Date();
+const rev = 'A';
+const drawn = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+const onDocs = Astro.url.pathname.startsWith('/docs');
+---
+
+<footer class="site-footer">
+  <div class="cell provider">hyperreal.</div>
+  <nav class="cells">
+    <a class:list={['cell', { active: onDocs }]} href="/docs" aria-current={onDocs ? 'page' : undefined}>DOCS</a>
+    <a class="cell" href="https://github.com/hyperreal/landscape" target="_blank" rel="noreferrer">
+      GITHUB
+    </a>
+  </nav>
+  <div class="cells meta">
+    <span class="cell">DWG NO. LND&ndash;000</span>
+    <span class="cell">REV {rev}</span>
+    <span class="cell">DATE {drawn}</span>
+    <span class="cell">SHEET 1 OF 1</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: space-between;
+    border-top: var(--border);
+  }
+
+  .cells {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    padding: 1.1rem 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-left: var(--border);
+  }
+
+  .cell.provider {
+    border-left: none;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  a.cell:hover,
+  a.cell.active {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .meta .cell:first-child {
+    border-left: var(--border);
+  }
+
+  @media (max-width: 720px) {
+    .meta {
+      display: none;
+    }
+  }
+</style>

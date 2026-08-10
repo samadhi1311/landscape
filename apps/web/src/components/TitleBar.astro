@@ -1,0 +1,77 @@
+---
+const onDocs = Astro.url.pathname.startsWith('/docs');
+---
+
+<header class="title-bar">
+  <a class="wordmark" href="/">LANDSCAPE</a>
+  <nav class="cells">
+    <a class:list={['cell', { active: onDocs }]} href="/docs" aria-current={onDocs ? 'page' : undefined}>
+      DOCS
+    </a>
+    <a class="cell" href="https://github.com/hyperreal/landscape" target="_blank" rel="noreferrer">
+      GITHUB
+    </a>
+    <span class="cell meta" aria-hidden="true">REV&nbsp;A&nbsp;&middot;&nbsp;v0.1.0</span>
+  </nav>
+</header>
+
+<style>
+  .title-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    border-bottom: var(--border);
+    background: var(--paper);
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    letter-spacing: 0.14em;
+  }
+
+  .cells {
+    display: flex;
+  }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    border-left: var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  a.cell:hover,
+  a.cell.active {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  .cell.meta {
+    color: var(--ink-soft);
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .cell.meta {
+      display: flex;
+    }
+  }
+</style>

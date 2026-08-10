@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <script src="../scripts/smooth-scroll.ts"></script>
+    <!--
+      THESIS: A technical drawing, not a SaaS hero -- proves "own your
+      infrastructure" through real engineering-drawing convention, refusing
+      both the neon-glow devtool page and the bare README.
+      OWN-WORLD: White drafting paper, near-black hairlines, square corners,
+      IBM Plex Mono glyph labels and dimension ticks, corner registration
+      marks, title-block bars top and bottom. No color accent: every
+      emphasis and interactive state is a solid ink/paper inversion.
+      STORY: Visitor reads the ownership claim in one line, sees the real
+      pipeline drawn as a schematic below the fold, clicks through to docs.
+      FIRST VIEWPORT: 100vh photo hero, hills anchored to the bottom edge
+      full-width on white ground, fixed title-block bar overlaid top,
+      headline + body + CTA vertically centered and left-aligned with no
+      plate fill, general-notes strip paper-filled and pinned to the hero
+      foot over the photograph, registration ticks at all four corners.
+      FORM: full-bleed schematic, candidate 3/7, engineering-blueprint world,
+      seed e3d75b85; revised per brief to white ground + photo hero, diagram
+      moved below the fold; revised again to monochrome ink/paper only, real
+      hero photograph, wider whitespace rhythm throughout.
+      FINISH: unreviewed and undocumented is unfinished; this build ends
+      with the finish review, the verdict, and DESIGN.md.
+    -->
+    <slot />
+  </body>
+</html>
