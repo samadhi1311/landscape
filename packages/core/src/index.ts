@@ -1,40 +1,57 @@
+import { createConfigStorage } from "./config-storage.js";
 import { isolate, isolateAsync } from "./errors.js";
 import { Pipeline } from "./pipeline.js";
-import { createDefaultStorage } from "./storage/local-storage.js";
-import { MemoryStorage } from "./storage/memory.js";
+import { IndexedDbEventStore } from "./storage/indexeddb.js";
+import { MemoryEventStore } from "./storage/memory.js";
 import { HttpTransport } from "./transport/http.js";
 import type {
+  ConsentState,
   EventProperties,
+  EventStore,
   LandscapeConfig,
   LandscapeEvent,
+  Plugin,
   StorageAdapter,
   Transport,
 } from "./types.js";
 
 export type {
+  ConsentState,
   Enricher,
   EventProperties,
+  EventStore,
   LandscapeConfig,
   LandscapeEvent,
   LandscapeSession,
   LandscapeVisitor,
+  Plugin,
+  PluginContext,
   StorageAdapter,
   Transport,
   ValidationResult,
   Validator,
 } from "./types.js";
 
-export { MemoryStorage } from "./storage/memory.js";
-export { LocalStorageAdapter, createDefaultStorage } from "./storage/local-storage.js";
+export { METADATA_COLLECTORS, getCachedMetadata, resetMetadataCache } from "./metadata.js";
+export { MemoryStorage, MemoryEventStore } from "./storage/memory.js";
+export { IndexedDbEventStore } from "./storage/indexeddb.js";
+export { ConfigStorage, createConfigStorage } from "./config-storage.js";
 export { HttpTransport } from "./transport/http.js";
 
 let client: LandscapeClient | null = null;
 
+function resolveEventStore(config: LandscapeConfig): EventStore {
+  if (config.eventStore) return config.eventStore;
+  if (typeof indexedDB !== "undefined") return new IndexedDbEventStore();
+  return new MemoryEventStore();
+}
+
 export class LandscapeClient {
   private pipeline: Pipeline;
+  private ready: Promise<void>;
 
   constructor(private config: LandscapeConfig = {}) {
-    const storage: StorageAdapter = config.storage ?? createDefaultStorage();
+    const storage: StorageAdapter = config.storage ?? createConfigStorage();
     const transport: Transport =
       config.transport ??
       (config.endpoint
@@ -44,13 +61,18 @@ export class LandscapeClient {
               /* no-op transport when no endpoint configured */
             },
           });
+    const eventStore = resolveEventStore(config);
 
-    this.pipeline = new Pipeline({ ...config, storage, transport });
-    this.pipeline.start();
+    this.pipeline = new Pipeline({ ...config, storage, transport, eventStore });
+    this.ready = this.pipeline.start().then(() => {
+      if (config.autoPageViews !== false && typeof window !== "undefined") {
+        this.page();
+      }
+    });
+  }
 
-    if (config.autoPageViews !== false && typeof window !== "undefined") {
-      this.page();
-    }
+  whenReady(): Promise<void> {
+    return this.ready;
   }
 
   track(name: string, properties?: EventProperties): LandscapeEvent | undefined {
@@ -81,12 +103,27 @@ export class LandscapeClient {
     isolate(() => this.pipeline.page(properties ?? {}), this.config.onError, "page")();
   }
 
+  setConsent(state: ConsentState): void {
+    isolate(() => this.pipeline.setConsent(state), this.config.onError, "setConsent")();
+  }
+
+  getConsent(): ConsentState {
+    return this.pipeline.getConsent();
+  }
+
+  registerPlugin(plugin: Plugin): void {
+    isolate(() => this.pipeline.registerPlugin(plugin), this.config.onError, "registerPlugin")();
+  }
+
   async flush(): Promise<void> {
+    await this.ready;
     await isolateAsync(() => this.pipeline.flush(), this.config.onError, "flush");
   }
 
   reset(): void {
-    isolate(() => this.pipeline.reset(), this.config.onError, "reset")();
+    isolate(() => {
+      void this.pipeline.reset();
+    }, this.config.onError, "reset")();
   }
 
   destroy(): void {
@@ -118,6 +155,10 @@ export function setUserProperties(traits: EventProperties): void {
 
 export function page(properties?: EventProperties): void {
   client?.page(properties);
+}
+
+export function setConsent(state: ConsentState): void {
+  client?.setConsent(state);
 }
 
 export async function flush(): Promise<void> {

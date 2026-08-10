@@ -6,6 +6,7 @@ export class Batcher {
   private buffer: LandscapeEvent[] = [];
   private timer: ReturnType<typeof setInterval> | null = null;
   private unloading = false;
+  private flushing = false;
 
   constructor(
     private batchSize: number,
@@ -44,13 +45,17 @@ export class Batcher {
   }
 
   async flush(): Promise<void> {
-    if (this.buffer.length === 0) return;
+    if (this.buffer.length === 0 || this.flushing) return;
+    this.flushing = true;
     const batch = this.buffer.splice(0, this.buffer.length);
     try {
       await this.onFlush(batch);
     } catch (error) {
       this.onError?.(error, "batcher.flush");
       this.buffer.unshift(...batch);
+      throw error;
+    } finally {
+      this.flushing = false;
     }
   }
 
