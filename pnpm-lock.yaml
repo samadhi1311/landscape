@@ -164,7 +164,47 @@ importers:
         version: 7.0.2
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.27.7)(tsx@4.23.11))
+        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.1)(tsx@4.23.11))
+
+  packages/plugin-error-tracking:
+    devDependencies:
+      '@hyperreal/landscape-core':
+        specifier: workspace:*
+        version: link:../core
+      happy-dom:
+        specifier: 20.11.2
+        version: 20.11.2
+      tsup:
+        specifier: 8.5.1
+        version: 8.5.1(postcss@8.5.26)(tsx@4.23.11)(typescript@7.0.2)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 4.1.10
+        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.1)(tsx@4.23.11))
+
+  packages/plugin-web-vitals:
+    dependencies:
+      web-vitals:
+        specifier: 5.1.0
+        version: 5.1.0
+    devDependencies:
+      '@hyperreal/landscape-core':
+        specifier: workspace:*
+        version: link:../core
+      happy-dom:
+        specifier: 20.11.2
+        version: 20.11.2
+      tsup:
+        specifier: 8.5.1
+        version: 8.5.1(postcss@8.5.26)(tsx@4.23.11)(typescript@7.0.2)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 4.1.10
+        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.1)(tsx@4.23.11))
 
   packages/react:
     devDependencies:
@@ -220,6 +260,24 @@ importers:
       vitest:
         specifier: 4.1.10
         version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.1)(tsx@4.23.11))
+
+  packages/server:
+    devDependencies:
+      '@hyperreal/landscape-core':
+        specifier: workspace:*
+        version: link:../core
+      '@types/node':
+        specifier: 26.2.0
+        version: 26.2.0
+      tsup:
+        specifier: 8.5.1
+        version: 8.5.1(postcss@8.5.26)(tsx@4.23.11)(typescript@7.0.2)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 4.1.10
+        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.27.7)(tsx@4.23.11))
 
 packages:
 
@@ -3427,6 +3485,9 @@ packages:
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
 
+  web-vitals@5.1.0:
+    resolution: {integrity: sha512-ArI3kx5jI0atlTtmV0fWU3fjpLmq/nD3Zr1iFFlJLaqa5wLBkUSzINwBPySCX/8jRyjlmy1Volw1kz1g9XE4Jg==}
+
   whatwg-mimetype@3.0.0:
     resolution: {integrity: sha512-nt+N2dzIutVRxARx1nghPKGv1xHikU7HKdfafKkLNLindmPU/ch3U31NOCGGA/dmPcmb1VlofO0vnKAcsm0o/Q==}
     engines: {node: '>=12'}
@@ -6563,6 +6624,8 @@ snapshots:
       - msw
 
   web-namespaces@2.0.1: {}
+
+  web-vitals@5.1.0: {}
 
   whatwg-mimetype@3.0.0: {}
 

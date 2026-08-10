@@ -1,0 +1,36 @@
+{
+  "name": "@hyperreal/landscape-plugins-web-vitals",
+  "version": "0.0.1",
+  "description": "Web Vitals plugin for Landscape (CLS, LCP, INP, FCP, TTFB)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "web-vitals": "5.1.0"
+  },
+  "peerDependencies": {
+    "@hyperreal/landscape-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@hyperreal/landscape-core": "workspace:*",
+    "happy-dom": "20.11.2",
+    "tsup": "8.5.1",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}

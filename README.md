@@ -7,6 +7,9 @@ Embedded, framework-agnostic analytics library by hyperreal.
 - `@hyperreal/landscape-core` — runtime pipeline
 - `@hyperreal/landscape-schema` — Valibot event contracts
 - `@hyperreal/landscape-react` — React adapter + route tracking
+- `@hyperreal/landscape-server` — Node/edge server-side client
+- `@hyperreal/landscape-plugins-web-vitals` — CLS/LCP/INP/FCP/TTFB plugin
+- `@hyperreal/landscape-plugins-error-tracking` — unhandled error/rejection plugin
 
 ## Examples
 

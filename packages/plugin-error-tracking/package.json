@@ -1,0 +1,33 @@
+{
+  "name": "@hyperreal/landscape-plugins-error-tracking",
+  "version": "0.0.1",
+  "description": "Unhandled error/rejection tracking plugin for Landscape",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json",
+    "lint": "eslint src"
+  },
+  "peerDependencies": {
+    "@hyperreal/landscape-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@hyperreal/landscape-core": "workspace:*",
+    "happy-dom": "20.11.2",
+    "tsup": "8.5.1",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}

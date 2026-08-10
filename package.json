@@ -4,7 +4,7 @@
   "packageManager": "pnpm@11.20.0",
   "scripts": {
     "build": "turbo run build",
-    "dev": "pnpm --filter @hyperreal/example-server --filter @hyperreal/example-vanilla --filter @hyperreal/example-react --parallel run dev",
+    "dev": "turbo run dev",
     "dev:packages": "turbo run dev --filter=./packages/*",
     "dev:apps": "turbo run dev --filter=./apps/*",
     "test": "turbo run test",

@@ -16,7 +16,8 @@ const app = express();
 const port = Number(process.env.PORT ?? 4000);
 const events: StoredEvent[] = [];
 
-app.use(cors());
+// sendBeacon uses credentials mode "include", so ACAO cannot be "*".
+app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/health", (_req, res) => {
