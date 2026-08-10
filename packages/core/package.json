@@ -12,19 +12,26 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json",
     "dev": "tsup --watch",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "size-limit": "size-limit"
   },
   "devDependencies": {
+    "fake-indexeddb": "6.2.5",
     "happy-dom": "20.11.2",
     "size-limit": "13.0.3",
     "tsup": "8.5.1",
     "typescript": "7.0.2",
-    "vitest": "4.1.10"
+    "vitest": "4.1.10",
+    "@size-limit/preset-small-lib": "13.0.3",
+    "@size-limit/file": "13.0.3",
+    "@size-limit/esbuild": "13.0.3"
   }
 }

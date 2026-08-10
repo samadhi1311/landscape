@@ -1,8 +1,8 @@
 [
   {
-    name: "core",
-    path: "dist/index.js",
-    limit: "5 KB",
-    gzip: true
+    "name": "core",
+    "path": "dist/index.js",
+    "limit": "5 KB",
+    "gzip": true
   }
 ]
