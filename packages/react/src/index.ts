@@ -85,3 +85,15 @@ export function useIdentify(): (userId: string, traits?: EventProperties) => voi
   const client = useLandscape();
   return (userId, traits) => client.identify(userId, traits);
 }
+
+/** Manual page-view helper. Pass `{ enabled: false }` to no-op. */
+export function usePageView(options: { enabled?: boolean } = {}): (
+  properties?: EventProperties,
+) => void {
+  const client = useLandscape();
+  const enabled = options.enabled !== false;
+  return (properties) => {
+    if (!enabled) return;
+    client.page(properties);
+  };
+}
