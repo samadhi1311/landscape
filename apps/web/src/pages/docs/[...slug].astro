@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const ordered = (await getCollection('docs')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const index = ordered.findIndex((doc) => doc.id === entry.id);
+const prev = index > 0 ? ordered[index - 1] : null;
+const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : null;
+---
+
+<DocsLayout title={`${entry.data.title} · Landscape`} description={entry.data.description}>
+  <h1>{entry.data.title}</h1>
+  <p class="lede">{entry.data.description}</p>
+  <Content />
+
+  <nav class="docs-pager" aria-label="Docs pagination">
+    {
+      prev ? (
+        <a
+          class:list={[
+            'docs-pager__link',
+            'docs-pager__link--prev',
+            { 'docs-pager__link--verb': prev.data.section === 'api' },
+          ]}
+          href={`/docs/${prev.id}`}
+        >
+          <span class="docs-pager__dir">Previous</span>
+          <span class="docs-pager__title">{prev.data.verb ?? prev.data.title}</span>
+        </a>
+      ) : (
+        <span class="docs-pager__link docs-pager__link--prev docs-pager__link--empty" />
+      )
+    }
+    {
+      next ? (
+        <a
+          class:list={[
+            'docs-pager__link',
+            'docs-pager__link--next',
+            { 'docs-pager__link--verb': next.data.section === 'api' },
+          ]}
+          href={`/docs/${next.id}`}
+        >
+          <span class="docs-pager__dir">Next</span>
+          <span class="docs-pager__title">{next.data.verb ?? next.data.title}</span>
+        </a>
+      ) : (
+        <span class="docs-pager__link docs-pager__link--next docs-pager__link--empty" />
+      )
+    }
+  </nav>
+</DocsLayout>

@@ -1,0 +1,209 @@
+---
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('docs')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const start = entries.filter((e) => e.data.section !== 'api');
+const api = entries.filter((e) => e.data.section === 'api');
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function hrefFor(id: string) {
+  return `/docs/${id}`;
+}
+
+function isActive(id: string) {
+  return current === hrefFor(id);
+}
+---
+
+<aside class="docs-nav" aria-label="Documentation">
+  <nav class="docs-nav__rail">
+    <div class="docs-nav__group">
+      <ul class="docs-nav__list">
+        {
+          start.map((entry) => (
+            <li>
+              <a
+                class:list={['docs-nav__link', 'docs-nav__link--prose', { active: isActive(entry.id) }]}
+                href={hrefFor(entry.id)}
+                aria-current={isActive(entry.id) ? 'page' : undefined}
+              >
+                {entry.data.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="docs-nav__group">
+      <p class="docs-nav__label">API</p>
+      <ul class="docs-nav__list docs-nav__list--api">
+        {
+          api.map((entry) => (
+            <li>
+              <a
+                class:list={['docs-nav__link', 'docs-nav__link--verb', { active: isActive(entry.id) }]}
+                href={hrefFor(entry.id)}
+                aria-current={isActive(entry.id) ? 'page' : undefined}
+              >
+                {entry.data.verb ?? entry.data.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</aside>
+
+<style>
+  .docs-nav {
+    border-right: var(--border);
+    padding: 1.25rem 0 2rem;
+    position: sticky;
+    top: 2.75rem;
+    align-self: start;
+    height: calc(100svh - 2.75rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+  }
+
+  .docs-nav__group + .docs-nav__group {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: var(--border);
+  }
+
+  .docs-nav__label {
+    margin: 0 1.25rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .docs-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .docs-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1.25rem;
+    color: var(--ink-soft);
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .docs-nav__link--prose {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .docs-nav__link--verb {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  .docs-nav__link:hover,
+  .docs-nav__link.active {
+    color: var(--paper);
+    background: var(--ink);
+  }
+
+  @media (max-width: 800px) {
+    .docs-nav {
+      position: sticky;
+      top: 2.75rem;
+      z-index: 15;
+      height: auto;
+      overflow: visible;
+      overscroll-behavior: auto;
+      border-right: none;
+      border-bottom: var(--border);
+      padding: 0;
+    }
+
+    .docs-nav__rail {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+
+    .docs-nav__rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .docs-nav__group {
+      display: flex;
+      align-items: stretch;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+
+    .docs-nav__group + .docs-nav__group {
+      margin: 0;
+      padding: 0;
+      border-top: none;
+    }
+
+    .docs-nav__group + .docs-nav__group::before {
+      content: '';
+      width: 1px;
+      align-self: stretch;
+      background: var(--ink);
+      flex: 0 0 1px;
+    }
+
+    .docs-nav__label {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0 0.85rem;
+      border-right: var(--border);
+      white-space: nowrap;
+    }
+
+    .docs-nav__list {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .docs-nav__list li {
+      flex: 0 0 auto;
+      border-right: var(--border);
+    }
+
+    .docs-nav__link {
+      min-height: 2.75rem;
+      padding: 0 1rem;
+      white-space: nowrap;
+    }
+
+    .docs-nav__link--prose {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  }
+</style>

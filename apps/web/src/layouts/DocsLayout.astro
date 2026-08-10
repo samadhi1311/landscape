@@ -1,0 +1,242 @@
+---
+import Layout from './Layout.astro';
+import TitleBar from '../components/TitleBar.astro';
+import DocsNav from '../components/DocsNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <TitleBar />
+  <div class="docs-shell">
+    <DocsNav />
+    <div class="docs-main">
+      <article class="docs-prose">
+        <slot />
+      </article>
+    </div>
+  </div>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .docs-shell {
+    display: grid;
+    grid-template-columns: minmax(13rem, 15.5rem) minmax(0, 1fr);
+    gap: 0;
+    min-height: 100svh;
+    padding-top: 2.75rem;
+  }
+
+  .docs-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .docs-prose {
+    flex: 1;
+    padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem);
+    max-width: calc(var(--measure) + 6rem);
+    width: 100%;
+  }
+
+  .docs-prose :global(h1) {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .docs-prose :global(.lede) {
+    margin: 0 0 1.35rem;
+    padding-bottom: 1.35rem;
+    border-bottom: var(--border);
+    max-width: var(--measure);
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .docs-prose :global(h2) {
+    margin: 2.75rem 0 0.65rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1.2;
+  }
+
+  .docs-prose :global(h3) {
+    margin: 2rem 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .docs-prose :global(p),
+  .docs-prose :global(li) {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .docs-prose :global(p) {
+    margin: 0 0 1rem;
+    max-width: var(--measure);
+  }
+
+  .docs-prose :global(ul),
+  .docs-prose :global(ol) {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    max-width: var(--measure);
+  }
+
+  .docs-prose :global(blockquote) {
+    margin: 0 0 1.5rem;
+    padding: 0.85rem 1rem;
+    border: 1px dashed var(--hairline);
+    color: var(--ink-soft);
+    max-width: var(--measure);
+    background: transparent;
+  }
+
+  .docs-prose :global(blockquote p) {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .docs-prose :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .docs-prose :global(:not(pre) > code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border: var(--border);
+  }
+
+  .docs-prose :global(pre) {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    border: var(--border);
+    border-radius: 0;
+    max-width: 100%;
+  }
+
+  .docs-prose :global(pre code) {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  .docs-prose :global(.docs-pager) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 3rem;
+    border-top: var(--border);
+  }
+
+  .docs-prose :global(.docs-pager__link) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 4.5rem;
+    padding: 1rem 0;
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.15s ease;
+  }
+
+  .docs-prose :global(.docs-pager__link:hover) {
+    color: var(--ink);
+  }
+
+  .docs-prose :global(.docs-pager__link--next) {
+    align-items: flex-end;
+    text-align: right;
+    border-left: var(--border);
+    padding-left: 1.25rem;
+  }
+
+  .docs-prose :global(.docs-pager__link--prev) {
+    padding-right: 1.25rem;
+  }
+
+  .docs-prose :global(.docs-pager__link--empty) {
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .docs-prose :global(.docs-pager__dir) {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .docs-prose :global(.docs-pager__title) {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .docs-prose :global(.docs-pager__link--verb .docs-pager__title) {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 800px) {
+    .docs-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .docs-main {
+      border-left: none;
+    }
+
+    .docs-prose {
+      padding-top: 1.75rem;
+    }
+
+    .docs-prose :global(.docs-pager) {
+      grid-template-columns: 1fr;
+    }
+
+    .docs-prose :global(.docs-pager__link--next) {
+      align-items: flex-start;
+      text-align: left;
+      border-left: none;
+      border-top: var(--border);
+      padding-left: 0;
+    }
+
+    .docs-prose :global(.docs-pager__link--prev) {
+      padding-right: 0;
+    }
+
+    .docs-prose :global(.docs-pager__link--empty) {
+      display: none;
+    }
+  }
+</style>
