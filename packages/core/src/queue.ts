@@ -1,53 +1,68 @@
-import type { LandscapeEvent, StorageAdapter } from "./types.js";
-
-const QUEUE_KEY = "queue";
+import type { LandscapeEvent } from "./types.js";
+import type { EventStore } from "./storage/adapter.js";
 
 export class EventQueue {
-  private memory: LandscapeEvent[] = [];
+  private inflight = new Set<string>();
 
   constructor(
-    private storage: StorageAdapter,
+    private store: EventStore,
     private maxSize: number,
-  ) {
-    const persisted = this.storage.get(QUEUE_KEY);
-    if (Array.isArray(persisted)) {
-      this.memory = persisted as LandscapeEvent[];
-    }
+    private maxEventAgeMs = 7 * 24 * 60 * 60 * 1000,
+  ) {}
+
+  async enqueue(events: LandscapeEvent | LandscapeEvent[]): Promise<void> {
+    const list = Array.isArray(events) ? events : [events];
+    if (list.length === 0) return;
+    await this.store.add(list);
+    await this.evict();
   }
 
-  enqueue(event: LandscapeEvent): void {
-    if (this.memory.some((e) => e.id === event.id)) return;
-    this.memory.push(event);
-    while (this.memory.length > this.maxSize) {
-      this.memory.shift();
-    }
-    this.persist();
+  async requeue(events: LandscapeEvent[]): Promise<void> {
+    for (const event of events) this.inflight.delete(event.id);
+    await this.enqueue(events);
   }
 
-  enqueueMany(events: LandscapeEvent[]): void {
-    for (const event of events) this.enqueue(event);
-  }
-
-  peek(limit?: number): LandscapeEvent[] {
-    return this.memory.slice(0, limit ?? this.memory.length);
-  }
-
-  dequeue(count: number): LandscapeEvent[] {
-    const batch = this.memory.splice(0, count);
-    this.persist();
+  async drain(maxSize?: number): Promise<LandscapeEvent[]> {
+    await this.evict();
+    const all = await this.store.getAll();
+    const available = all.filter((e) => !this.inflight.has(e.id));
+    const limit = maxSize ?? this.maxSize;
+    const batch = available.slice(0, limit);
+    for (const event of batch) this.inflight.add(event.id);
     return batch;
   }
 
-  size(): number {
-    return this.memory.length;
+  async confirm(ids: string[]): Promise<void> {
+    if (ids.length === 0) return;
+    await this.store.removeByIds(ids);
+    for (const id of ids) this.inflight.delete(id);
   }
 
-  clear(): void {
-    this.memory = [];
-    this.persist();
+  async size(): Promise<number> {
+    return this.store.count();
   }
 
-  private persist(): void {
-    this.storage.set(QUEUE_KEY, this.memory);
+  async clear(): Promise<void> {
+    this.inflight.clear();
+    await this.store.clear();
+  }
+
+  private async evict(): Promise<void> {
+    const all = await this.store.getAll();
+    const now = Date.now();
+    const staleIds = all
+      .filter((e) => now - e.timestamp > this.maxEventAgeMs)
+      .map((e) => e.id);
+
+    let overflowIds: string[] = [];
+    const remaining = all.filter((e) => !staleIds.includes(e.id));
+    if (remaining.length > this.maxSize) {
+      overflowIds = remaining
+        .slice(0, remaining.length - this.maxSize)
+        .map((e) => e.id);
+    }
+
+    const remove = [...staleIds, ...overflowIds];
+    if (remove.length > 0) await this.store.removeByIds(remove);
   }
 }
