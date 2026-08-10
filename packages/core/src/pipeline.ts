@@ -248,6 +248,7 @@ export class Pipeline {
 function flattenMeta(meta: ReturnType<typeof getCachedMetadata>): EventProperties {
   const out: EventProperties = {};
   if (meta.userAgent) out.$userAgent = meta.userAgent;
+  if (meta.browser) out.$browser = meta.browser;
   if (meta.language) out.$language = meta.language;
   if (meta.timezone) out.$timezone = meta.timezone;
   if (meta.path) out.$path = meta.path;

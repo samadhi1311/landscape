@@ -33,6 +33,7 @@ export type {
 } from "./types.js";
 
 export { METADATA_COLLECTORS, getCachedMetadata, resetMetadataCache } from "./metadata.js";
+export type { BrowserName } from "./metadata.js";
 export { MemoryStorage, MemoryEventStore } from "./storage/memory.js";
 export { IndexedDbEventStore } from "./storage/indexeddb.js";
 export { ConfigStorage, createConfigStorage } from "./config-storage.js";

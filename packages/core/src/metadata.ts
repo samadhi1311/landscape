@@ -1,6 +1,7 @@
 /** Privacy allow-list — snapshot-tested so collectors never silently grow (PRD §16). */
 export const METADATA_COLLECTORS = [
   "userAgent",
+  "browser",
   "viewport",
   "referrer",
   "utm",
@@ -11,8 +12,18 @@ export const METADATA_COLLECTORS = [
 
 export type MetadataCollectorName = (typeof METADATA_COLLECTORS)[number];
 
+export type BrowserName =
+  | "brave"
+  | "edge"
+  | "opera"
+  | "chrome"
+  | "firefox"
+  | "safari"
+  | "unknown";
+
 export interface CachedMetadata {
   userAgent?: string;
+  browser?: BrowserName;
   viewport?: { width: number; height: number };
   referrer?: string;
   utm?: Record<string, string>;
@@ -20,6 +31,8 @@ export interface CachedMetadata {
   timezone?: string;
   path?: string;
 }
+
+type Nav = Navigator & { brave?: object };
 
 let cache: CachedMetadata | null = null;
 
@@ -35,20 +48,30 @@ export function resetMetadataCache(): void {
   cache = null;
 }
 
+/** Brave via `navigator.brave`; else UA tokens. Exported for tests. */
+export function detectBrowser(nav: Nav): BrowserName {
+  if (nav.brave) return "brave";
+  const ua = nav.userAgent;
+  if (/Edg\//.test(ua)) return "edge";
+  if (/OPR\//.test(ua)) return "opera";
+  if (/Firefox\//.test(ua)) return "firefox";
+  if (/Chrome\//.test(ua)) return "chrome";
+  if (/Safari\//.test(ua)) return "safari";
+  return "unknown";
+}
+
 function collect(): CachedMetadata {
   if (typeof window === "undefined") return {};
 
   const meta: CachedMetadata = {};
-
   if (typeof navigator !== "undefined") {
-    meta.userAgent = navigator.userAgent;
-    meta.language = navigator.language;
+    const nav = navigator as Nav;
+    meta.userAgent = nav.userAgent;
+    meta.language = nav.language;
+    meta.browser = detectBrowser(nav);
   }
 
-  meta.viewport = {
-    width: window.innerWidth,
-    height: window.innerHeight,
-  };
+  meta.viewport = { width: window.innerWidth, height: window.innerHeight };
 
   if (typeof document !== "undefined") {
     meta.referrer = document.referrer || undefined;
