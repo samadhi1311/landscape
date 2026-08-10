@@ -1,7 +1,11 @@
-import type { StorageAdapter } from "../types.js";
-import { MemoryStorage } from "./memory.js";
+import type { StorageAdapter } from "./storage/adapter.js";
+import { MemoryStorage } from "./storage/memory.js";
 
-export class LocalStorageAdapter implements StorageAdapter {
+/**
+ * Tiny localStorage-backed store for config-only values (visitor ID, session, consent).
+ * Never used for the event queue (PRD §5.6).
+ */
+export class ConfigStorage implements StorageAdapter {
   private fallback = new MemoryStorage();
   private available: boolean;
 
@@ -57,6 +61,6 @@ function canUseLocalStorage(): boolean {
   }
 }
 
-export function createDefaultStorage(): StorageAdapter {
-  return new LocalStorageAdapter();
+export function createConfigStorage(): StorageAdapter {
+  return new ConfigStorage();
 }
