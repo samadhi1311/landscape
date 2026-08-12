@@ -16,6 +16,10 @@ export default defineConfig({
     alias: {
       "@hyperreal/landscape-core": path.join(root, "packages/core/src/index.ts"),
       "@hyperreal/landscape-schema": path.join(root, "packages/schema/src/index.ts"),
+      "@hyperreal/landscape-react/react-router": path.join(
+        root,
+        "packages/react/src/react-router.ts",
+      ),
       "@hyperreal/landscape-react": path.join(root, "packages/react/src/index.ts"),
     },
   },

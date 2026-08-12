@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, Route, Routes } from "react-router";
 import { LandscapeProvider } from "@hyperreal/landscape-react";
+import { ReactRouterTracker } from "@hyperreal/landscape-react/react-router";
 import { defineEvents, v } from "@hyperreal/landscape-schema";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage } from "./pages/AboutPage";
@@ -31,6 +32,7 @@ export function App() {
 
   return (
     <LandscapeProvider config={config}>
+      <ReactRouterTracker />
       <div className="layout">
         <p className="eyebrow">@hyperreal/example-react</p>
         <h1>Landscape React adapter</h1>

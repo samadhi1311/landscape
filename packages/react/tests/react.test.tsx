@@ -4,6 +4,7 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { createElement } from "react";
 import { LandscapeClient, MemoryEventStore, MemoryStorage } from "@hyperreal/landscape-core";
 import { LandscapeProvider, usePageView, useTrack } from "../src/index.js";
+import { ReactRouterTracker } from "../src/react-router.js";
 
 function TrackButton() {
   const track = useTrack();
@@ -36,16 +37,20 @@ describe("LandscapeProvider", () => {
           path: "/",
           element: createElement(LandscapeProvider, {
             client,
-            trackRoutes: true,
-            children: createElement(TrackButton),
+            children: [
+              createElement(ReactRouterTracker),
+              createElement(TrackButton),
+            ],
           }),
         },
         {
           path: "/about",
           element: createElement(LandscapeProvider, {
             client,
-            trackRoutes: true,
-            children: createElement("div", null, "About"),
+            children: [
+              createElement(ReactRouterTracker),
+              createElement("div", null, "About"),
+            ],
           }),
         },
       ],
@@ -80,21 +85,13 @@ describe("LandscapeProvider", () => {
     }
 
     const { getByText, rerender } = render(
-      createElement(LandscapeProvider, {
-        client,
-        trackRoutes: false,
-        children: createElement(DisabledPage),
-      }),
+      createElement(LandscapeProvider, { client, children: createElement(DisabledPage) }),
     );
     getByText("noop").click();
     expect(page).not.toHaveBeenCalled();
 
     rerender(
-      createElement(LandscapeProvider, {
-        client,
-        trackRoutes: false,
-        children: createElement(ManualPageButton),
-      }),
+      createElement(LandscapeProvider, { client, children: createElement(ManualPageButton) }),
     );
     getByText("Page").click();
     expect(page).toHaveBeenCalledWith({ manual: true });

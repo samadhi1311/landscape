@@ -4,10 +4,8 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   type ReactNode,
 } from "react";
-import { useLocation } from "react-router";
 import {
   init,
   type EventProperties,
@@ -22,14 +20,12 @@ export interface LandscapeProviderProps {
   config?: LandscapeConfig;
   client?: LandscapeClient;
   children: ReactNode;
-  trackRoutes?: boolean;
 }
 
 export function LandscapeProvider({
   config,
   client: externalClient,
   children,
-  trackRoutes = true,
 }: LandscapeProviderProps) {
   const client = useMemo(() => {
     if (externalClient) return externalClient;
@@ -42,27 +38,7 @@ export function LandscapeProvider({
     };
   }, [client, externalClient]);
 
-  return createElement(
-    LandscapeContext.Provider,
-    { value: client },
-    children,
-    trackRoutes ? createElement(RouteTracker) : null,
-  );
-}
-
-export function RouteTracker() {
-  const client = useLandscape();
-  const location = useLocation();
-  const lastPath = useRef<string | null>(null);
-
-  useEffect(() => {
-    const key = `${location.pathname}${location.search}`;
-    if (lastPath.current === key) return;
-    lastPath.current = key;
-    client.page({ path: location.pathname, search: location.search });
-  }, [client, location.pathname, location.search]);
-
-  return null;
+  return createElement(LandscapeContext.Provider, { value: client }, children);
 }
 
 export function useLandscape(): LandscapeClient {
