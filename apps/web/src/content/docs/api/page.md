@@ -6,12 +6,24 @@ order: 13
 verb: page
 ---
 
-> Coming soon.
+## Signature
 
-<!--
 ```ts
-import { page } from '@hyperreal/landscape-core';
-
-page({ path: '/pricing' });
+function page(properties?: EventProperties): void
 ```
--->
+
+Emits a `$pageview` with `url`, `path`, and `title` when the DOM is available, plus any extra properties you pass.
+
+## Example
+
+```ts
+import { page } from "@hyperreal/landscape-core";
+
+page({ path: "/pricing", title: "Pricing" });
+```
+
+## Notes
+
+- With `autoPageViews: true` (default), `init` already fires one page view in the browser.
+- In SPAs, prefer a router tracker (React Router / Next.js) or call `page()` on each navigation — dynamic `$path` / `$referrer` / UTM are recomputed per emit.
+- Framework adapters set `autoPageViews: false` on the provider so trackers own page views and avoid double counting.

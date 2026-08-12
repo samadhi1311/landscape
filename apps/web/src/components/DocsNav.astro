@@ -5,8 +5,12 @@ const entries = (await getCollection('docs')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
-const start = entries.filter((e) => e.data.section !== 'api');
+const guide = entries.filter(
+  (e) => e.data.section === 'introduction' || e.data.section === 'getting-started',
+);
+const framework = entries.filter((e) => e.data.section === 'framework');
 const api = entries.filter((e) => e.data.section === 'api');
+const migration = entries.filter((e) => e.data.section === 'migration');
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 
@@ -17,21 +21,53 @@ function hrefFor(id: string) {
 function isActive(id: string) {
   return current === hrefFor(id);
 }
+
+type Entry = (typeof entries)[number];
+
+function linkClass(entry: Entry) {
+  return entry.data.section === 'api' || entry.data.verb
+    ? (['docs-nav__link', 'docs-nav__link--verb'] as const)
+    : (['docs-nav__link', 'docs-nav__link--prose'] as const);
+}
+
+function labelFor(entry: Entry) {
+  return entry.data.verb ?? entry.data.title;
+}
 ---
 
 <aside class="docs-nav" aria-label="Documentation">
   <nav class="docs-nav__rail">
     <div class="docs-nav__group">
+      <p class="docs-nav__label">Guide</p>
       <ul class="docs-nav__list">
         {
-          start.map((entry) => (
+          guide.map((entry) => (
             <li>
               <a
-                class:list={['docs-nav__link', 'docs-nav__link--prose', { active: isActive(entry.id) }]}
+                class:list={[...linkClass(entry), { active: isActive(entry.id) }]}
                 href={hrefFor(entry.id)}
                 aria-current={isActive(entry.id) ? 'page' : undefined}
               >
-                {entry.data.title}
+                {labelFor(entry)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="docs-nav__group">
+      <p class="docs-nav__label">Framework</p>
+      <ul class="docs-nav__list">
+        {
+          framework.map((entry) => (
+            <li>
+              <a
+                class:list={[...linkClass(entry), { active: isActive(entry.id) }]}
+                href={hrefFor(entry.id)}
+                aria-current={isActive(entry.id) ? 'page' : undefined}
+              >
+                {labelFor(entry)}
               </a>
             </li>
           ))
@@ -46,11 +82,30 @@ function isActive(id: string) {
           api.map((entry) => (
             <li>
               <a
-                class:list={['docs-nav__link', 'docs-nav__link--verb', { active: isActive(entry.id) }]}
+                class:list={[...linkClass(entry), { active: isActive(entry.id) }]}
                 href={hrefFor(entry.id)}
                 aria-current={isActive(entry.id) ? 'page' : undefined}
               >
-                {entry.data.verb ?? entry.data.title}
+                {labelFor(entry)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="docs-nav__group">
+      <p class="docs-nav__label">Migration</p>
+      <ul class="docs-nav__list">
+        {
+          migration.map((entry) => (
+            <li>
+              <a
+                class:list={[...linkClass(entry), { active: isActive(entry.id) }]}
+                href={hrefFor(entry.id)}
+                aria-current={isActive(entry.id) ? 'page' : undefined}
+              >
+                {labelFor(entry)}
               </a>
             </li>
           ))

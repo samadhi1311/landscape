@@ -5,13 +5,38 @@ section: getting-started
 order: 1
 ---
 
-> Coming soon.
+## Install
 
-<!--
-```ts
-import { init, track } from '@hyperreal/landscape-core';
-
-init({ endpoint: '/api/events' });
-track('signed_up', { plan: 'pro' });
+```bash
+pnpm add @hyperreal/landscape-core
 ```
--->
+
+## First event
+
+```ts
+import { init, track } from "@hyperreal/landscape-core";
+
+init({ endpoint: "/api/events" });
+track("signed_up", { plan: "pro" });
+```
+
+`endpoint` is **your** ingestion URL. Landscape POSTs batches there as `{ events, context? }` — see the wire-format note in the repo README. Until you point `endpoint` (or a custom `transport`) at something that accepts that shape, events buffer locally and retry.
+
+## Minimal options
+
+```ts
+init({
+  endpoint: "/api/events",
+  batchSize: 10,
+  flushIntervalMs: 5000,
+  autoPageViews: true, // default: emit $pageview on init in the browser
+});
+```
+
+## Next steps
+
+- React apps: [Framework · React](/docs/framework/react)
+- Verb reference: [init](/docs/api/init), [track](/docs/api/track), and the rest under API
+- Migrating from another product: [Migration](/docs/migration/ga4)
+
+> Tip: run the monorepo examples (`pnpm dev`) for a mock ingestion server on port 4000 and playgrounds on 4001–4004.

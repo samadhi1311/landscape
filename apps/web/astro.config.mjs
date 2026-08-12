@@ -1,9 +1,9 @@
 // @ts-check
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'astro/config';
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "astro/config";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,6 +14,11 @@ export default defineConfig({
       fs: {
         allow: [root],
       },
+    },
+  },
+  markdown: {
+    shikiConfig: {
+      theme: "min-light",
     },
   },
 });
