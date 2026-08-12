@@ -4,12 +4,18 @@ Embedded, framework-agnostic analytics library by hyperreal.
 
 ## Packages
 
-- `@hyperreal/landscape-core` — runtime pipeline
-- `@hyperreal/landscape-schema` — Valibot event contracts
-- `@hyperreal/landscape-react` — React adapter + route tracking
-- `@hyperreal/landscape-server` — Node/edge server-side client
-- `@hyperreal/landscape-plugins-web-vitals` — CLS/LCP/INP/FCP/TTFB plugin
-- `@hyperreal/landscape-plugins-error-tracking` — unhandled error/rejection plugin
+| Package | Entry points |
+|---|---|
+| `@hyperreal/landscape-core` | `@hyperreal/landscape-core` — runtime pipeline |
+| `@hyperreal/landscape-schema` | `@hyperreal/landscape-schema` — Valibot event contracts (`defineEvents`, `defineEvent`, `assertBackwardCompatible`) |
+| | `@hyperreal/landscape-schema/zod` — Zod adapter (optional peer: `zod`) |
+| `@hyperreal/landscape-react` | `@hyperreal/landscape-react` — `LandscapeProvider`, hooks |
+| | `@hyperreal/landscape-react/react-router` — `ReactRouterTracker` |
+| | `@hyperreal/landscape-react/next-app` — `NextAppRouterTracker` |
+| | `@hyperreal/landscape-react/next-pages` — `NextPagesRouterTracker` |
+| `@hyperreal/landscape-server` | `@hyperreal/landscape-server` — Node/edge server-side client |
+| `@hyperreal/landscape-plugins-web-vitals` | `@hyperreal/landscape-plugins-web-vitals` — CLS/LCP/INP/FCP/TTFB |
+| `@hyperreal/landscape-plugins-error-tracking` | `@hyperreal/landscape-plugins-error-tracking` — unhandled error/rejection |
 
 ## Examples
 
@@ -35,5 +41,5 @@ Example Vite apps alias workspace packages to source for live iteration. Click a
 | `pnpm test` | Run package tests |
 | `pnpm typecheck` | Typecheck all packages |
 | `pnpm lint` | Lint all packages |
-| `pnpm dev` | Run example server + vanilla + react apps |
+| `pnpm dev` | Run example server + all playground apps |
 | `pnpm dev:packages` | Watch-build library packages |
