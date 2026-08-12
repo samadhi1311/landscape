@@ -22,6 +22,10 @@
     "typecheck": {
       "dependsOn": ["^build"],
       "outputs": []
+    },
+    "size-limit": {
+      "dependsOn": ["^build"],
+      "outputs": []
     }
   }
 }

@@ -10,6 +10,9 @@
     "test": "turbo run test",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
+    "size-limit": "turbo run size-limit",
+    "guard": "node scripts/architecture-guard.mjs",
+    "ci": "pnpm build && pnpm lint && pnpm typecheck && pnpm test && pnpm size-limit && pnpm guard",
     "format": "prettier --write ."
   },
   "devDependencies": {
