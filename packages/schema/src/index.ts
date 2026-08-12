@@ -72,4 +72,13 @@ export function defineEvents<TSchemas extends EventSchemaMap>(
   return { schemas, schemaVersion, validator, trackArgs: undefined as never };
 }
 
+export function defineEvent<TName extends string, TSchema extends AnySchema>(
+  name: TName,
+  schema: TSchema,
+  options: { schemaVersion?: string } = {},
+): DefinedEvents<Record<TName, TSchema>> {
+  return defineEvents({ [name]: schema } as Record<TName, TSchema>, options);
+}
+
+export { assertBackwardCompatible } from "./evolution.js";
 export { v };

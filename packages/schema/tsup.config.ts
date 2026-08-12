@@ -1,12 +1,12 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/zod.ts"],
   format: ["esm"],
   dts: false,
   sourcemap: true,
   clean: true,
   treeshake: true,
   target: "es2022",
-  external: ["valibot", "@hyperreal/landscape-core"],
+  external: ["valibot", "@hyperreal/landscape-core", "zod"],
 });

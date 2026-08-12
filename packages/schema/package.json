@@ -8,6 +8,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./zod": {
+      "types": "./dist/zod.d.ts",
+      "import": "./dist/zod.js"
     }
   },
   "main": "./dist/index.js",
@@ -24,12 +28,19 @@
     "valibot": "1.4.2"
   },
   "peerDependencies": {
-    "@hyperreal/landscape-core": "workspace:*"
+    "@hyperreal/landscape-core": "workspace:*",
+    "zod": "^3.0.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@hyperreal/landscape-core": "workspace:*",
     "tsup": "8.5.1",
     "typescript": "7.0.2",
-    "vitest": "4.1.10"
+    "vitest": "4.1.10",
+    "zod": "4.4.3"
   }
 }
