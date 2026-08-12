@@ -1,0 +1,27 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "../../packages/core",
+    "../../packages/react",
+    "../../packages/schema",
+    "../../packages/server",
+    "../../packages/plugin-web-vitals",
+    "../../packages/plugin-error-tracking"
+  ],
+  "entryPointStrategy": "packages",
+  "out": "../../docs/api",
+  "plugin": ["typedoc-plugin-markdown"],
+  "readme": "none",
+  "name": "Landscape API",
+  "includeVersion": false,
+  "githubPages": false,
+  "packageOptions": {
+    "entryPoints": ["src/index.ts"],
+    "readme": "none",
+    "excludePrivate": true,
+    "excludeInternal": true,
+    "excludeExternals": true,
+    "skipErrorChecking": true,
+    "disableSources": true
+  }
+}

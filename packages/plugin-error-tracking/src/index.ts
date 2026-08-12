@@ -1,12 +1,17 @@
 import type { Plugin, PluginContext } from "@hyperreal/landscape-core";
 
+/** Options for {@link errorTrackingPlugin}. */
 export interface ErrorTrackingPluginOptions {
-  /** Override the error event name. Default: "$error". */
+  /** Override the error event name. Default: `"$error"`. */
   errorEventName?: string;
-  /** Override the rejection event name. Default: "$unhandled_rejection". */
+  /** Override the rejection event name. Default: `"$unhandled_rejection"`. */
   rejectionEventName?: string;
 }
 
+/**
+ * Plugin that tracks `window` `error` and `unhandledrejection` events.
+ * @param options Optional event name overrides.
+ */
 export function errorTrackingPlugin(
   options: ErrorTrackingPluginOptions = {},
 ): Plugin {

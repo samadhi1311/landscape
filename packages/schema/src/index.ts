@@ -3,8 +3,10 @@ import type { EventProperties, ValidationResult, Validator } from "@hyperreal/la
 
 type AnySchema = v.BaseSchema<unknown, unknown, v.BaseIssue<unknown>>;
 
+/** Map of event name → Valibot schema. */
 export type EventSchemaMap = Record<string, AnySchema>;
 
+/** Result of {@link defineEvents}: schemas, version, and a core-compatible validator. */
 export interface DefinedEvents<TSchemas extends EventSchemaMap> {
   schemas: TSchemas;
   schemaVersion: string;
@@ -23,6 +25,11 @@ export interface DefinedEvents<TSchemas extends EventSchemaMap> {
   }[keyof TSchemas];
 }
 
+/**
+ * Builds a typed event registry and {@link Validator} from Valibot schemas.
+ * @param schemas Event name → Valibot object schema map.
+ * @param options.schemaVersion Attached to validated events. Default: `"1"`.
+ */
 export function defineEvents<TSchemas extends EventSchemaMap>(
   schemas: TSchemas,
   options: { schemaVersion?: string } = {},
@@ -72,6 +79,11 @@ export function defineEvents<TSchemas extends EventSchemaMap>(
   return { schemas, schemaVersion, validator, trackArgs: undefined as never };
 }
 
+/**
+ * Convenience wrapper for a single named Valibot event schema.
+ * @param name Event name.
+ * @param schema Valibot schema for the event properties.
+ */
 export function defineEvent<TName extends string, TSchema extends AnySchema>(
   name: TName,
   schema: TSchema,

@@ -3,8 +3,10 @@ import type { EventProperties, ValidationResult, Validator } from "@hyperreal/la
 
 type AnyZodSchema = z.ZodType;
 
+/** Map of event name → Zod schema. */
 export type ZodEventSchemaMap = Record<string, AnyZodSchema>;
 
+/** Result of {@link defineEventsZod}: schemas, version, and a core-compatible validator. */
 export interface DefinedZodEvents<TSchemas extends ZodEventSchemaMap> {
   schemas: TSchemas;
   schemaVersion: string;
@@ -23,6 +25,11 @@ export interface DefinedZodEvents<TSchemas extends ZodEventSchemaMap> {
   }[keyof TSchemas];
 }
 
+/**
+ * Builds a typed event registry and {@link Validator} from Zod schemas.
+ * @param schemas Event name → Zod schema map.
+ * @param options.schemaVersion Attached to validated events. Default: `"1"`.
+ */
 export function defineEventsZod<TSchemas extends ZodEventSchemaMap>(
   schemas: TSchemas,
   options: { schemaVersion?: string } = {},
@@ -72,6 +79,11 @@ export function defineEventsZod<TSchemas extends ZodEventSchemaMap>(
   return { schemas, schemaVersion, validator, trackArgs: undefined as never };
 }
 
+/**
+ * Convenience wrapper for a single named Zod event schema.
+ * @param name Event name.
+ * @param schema Zod schema for the event properties.
+ */
 export function defineEventZod<TName extends string, TSchema extends AnyZodSchema>(
   name: TName,
   schema: TSchema,

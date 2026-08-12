@@ -7,27 +7,40 @@ import type {
   Validator,
 } from "@hyperreal/landscape-core";
 
+/** Per-call context for server-side event emission. */
 export interface ServerEventContext {
   visitorId?: string;
   sessionId?: string;
   userId?: string;
+  /** Request headers used for CDN country resolution. */
   headers?: HeaderLookup;
   timeZone?: string;
   locale?: string;
 }
 
+/** Configuration for {@link LandscapeServerClient}. */
 export interface LandscapeServerConfig {
+  /** Host ingestion URL. Used by the default {@link HttpTransport}. */
   endpoint?: string;
+  /** Custom transport. Overrides `endpoint` when provided. */
   transport?: Transport;
+  /** Optional schema validator for non-`$`-prefixed events. */
   validator?: Validator;
+  /** Max events per batch before flush. Default: `10`. */
   batchSize?: number;
+  /** Interval flush cadence in ms. Default: `5000`. */
   flushIntervalMs?: number;
+  /** Properties merged into every tracked event. */
   defaultProperties?: EventProperties;
   /** Custom CDN/proxy header names for country resolution. */
   countryHeaders?: string[];
   onError?: (error: unknown, source: string) => void;
 }
 
+/**
+ * Lightweight Node/edge client for server-side event emission.
+ * Batches in memory and flushes via transport; no browser persistence.
+ */
 export class LandscapeServerClient {
   private buffer: LandscapeEvent[] = [];
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -51,6 +64,13 @@ export class LandscapeServerClient {
     this.start();
   }
 
+  /**
+   * Records a server-side event.
+   * @param name Event name.
+   * @param properties Event properties.
+   * @param context Optional visitor/session/user and geo hints from the request.
+   * @returns The recorded event, or `undefined` on validation failure.
+   */
   track(
     name: string,
     properties: EventProperties = {},
@@ -112,6 +132,7 @@ export class LandscapeServerClient {
     }
   }
 
+  /** Sends the current in-memory batch via transport. */
   async flush(): Promise<void> {
     if (this.buffer.length === 0 || this.flushing) return;
     this.flushing = true;
@@ -127,6 +148,7 @@ export class LandscapeServerClient {
     }
   }
 
+  /** Stops the interval timer and flushes remaining events. */
   async shutdown(): Promise<void> {
     this.stop();
     await this.flush();
@@ -150,6 +172,10 @@ export class LandscapeServerClient {
   }
 }
 
+/**
+ * Creates a {@link LandscapeServerClient}.
+ * @param config Server client configuration.
+ */
 export function createServerClient(
   config: LandscapeServerConfig = {},
 ): LandscapeServerClient {

@@ -2,6 +2,21 @@
 
 Embedded, framework-agnostic analytics library by hyperreal.
 
+## Quick start
+
+```bash
+pnpm add @hyperreal/landscape-core
+```
+
+```ts
+import { init, track } from "@hyperreal/landscape-core";
+
+init({ endpoint: "/api/events" });
+track("signed_up", { plan: "pro" });
+```
+
+Full API reference: [docs/api](./docs/api). React: `@hyperreal/landscape-react`.
+
 ## Packages
 
 | Package | Entry points |
@@ -51,5 +66,6 @@ Hosts should merge `context` into each event's `properties` on ingest (see `exam
 | `pnpm typecheck` | Typecheck all packages |
 | `pnpm lint` | Lint all packages |
 | `pnpm ci` | build → lint → typecheck → test → size-limit → architecture guard |
+| `pnpm docs:api` | Regenerate markdown API reference under `docs/api` |
 | `pnpm dev` | Run example server + all playground apps |
 | `pnpm dev:packages` | Watch-build library packages |

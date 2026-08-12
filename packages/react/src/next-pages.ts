@@ -2,6 +2,10 @@ import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { useLandscape } from "./index.js";
 
+/**
+ * Emits `$pageview` on Next.js Pages Router `routeChangeComplete`.
+ * Render inside a `LandscapeProvider`.
+ */
 export function NextPagesRouterTracker(): null {
   const client = useLandscape();
   const router = useRouter();

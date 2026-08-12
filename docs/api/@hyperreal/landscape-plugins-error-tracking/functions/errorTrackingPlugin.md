@@ -1,0 +1,23 @@
+[**Landscape API**](../../../README.md)
+
+***
+
+[Landscape API](../../../README.md) / [@hyperreal/landscape-plugins-error-tracking](../README.md) / errorTrackingPlugin
+
+# Function: errorTrackingPlugin()
+
+> **errorTrackingPlugin**(`options?`): `Plugin`
+
+Plugin that tracks `window` `error` and `unhandledrejection` events.
+
+## Parameters
+
+### options?
+
+[`ErrorTrackingPluginOptions`](../interfaces/ErrorTrackingPluginOptions.md) = `{}`
+
+Optional event name overrides.
+
+## Returns
+
+`Plugin`

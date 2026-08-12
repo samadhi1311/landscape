@@ -4,6 +4,10 @@ import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useLandscape } from "./index.js";
 
+/**
+ * Emits `$pageview` on Next.js App Router pathname/search changes (deduped).
+ * Client component — render inside a `LandscapeProvider`.
+ */
 export function NextAppRouterTracker(): null {
   const client = useLandscape();
   const pathname = usePathname();

@@ -1,11 +1,16 @@
 import type { Plugin, PluginContext } from "@hyperreal/landscape-core";
 import { onCLS, onFCP, onINP, onLCP, onTTFB, type Metric } from "web-vitals";
 
+/** Options for {@link webVitalsPlugin}. */
 export interface WebVitalsPluginOptions {
-  /** Prefix for the tracked event name. Default: empty → "web_vital". */
+  /** Prefix for the tracked event name. Default: empty → `"web_vital"`. */
   eventPrefix?: string;
 }
 
+/**
+ * Plugin that reports CLS/LCP/INP/FCP/TTFB via `web-vitals`.
+ * @param options Optional event name prefix.
+ */
 export function webVitalsPlugin(options: WebVitalsPluginOptions = {}): Plugin {
   const eventName = `${options.eventPrefix ?? ""}web_vital`;
 

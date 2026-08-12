@@ -1,0 +1,39 @@
+[**Landscape API**](../../../../README.md)
+
+***
+
+[Landscape API](../../../../README.md) / [@hyperreal/landscape-schema](../../README.md) / [zod](../README.md) / DefinedZodEvents
+
+# Interface: DefinedZodEvents\<TSchemas\>
+
+Result of [defineEventsZod](../functions/defineEventsZod.md): schemas, version, and a core-compatible validator.
+
+## Type Parameters
+
+### TSchemas
+
+`TSchemas` *extends* [`ZodEventSchemaMap`](../type-aliases/ZodEventSchemaMap.md)
+
+## Properties
+
+### schemas
+
+> **schemas**: `TSchemas`
+
+***
+
+### schemaVersion
+
+> **schemaVersion**: `string`
+
+***
+
+### trackArgs
+
+> **trackArgs**: \{ \[K in string \| number \| symbol\]: \[name: K, properties: output\<TSchemas\[K\]\> extends EventProperties ? output\<TSchemas\[K\]\> : EventProperties\] \}\[keyof `TSchemas`\]
+
+***
+
+### validator
+
+> **validator**: `Validator`\<\{ `name`: keyof `TSchemas` & `string`; `properties`: `EventProperties`; `schemaVersion`: `string`; \}\>
