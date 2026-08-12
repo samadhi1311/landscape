@@ -1,8 +1,12 @@
+import type { PathRedactor } from "./path-redaction.js";
+
 /** Privacy allow-list — snapshot-tested so collectors never silently grow (PRD §16). */
 export const METADATA_COLLECTORS = [
   "userAgent",
   "browser",
+  "deviceCategory",
   "viewport",
+  "screen",
   "referrer",
   "utm",
   "language",
@@ -21,27 +25,59 @@ export type BrowserName =
   | "safari"
   | "unknown";
 
+export type DeviceCategory = "mobile" | "tablet" | "desktop";
+
+/** Static fields — collected once per page load (PRD §15.2). */
 export interface CachedMetadata {
   userAgent?: string;
   browser?: BrowserName;
+  deviceCategory?: DeviceCategory;
   viewport?: { width: number; height: number };
-  referrer?: string;
-  utm?: Record<string, string>;
+  screen?: { width: number; height: number };
   language?: string;
   timezone?: string;
-  path?: string;
 }
 
-type Nav = Navigator & { brave?: object };
+/** Navigation-dependent fields — recomputed on every emit. */
+export interface DynamicMetadata {
+  path?: string;
+  referrer?: string;
+  utm?: Record<string, string>;
+}
+
+type Nav = Navigator & { brave?: object; maxTouchPoints?: number };
 
 let cache: CachedMetadata | null = null;
 
-/** Collect metadata once and cache (PRD §15.2). */
+/** Collect static metadata once and cache (PRD §15.2). */
 export function getCachedMetadata(enabled = true): CachedMetadata {
   if (!enabled) return {};
   if (cache) return cache;
-  cache = collect();
+  cache = collectStatic();
   return cache;
+}
+
+/** Fresh path / referrer / utm for the current navigation. */
+export function getDynamicMeta(
+  enabled = true,
+  redactPath?: PathRedactor,
+): DynamicMetadata {
+  if (!enabled) return {};
+  if (typeof window === "undefined") return {};
+
+  const meta: DynamicMetadata = {};
+
+  if (typeof document !== "undefined") {
+    meta.referrer = document.referrer || undefined;
+  }
+
+  if (typeof location !== "undefined") {
+    const raw = location.pathname;
+    meta.path = redactPath ? redactPath(raw) : raw;
+    meta.utm = collectUtm(location.search);
+  }
+
+  return meta;
 }
 
 export function resetMetadataCache(): void {
@@ -60,7 +96,18 @@ export function detectBrowser(nav: Nav): BrowserName {
   return "unknown";
 }
 
-function collect(): CachedMetadata {
+/** Mobile / tablet / desktop from UA + touch points. Exported for tests. */
+export function detectDeviceCategory(nav: Nav): DeviceCategory {
+  const ua = nav.userAgent;
+  const isIPadOS = /Macintosh/.test(ua) && (nav.maxTouchPoints ?? 0) > 1;
+  if (/iPad/.test(ua) || isIPadOS || (/Android/.test(ua) && !/Mobile/.test(ua))) {
+    return "tablet";
+  }
+  if (/Mobi|iPhone|iPod|Android/.test(ua)) return "mobile";
+  return "desktop";
+}
+
+function collectStatic(): CachedMetadata {
   if (typeof window === "undefined") return {};
 
   const meta: CachedMetadata = {};
@@ -69,17 +116,13 @@ function collect(): CachedMetadata {
     meta.userAgent = nav.userAgent;
     meta.language = nav.language;
     meta.browser = detectBrowser(nav);
+    meta.deviceCategory = detectDeviceCategory(nav);
   }
 
   meta.viewport = { width: window.innerWidth, height: window.innerHeight };
 
-  if (typeof document !== "undefined") {
-    meta.referrer = document.referrer || undefined;
-  }
-
-  if (typeof location !== "undefined") {
-    meta.path = location.pathname;
-    meta.utm = collectUtm(location.search);
+  if (typeof screen !== "undefined") {
+    meta.screen = { width: screen.width, height: screen.height };
   }
 
   try {

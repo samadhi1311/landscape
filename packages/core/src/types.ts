@@ -73,8 +73,11 @@ export type {
 } from "./storage/adapter.js";
 export type { Transport } from "./transport/transport.js";
 
+import type { PathRedactor } from "./path-redaction.js";
 import type { EventStore, StorageAdapter } from "./storage/adapter.js";
 import type { Transport } from "./transport/transport.js";
+
+export type { PathRedactor };
 
 export interface LandscapeConfig {
   endpoint?: string;
@@ -99,6 +102,8 @@ export interface LandscapeConfig {
   defaultConsent?: boolean;
   /** Toggle automatic metadata collectors. Defaults to enabled. */
   collectMetadata?: boolean;
+  /** Opt-in PII path stripping for `$path` (identity / no-op by default). */
+  redactPath?: PathRedactor;
   debug?: boolean;
   onError?: (error: unknown, source: string) => void;
   autoPageViews?: boolean;

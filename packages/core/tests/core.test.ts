@@ -128,6 +128,37 @@ describe("Pipeline", () => {
     expect(await store.count()).toBe(0);
     pipeline.stop();
   });
+
+  it("recomputes $path across navigations and applies redactPath", async () => {
+    const sent: LandscapeEvent[][] = [];
+    const original = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    const pipeline = new Pipeline({
+      transport: {
+        async send(batch) {
+          sent.push(batch);
+        },
+      },
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+      collectMetadata: true,
+      redactPath: (path) => path.replace(/\/\d+(?=\/|$)/g, "/:id"),
+    });
+    await pipeline.start();
+
+    history.replaceState({}, "", "/users/123");
+    const first = pipeline.emit("nav_a");
+    expect(first?.properties.$path).toBe("/users/:id");
+
+    history.replaceState({}, "", "/posts/99/edit");
+    const second = pipeline.emit("nav_b");
+    expect(second?.properties.$path).toBe("/posts/:id/edit");
+
+    await pipeline.flush();
+    history.replaceState({}, "", original);
+    pipeline.stop();
+  });
 });
 
 describe("LandscapeClient", () => {

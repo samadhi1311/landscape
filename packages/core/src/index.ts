@@ -32,8 +32,19 @@ export type {
   Validator,
 } from "./types.js";
 
-export { METADATA_COLLECTORS, getCachedMetadata, resetMetadataCache } from "./metadata.js";
-export type { BrowserName } from "./metadata.js";
+export {
+  METADATA_COLLECTORS,
+  getCachedMetadata,
+  getDynamicMeta,
+  resetMetadataCache,
+} from "./metadata.js";
+export type { BrowserName, DeviceCategory } from "./metadata.js";
+export {
+  combineRedactors,
+  redactNumericSegments,
+  redactUuidSegments,
+} from "./path-redaction.js";
+export type { PathRedactor } from "./path-redaction.js";
 export { MemoryStorage, MemoryEventStore } from "./storage/memory.js";
 export { IndexedDbEventStore } from "./storage/indexeddb.js";
 export { ConfigStorage, createConfigStorage } from "./config-storage.js";

@@ -1,7 +1,7 @@
 import { Batcher } from "./batcher.js";
 import { ConsentManager } from "./consent.js";
 import { createId } from "./id.js";
-import { getCachedMetadata } from "./metadata.js";
+import { getCachedMetadata, getDynamicMeta } from "./metadata.js";
 import { PluginHost } from "./plugin.js";
 import { EventQueue } from "./queue.js";
 import { RetryScheduler } from "./retry-scheduler.js";
@@ -13,6 +13,7 @@ import type {
   EventProperties,
   LandscapeConfig,
   LandscapeEvent,
+  PathRedactor,
   Plugin,
   Transport,
   Validator,
@@ -37,6 +38,7 @@ export class Pipeline {
   private validator?: Validator;
   private enrichers: Enricher[];
   private collectMetadata: boolean;
+  private redactPath?: PathRedactor;
   private userId?: string;
   private userTraits: EventProperties = {};
   private onError?: (error: unknown, source: string) => void;
@@ -48,6 +50,7 @@ export class Pipeline {
     this.enrichers = config.enrichers ?? [];
     this.onError = config.onError;
     this.collectMetadata = config.collectMetadata !== false;
+    this.redactPath = config.redactPath;
 
     this.visitor = new VisitorManager(config.storage);
     this.session = new SessionManager(
@@ -115,13 +118,13 @@ export class Pipeline {
 
     const visitor = this.visitor.getOrCreate();
     const session = this.session.touch(visitor.id);
-    const meta = getCachedMetadata(this.collectMetadata);
+    const flatMeta = this.flatMeta();
 
     let event: LandscapeEvent = {
       id: createId(),
       name,
       properties: {
-        ...flattenMeta(meta),
+        ...flatMeta,
         ...properties,
       },
       timestamp: Date.now(),
@@ -139,7 +142,7 @@ export class Pipeline {
       if (result.data && typeof result.data === "object") {
         const data = result.data as { properties?: EventProperties; schemaVersion?: string };
         if (data.properties) {
-          event.properties = { ...flattenMeta(meta), ...data.properties };
+          event.properties = { ...flatMeta, ...data.properties };
         }
         if (data.schemaVersion) event.schemaVersion = data.schemaVersion;
       }
@@ -201,6 +204,13 @@ export class Pipeline {
     this.retry.reset();
   }
 
+  private flatMeta(): EventProperties {
+    return flattenMeta(
+      getCachedMetadata(this.collectMetadata),
+      getDynamicMeta(this.collectMetadata, this.redactPath),
+    );
+  }
+
   private async sendBatch(batch: LandscapeEvent[]): Promise<void> {
     this.plugins.onFlush(batch);
     // Persist first so unload/crash does not lose the batch (PRD §7.7).
@@ -245,20 +255,28 @@ export class Pipeline {
   }
 }
 
-function flattenMeta(meta: ReturnType<typeof getCachedMetadata>): EventProperties {
+function flattenMeta(
+  staticMeta: ReturnType<typeof getCachedMetadata>,
+  dynamicMeta: ReturnType<typeof getDynamicMeta>,
+): EventProperties {
   const out: EventProperties = {};
-  if (meta.userAgent) out.$userAgent = meta.userAgent;
-  if (meta.browser) out.$browser = meta.browser;
-  if (meta.language) out.$language = meta.language;
-  if (meta.timezone) out.$timezone = meta.timezone;
-  if (meta.path) out.$path = meta.path;
-  if (meta.referrer) out.$referrer = meta.referrer;
-  if (meta.viewport) {
-    out.$viewportWidth = meta.viewport.width;
-    out.$viewportHeight = meta.viewport.height;
+  if (staticMeta.userAgent) out.$userAgent = staticMeta.userAgent;
+  if (staticMeta.browser) out.$browser = staticMeta.browser;
+  if (staticMeta.deviceCategory) out.$deviceCategory = staticMeta.deviceCategory;
+  if (staticMeta.language) out.$language = staticMeta.language;
+  if (staticMeta.timezone) out.$timezone = staticMeta.timezone;
+  if (staticMeta.viewport) {
+    out.$viewportWidth = staticMeta.viewport.width;
+    out.$viewportHeight = staticMeta.viewport.height;
   }
-  if (meta.utm) {
-    for (const [key, value] of Object.entries(meta.utm)) {
+  if (staticMeta.screen) {
+    out.$screenWidth = staticMeta.screen.width;
+    out.$screenHeight = staticMeta.screen.height;
+  }
+  if (dynamicMeta.path) out.$path = dynamicMeta.path;
+  if (dynamicMeta.referrer) out.$referrer = dynamicMeta.referrer;
+  if (dynamicMeta.utm) {
+    for (const [key, value] of Object.entries(dynamicMeta.utm)) {
       out[`$${key}`] = value;
     }
   }
