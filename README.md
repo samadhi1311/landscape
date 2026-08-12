@@ -33,6 +33,15 @@ pnpm dev
 
 Example Vite apps alias workspace packages to source for live iteration. Click actions in either playground, then open the dashboard view to see events from the mock server.
 
+## Wire format
+
+`HttpTransport` POSTs JSON as `{ events, context? }`:
+
+- `events` — batch of events; static per-page metadata keys that are identical across the batch are stripped from each event's `properties`
+- `context` — those shared keys (`$userAgent`, `$browser`, `$deviceCategory`, `$language`, `$timezone`, `$country`, `$countrySource`, viewport/screen dims), when any could be hoisted
+
+Hosts should merge `context` into each event's `properties` on ingest (see `examples/server`). Custom `Transport` implementations are unaffected.
+
 ## Scripts
 
 | Command | Description |
@@ -41,5 +50,6 @@ Example Vite apps alias workspace packages to source for live iteration. Click a
 | `pnpm test` | Run package tests |
 | `pnpm typecheck` | Typecheck all packages |
 | `pnpm lint` | Lint all packages |
+| `pnpm ci` | build → lint → typecheck → test → size-limit → architecture guard |
 | `pnpm dev` | Run example server + all playground apps |
 | `pnpm dev:packages` | Watch-build library packages |

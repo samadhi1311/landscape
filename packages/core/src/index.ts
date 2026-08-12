@@ -55,7 +55,8 @@ export type {
 export { MemoryStorage, MemoryEventStore } from "./storage/memory.js";
 export { IndexedDbEventStore } from "./storage/indexeddb.js";
 export { ConfigStorage, createConfigStorage } from "./config-storage.js";
-export { HttpTransport } from "./transport/http.js";
+export { HttpTransport, splitBatchContext, STATIC_CONTEXT_KEYS } from "./transport/http.js";
+export type { WireEnvelope } from "./transport/http.js";
 
 let client: LandscapeClient | null = null;
 

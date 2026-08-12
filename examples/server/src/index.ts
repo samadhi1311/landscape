@@ -26,13 +26,22 @@ app.get("/health", (_req, res) => {
 
 app.post("/events", (req, res) => {
   const batch = Array.isArray(req.body?.events) ? (req.body.events as StoredEvent[]) : [];
+  const context =
+    req.body?.context && typeof req.body.context === "object" && !Array.isArray(req.body.context)
+      ? (req.body.context as Record<string, unknown>)
+      : {};
+
   for (const event of batch) {
-    events.push(event);
-    console.log(`[ingest] ${event.name}`, {
-      id: event.id,
-      sessionId: event.sessionId,
-      visitorId: event.visitorId,
-      properties: event.properties,
+    const merged: StoredEvent = {
+      ...event,
+      properties: { ...context, ...(event.properties ?? {}) },
+    };
+    events.push(merged);
+    console.log(`[ingest] ${merged.name}`, {
+      id: merged.id,
+      sessionId: merged.sessionId,
+      visitorId: merged.visitorId,
+      properties: merged.properties,
     });
   }
   res.status(202).json({ accepted: batch.length, total: events.length });
