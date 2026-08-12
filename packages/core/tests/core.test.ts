@@ -5,6 +5,7 @@ import { Pipeline } from "../src/pipeline.js";
 import { MemoryEventStore, MemoryStorage } from "../src/storage/memory.js";
 import type { LandscapeEvent, Transport } from "../src/types.js";
 import { LandscapeClient } from "../src/index.js";
+import { resetMetadataCache } from "../src/metadata.js";
 
 function makeEvent(id: string, timestamp = Date.now()): LandscapeEvent {
   return {
@@ -157,6 +158,24 @@ describe("Pipeline", () => {
 
     await pipeline.flush();
     history.replaceState({}, "", original);
+    pipeline.stop();
+  });
+
+  it("attaches $country from config.country", async () => {
+    resetMetadataCache();
+    const pipeline = new Pipeline({
+      transport: { async send() {} },
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+      collectMetadata: true,
+      country: "DE",
+    });
+    await pipeline.start();
+    const event = pipeline.emit("geo_test");
+    expect(event?.properties.$country).toBe("DE");
+    expect(event?.properties.$countrySource).toBe("cdn");
     pipeline.stop();
   });
 });

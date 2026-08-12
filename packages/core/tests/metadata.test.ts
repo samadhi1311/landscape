@@ -30,6 +30,7 @@ describe("metadata", () => {
         "utm",
         "language",
         "timezone",
+        "country",
         "path",
       ]
     `);
@@ -43,6 +44,13 @@ describe("metadata", () => {
     expect(first.browser).toBeDefined();
     expect(first.deviceCategory).toBeDefined();
     expect(first.screen).toBeDefined();
+  });
+
+  it("includes country when presetCountry is supplied", () => {
+    resetMetadataCache();
+    const meta = getCachedMetadata(true, "LK");
+    expect(meta.country).toBe("LK");
+    expect(meta.countrySource).toBe("cdn");
   });
 
   it("returns empty when disabled", () => {

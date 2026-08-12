@@ -45,6 +45,13 @@ export {
   redactUuidSegments,
 } from "./path-redaction.js";
 export type { PathRedactor } from "./path-redaction.js";
+export { resolveCountry } from "./country.js";
+export type {
+  CountryResult,
+  CountrySource,
+  HeaderLookup,
+  ResolveCountryOptions,
+} from "./country.js";
 export { MemoryStorage, MemoryEventStore } from "./storage/memory.js";
 export { IndexedDbEventStore } from "./storage/indexeddb.js";
 export { ConfigStorage, createConfigStorage } from "./config-storage.js";

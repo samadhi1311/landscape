@@ -104,6 +104,8 @@ export interface LandscapeConfig {
   collectMetadata?: boolean;
   /** Opt-in PII path stripping for `$path` (identity / no-op by default). */
   redactPath?: PathRedactor;
+  /** Host-supplied pre-resolved country (e.g. SSR from a CDN header); short-circuits timezone/locale fallback. */
+  country?: string;
   debug?: boolean;
   onError?: (error: unknown, source: string) => void;
   autoPageViews?: boolean;

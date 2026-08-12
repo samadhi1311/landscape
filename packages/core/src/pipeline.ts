@@ -38,6 +38,7 @@ export class Pipeline {
   private validator?: Validator;
   private enrichers: Enricher[];
   private collectMetadata: boolean;
+  private presetCountry?: string;
   private redactPath?: PathRedactor;
   private userId?: string;
   private userTraits: EventProperties = {};
@@ -50,6 +51,7 @@ export class Pipeline {
     this.enrichers = config.enrichers ?? [];
     this.onError = config.onError;
     this.collectMetadata = config.collectMetadata !== false;
+    this.presetCountry = config.country;
     this.redactPath = config.redactPath;
 
     this.visitor = new VisitorManager(config.storage);
@@ -206,7 +208,7 @@ export class Pipeline {
 
   private flatMeta(): EventProperties {
     return flattenMeta(
-      getCachedMetadata(this.collectMetadata),
+      getCachedMetadata(this.collectMetadata, this.presetCountry),
       getDynamicMeta(this.collectMetadata, this.redactPath),
     );
   }
@@ -265,6 +267,8 @@ function flattenMeta(
   if (staticMeta.deviceCategory) out.$deviceCategory = staticMeta.deviceCategory;
   if (staticMeta.language) out.$language = staticMeta.language;
   if (staticMeta.timezone) out.$timezone = staticMeta.timezone;
+  if (staticMeta.country) out.$country = staticMeta.country;
+  if (staticMeta.countrySource) out.$countrySource = staticMeta.countrySource;
   if (staticMeta.viewport) {
     out.$viewportWidth = staticMeta.viewport.width;
     out.$viewportHeight = staticMeta.viewport.height;

@@ -1,3 +1,5 @@
+import type { CountrySource } from "./country.js";
+import { resolveCountry } from "./country.js";
 import type { PathRedactor } from "./path-redaction.js";
 
 /** Privacy allow-list — snapshot-tested so collectors never silently grow (PRD §16). */
@@ -11,6 +13,7 @@ export const METADATA_COLLECTORS = [
   "utm",
   "language",
   "timezone",
+  "country",
   "path",
 ] as const;
 
@@ -36,6 +39,8 @@ export interface CachedMetadata {
   screen?: { width: number; height: number };
   language?: string;
   timezone?: string;
+  country?: string;
+  countrySource?: CountrySource;
 }
 
 /** Navigation-dependent fields — recomputed on every emit. */
@@ -48,12 +53,14 @@ export interface DynamicMetadata {
 type Nav = Navigator & { brave?: object; maxTouchPoints?: number };
 
 let cache: CachedMetadata | null = null;
+let cachePresetCountry: string | undefined;
 
 /** Collect static metadata once and cache (PRD §15.2). */
-export function getCachedMetadata(enabled = true): CachedMetadata {
+export function getCachedMetadata(enabled = true, presetCountry?: string): CachedMetadata {
   if (!enabled) return {};
-  if (cache) return cache;
-  cache = collectStatic();
+  if (cache && cachePresetCountry === presetCountry) return cache;
+  cachePresetCountry = presetCountry;
+  cache = collectStatic(presetCountry);
   return cache;
 }
 
@@ -82,6 +89,7 @@ export function getDynamicMeta(
 
 export function resetMetadataCache(): void {
   cache = null;
+  cachePresetCountry = undefined;
 }
 
 /** Brave via `navigator.brave`; else UA tokens. Exported for tests. */
@@ -107,7 +115,7 @@ export function detectDeviceCategory(nav: Nav): DeviceCategory {
   return "desktop";
 }
 
-function collectStatic(): CachedMetadata {
+function collectStatic(presetCountry?: string): CachedMetadata {
   if (typeof window === "undefined") return {};
 
   const meta: CachedMetadata = {};
@@ -129,6 +137,16 @@ function collectStatic(): CachedMetadata {
     meta.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   } catch {
     /* ignore */
+  }
+
+  const { country, source } = resolveCountry({
+    presetCountry,
+    timeZone: meta.timezone,
+    locale: meta.language,
+  });
+  if (country) {
+    meta.country = country;
+    meta.countrySource = source;
   }
 
   return meta;

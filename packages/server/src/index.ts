@@ -1,6 +1,7 @@
-import { HttpTransport } from "@hyperreal/landscape-core";
+import { HttpTransport, resolveCountry } from "@hyperreal/landscape-core";
 import type {
   EventProperties,
+  HeaderLookup,
   LandscapeEvent,
   Transport,
   Validator,
@@ -10,6 +11,9 @@ export interface ServerEventContext {
   visitorId?: string;
   sessionId?: string;
   userId?: string;
+  headers?: HeaderLookup;
+  timeZone?: string;
+  locale?: string;
 }
 
 export interface LandscapeServerConfig {
@@ -19,6 +23,8 @@ export interface LandscapeServerConfig {
   batchSize?: number;
   flushIntervalMs?: number;
   defaultProperties?: EventProperties;
+  /** Custom CDN/proxy header names for country resolution. */
+  countryHeaders?: string[];
   onError?: (error: unknown, source: string) => void;
 }
 
@@ -69,10 +75,26 @@ export class LandscapeServerClient {
         }
       }
 
+      const eventProps: EventProperties = {
+        ...(this.config.defaultProperties ?? {}),
+        ...properties,
+      };
+
+      const { country, source } = resolveCountry({
+        headers: context.headers,
+        extraHeaders: this.config.countryHeaders,
+        timeZone: context.timeZone,
+        locale: context.locale,
+      });
+      if (country) {
+        eventProps.$country = country;
+        eventProps.$countrySource = source;
+      }
+
       const event: LandscapeEvent = {
         id: createId(),
         name,
-        properties: { ...(this.config.defaultProperties ?? {}), ...properties },
+        properties: eventProps,
         timestamp: Date.now(),
         sessionId: context.sessionId ?? this.sessionId,
         visitorId: context.visitorId ?? this.visitorId,

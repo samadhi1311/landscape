@@ -111,4 +111,43 @@ describe("LandscapeServerClient", () => {
     expect(sent).toHaveLength(1);
     await client.shutdown();
   });
+
+  it("resolves $country from request headers", async () => {
+    const sent: LandscapeEvent[][] = [];
+    const client = createServerClient({
+      transport: {
+        async send(batch) {
+          sent.push(batch);
+        },
+      },
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+    });
+
+    const event = client.track(
+      "page_view",
+      {},
+      { headers: { "cf-ipcountry": "LK" } },
+    );
+    expect(event?.properties.$country).toBe("LK");
+    expect(event?.properties.$countrySource).toBe("cdn");
+    await client.shutdown();
+  });
+
+  it("respects custom countryHeaders config", () => {
+    const client = createServerClient({
+      countryHeaders: ["X-Geo-Country"],
+    });
+    const event = client.track("x", {}, { headers: { "X-Geo-Country": "JP" } });
+    expect(event?.properties.$country).toBe("JP");
+    void client.shutdown();
+  });
+
+  it("omits $country when no signal is available", () => {
+    const client = createServerClient();
+    const event = client.track("x");
+    expect(event?.properties.$country).toBeUndefined();
+    expect(event?.properties.$countrySource).toBeUndefined();
+    void client.shutdown();
+  });
 });
