@@ -6,7 +6,7 @@ const root = path.resolve(fileURLToPath(new URL("../..", import.meta.url)));
 
 export default defineConfig({
   server: {
-    port: 5173,
+    port: 4001,
     strictPort: true,
     fs: { allow: [root] },
   },

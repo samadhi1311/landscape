@@ -1,3 +1,4 @@
+import "../../shared/landscape-ui.css";
 import { init } from "@hyperreal/landscape-core";
 import { defineEvents, v } from "@hyperreal/landscape-schema";
 

@@ -8,7 +8,7 @@ const root = path.resolve(fileURLToPath(new URL("../..", import.meta.url)));
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 5174,
+    port: 4002,
     strictPort: true,
     fs: { allow: [root] },
   },

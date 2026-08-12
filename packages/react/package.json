@@ -34,7 +34,7 @@
   },
   "peerDependencies": {
     "@hyperreal/landscape-core": "workspace:*",
-    "next": "^14.0.0 || ^15.0.0",
+    "next": "^14.0.0 || ^15.0.0 || ^16.0.0",
     "react": "^19.0.0",
     "react-router": "^7.0.0 || ^8.0.0"
   },
@@ -52,7 +52,7 @@
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
     "happy-dom": "20.11.2",
-    "next": "15.5.2",
+    "next": "16.3.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-router": "8.3.0",

@@ -34,11 +34,11 @@ export function DashboardPage() {
   }, []);
 
   return (
-    <section className="panel">
+    <section className="panel panel-fill">
       <h2>In-app dashboard</h2>
       <p>Reads from the host-owned mock ingestion API.</p>
-      {error ? <pre>{error}</pre> : null}
-      <pre>{data ? JSON.stringify(data, null, 2) : "Loading…"}</pre>
+      {error ? <pre className="json-output json-output--compact">{error}</pre> : null}
+      <pre className="json-output">{data ? JSON.stringify(data, null, 2) : "Loading…"}</pre>
     </section>
   );
 }

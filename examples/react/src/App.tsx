@@ -1,8 +1,9 @@
 import { useMemo } from "react";
-import { Link, Route, Routes } from "react-router";
+import { Route, Routes } from "react-router";
 import { LandscapeProvider } from "@hyperreal/landscape-react";
 import { ReactRouterTracker } from "@hyperreal/landscape-react/react-router";
 import { defineEvents, v } from "@hyperreal/landscape-schema";
+import { Nav } from "./components/Nav";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage } from "./pages/AboutPage";
 import { PricingPage } from "./pages/PricingPage";
@@ -33,23 +34,20 @@ export function App() {
   return (
     <LandscapeProvider config={config}>
       <ReactRouterTracker />
-      <div className="layout">
-        <p className="eyebrow">@hyperreal/example-react</p>
-        <h1>Landscape React adapter</h1>
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-          <Link to="/pricing">Pricing</Link>
-          <Link to="/dashboard">Dashboard</Link>
-        </nav>
+      <header className="title-bar">
+        <span className="wordmark">LANDSCAPE</span>
+        <Nav />
+      </header>
+      <main className="layout">
+        <h1 className="page-title">React adapter example</h1>
+        <p className="page-meta">@hyperreal/example-react</p>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
         </Routes>
-      </div>
+      </main>
     </LandscapeProvider>
   );
 }
-

@@ -20,8 +20,10 @@ pnpm dev
 ```
 
 - Mock ingestion server: http://localhost:4000
-- Vanilla playground: http://localhost:5173
-- React playground: http://localhost:5174
+- Vanilla playground: http://localhost:4001
+- React playground: http://localhost:4002
+- Next.js App Router: http://localhost:4003
+- Next.js Pages Router: http://localhost:4004
 
 Example Vite apps alias workspace packages to source for live iteration. Click actions in either playground, then open the dashboard view to see events from the mock server.
 

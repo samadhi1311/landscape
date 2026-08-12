@@ -4,15 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Landscape Vanilla Example</title>
-    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <header class="title-bar">
+      <span class="wordmark">LANDSCAPE</span>
+      <nav class="cells">
+        <span class="cell active" aria-current="page">Playground</span>
+        <span class="cell meta" aria-hidden="true">VANILLA</span>
+      </nav>
+    </header>
     <main class="layout">
-      <header>
-        <p class="eyebrow">@hyperreal/example-vanilla</p>
-        <h1>Landscape usage playground</h1>
-        <p>Track events against the local mock ingestion server.</p>
-      </header>
+      <h1 class="page-title">Usage playground</h1>
+      <p class="page-meta">@hyperreal/example-vanilla</p>
+      <p>Track events against the local mock ingestion server.</p>
 
       <section class="panel">
         <h2>Actions</h2>
@@ -27,12 +31,12 @@
         <p id="consent-status" class="status">Consent: granted</p>
       </section>
 
-      <section class="panel">
+      <section class="panel panel-fill">
         <div class="row between">
           <h2>Live dashboard</h2>
           <button id="refresh" class="ghost">Refresh</button>
         </div>
-        <pre id="dashboard">Loading…</pre>
+        <pre id="dashboard" class="json-output">Loading…</pre>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
