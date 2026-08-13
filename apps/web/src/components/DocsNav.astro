@@ -8,6 +8,7 @@ const entries = (await getCollection('docs')).sort(
 const guide = entries.filter(
   (e) => e.data.section === 'introduction' || e.data.section === 'getting-started',
 );
+const ingest = entries.filter((e) => e.data.section === 'ingest');
 const framework = entries.filter((e) => e.data.section === 'framework');
 const api = entries.filter((e) => e.data.section === 'api');
 const migration = entries.filter((e) => e.data.section === 'migration');
@@ -42,6 +43,25 @@ function labelFor(entry: Entry) {
       <ul class="docs-nav__list">
         {
           guide.map((entry) => (
+            <li>
+              <a
+                class:list={[...linkClass(entry), { active: isActive(entry.id) }]}
+                href={hrefFor(entry.id)}
+                aria-current={isActive(entry.id) ? 'page' : undefined}
+              >
+                {labelFor(entry)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="docs-nav__group">
+      <p class="docs-nav__label">Ingest</p>
+      <ul class="docs-nav__list">
+        {
+          ingest.map((entry) => (
             <li>
               <a
                 class:list={[...linkClass(entry), { active: isActive(entry.id) }]}

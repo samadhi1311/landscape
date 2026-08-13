@@ -13,7 +13,7 @@ function IdentifyButton() {
 describe("SSR safety", () => {
   it("renders without window/document", () => {
     const client = new LandscapeClient({
-      autoPageViews: false,
+      autocapture: { pageViews: false },
       storage: new MemoryStorage(),
       eventStore: new MemoryEventStore(),
       transport: { async send() {} },

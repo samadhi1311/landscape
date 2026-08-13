@@ -16,15 +16,7 @@ Configuration for [LandscapeClient](../classes/LandscapeClient.md) / [init](../f
 
 Toggle autocapture categories. Defaults to all enabled.
 Pass `false` to disable all, or a partial map to disable specific categories.
-`pageViews: false` also suppresses the initial `$pageview` (same as `autoPageViews: false`).
-
-***
-
-### autoPageViews?
-
-> `optional` **autoPageViews?**: `boolean`
-
-Emit `$pageview` on init when `window` is available. Default: `true`.
+`pageViews: false` suppresses the initial `$pageview`.
 
 ***
 

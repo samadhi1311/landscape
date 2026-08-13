@@ -21,7 +21,6 @@ const analytics = init({
   validator: events.validator,
   batchSize: 3,
   flushIntervalMs: 3000,
-  autoPageViews: true,
   debug: true,
   plugins: [manual.plugin],
   onError: (error, source) => {

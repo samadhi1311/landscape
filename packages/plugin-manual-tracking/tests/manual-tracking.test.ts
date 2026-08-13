@@ -22,7 +22,6 @@ describe("manualTrackingPlugin", () => {
     const sent: LandscapeEvent[][] = [];
     const manual = manualTrackingPlugin();
     const client = new LandscapeClient({
-      autoPageViews: false,
       collectMetadata: false,
       autocapture: false,
       storage: new MemoryStorage(),
@@ -52,7 +51,6 @@ describe("manualTrackingPlugin", () => {
     const manual = manualTrackingPlugin();
     const track = createTypedTrack(manual, events);
     const client = new LandscapeClient({
-      autoPageViews: false,
       collectMetadata: false,
       autocapture: false,
       validator: events.validator,
@@ -78,7 +76,6 @@ describe("manualTrackingPlugin", () => {
     const sent: LandscapeEvent[][] = [];
     const manual = manualTrackingPlugin();
     const client = new LandscapeClient({
-      autoPageViews: false,
       collectMetadata: false,
       autocapture: false,
       storage: new MemoryStorage(),

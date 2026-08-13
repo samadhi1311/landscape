@@ -19,6 +19,5 @@ export const landscapeConfig: LandscapeConfig = {
   validator: events.validator,
   batchSize: 3,
   flushIntervalMs: 3000,
-  autoPageViews: false,
   plugins: [manual.plugin],
 };

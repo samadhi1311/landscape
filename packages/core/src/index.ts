@@ -99,7 +99,6 @@ export class LandscapeClient {
     this.pipeline = new Pipeline({ ...config, storage, transport, eventStore });
     this.ready = this.pipeline.start().then(() => {
       if (
-        config.autoPageViews !== false &&
         isAutocaptureEnabled(config.autocapture, "pageViews") &&
         typeof window !== "undefined"
       ) {

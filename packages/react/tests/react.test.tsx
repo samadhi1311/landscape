@@ -15,7 +15,7 @@ describe("LandscapeProvider", () => {
   it("tracks route changes once per navigation", async () => {
     const page = vi.fn((_properties?: Record<string, unknown>) => {});
     const client = new LandscapeClient({
-      autoPageViews: false,
+      autocapture: { pageViews: false },
       storage: new MemoryStorage(),
       eventStore: new MemoryEventStore(),
       transport: { async send() {} },
@@ -63,7 +63,7 @@ describe("LandscapeProvider", () => {
   it("exposes usePageView with opt-out", () => {
     const page = vi.fn((_properties?: Record<string, unknown>) => {});
     const client = new LandscapeClient({
-      autoPageViews: false,
+      autocapture: { pageViews: false },
       storage: new MemoryStorage(),
       eventStore: new MemoryEventStore(),
       transport: { async send() {} },

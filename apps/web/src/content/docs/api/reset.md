@@ -1,10 +1,20 @@
 ---
 title: reset
-description: Clear visitor, session, and identity state.
+description: Clear visitor, session, user identity, and the durable event queue.
 section: api
 order: 17
 verb: reset
 ---
+
+## Reset identity
+
+```ts
+import { reset } from "@hyperreal/landscape-core";
+
+reset();
+```
+
+Call this on logout. Call `init` first. Module-level `reset` no-ops when no client exists.
 
 ## Signature
 
@@ -12,19 +22,18 @@ verb: reset
 function reset(): void
 ```
 
-Clears visitor and session identity, user traits / `userId`, and the durable event queue. Resets the retry scheduler.
+## What it clears
 
-## Example
+- `userId` and stored user traits
+- visitor id
+- session id
+- durable event queue
+- retry scheduler backoff
 
-```ts
-import { reset } from "@hyperreal/landscape-core";
+## What it does not clear
 
-// e.g. on logout
-reset();
-```
+- consent (call `setConsent` separately)
+- timers and autocapture listeners (the client keeps running)
+- `endpoint` / config
 
-## Notes
-
-- Does not call `destroy()` — timers keep running on the existing client.
-- Use the instance `destroy()` method only when tearing down a client entirely (e.g. replacing via a second `init`).
-- Consent state is independent; call `setConsent` separately if you also need to revoke analytics.
+To tear down a client, call instance `destroy()`. `destroy()` stops timers and listeners and does not clear stored identity. A second `init` calls `destroy()` on the previous singleton first.

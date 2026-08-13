@@ -1,46 +1,52 @@
 ---
 title: Introduction
-description: What Landscape is, what it is not, and how it fits into your application.
+description: Capture analytics in your app and POST batches to your own endpoint.
 section: introduction
 order: 0
 ---
 
-Landscape is an embedded, framework-agnostic analytics library you install into your own application. It owns the hard mechanics — session, batching, offline queue, schema validation, error isolation — while you own the data and the UI.
+Call `init()` to start autocapture. Landscape sends event batches to the URL you set as `endpoint`. You store and query the data yourself.
 
-## What it is
+Landscape does not host a dashboard, ingestion service, or warehouse.
 
-A type-safe event pipeline that runs in-page:
+## Install and capture
 
-```text
-DOM listeners (autocapture) / Manual track() (optional plugin)
-  → Event Queue
-  → Enrichment
-  → Batching
-  → Persistence
-  → Transport
-  → your ingestion endpoint
+```ts
+import { init } from "@hyperreal/landscape-core";
+
+init({ endpoint: "/api/events" });
 ```
 
-Public verbs stay fixed: `init`, `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, `reset`. Custom `track()` lives in `@hyperreal/landscape-plugins-manual-tracking`. Packages cover the browser core (autocapture-first), optional schema contracts (Valibot/Zod), React adapters, a Node/edge server client, and first-party plugins (web vitals, error tracking, manual tracking).
+`init()` starts clicks, forms, page views, outbound links, downloads, and scroll capture in the browser. Custom `track()` is an optional plugin. See [Getting Started](/docs/getting-started).
 
-## What it is not
+## Packages
 
-Landscape is a dependency, not a destination. It does **not** ship:
-
-- a hosted dashboard
-- an ingestion service
-- storage or warehousing
-
-That boundary is deliberate. Tools like GA4, Segment, Mixpanel, PostHog, or Plausible operate as platforms with their own UI. Landscape is closer to how an ORM relates to a database: you wire it to your API, your database, and your own dashboards.
-
-## Where it fits
-
-| Surface | Package |
+| Task | Package |
 |---|---|
-| Browser / SPA | `@hyperreal/landscape-core` |
-| React | `@hyperreal/landscape-react` (+ router subpaths) |
-| Typed event contracts | `@hyperreal/landscape-schema` (Valibot) or `/zod` |
-| Server / edge | `@hyperreal/landscape-server` |
-| Web Vitals / errors | `@hyperreal/landscape-plugins-*` |
+| Browser capture | `@hyperreal/landscape-core` |
+| React, React Router, Next.js | `@hyperreal/landscape-react` |
+| Custom `track()` | `@hyperreal/landscape-plugins-manual-tracking` |
+| Typed event contracts | `@hyperreal/landscape-schema` or `@hyperreal/landscape-schema/zod` |
+| Node / edge emit | `@hyperreal/landscape-server` |
+| Web Vitals / unhandled errors | `@hyperreal/landscape-plugins-web-vitals`, `@hyperreal/landscape-plugins-error-tracking` |
 
-> Privacy by default: no PII, no fingerprinting, no cross-site tracking. Automatically collected metadata and autocapture categories are enumerated — see [Autocapture](/docs/autocapture).
+## Defaults
+
+| Setting | Default |
+|---|---|
+| Autocapture | all categories on |
+| `autocapture.pageViews` | `true` in core `init()`; `false` under `LandscapeProvider` |
+| `defaultConsent` | `true` |
+| `collectMetadata` | all collectors on |
+| `batchSize` | `10` |
+| `flushIntervalMs` | `5000` |
+| `track()` | not in core; add the manual-tracking plugin |
+
+## Constraints
+
+- No PII collection, fingerprinting, or cross-site tracking.
+- `$`-prefixed names are reserved for built-in events.
+- Public verbs never throw into the host app. Pass `onError` to observe failures.
+- `@hyperreal/landscape-server` emits events. It does not receive browser batches.
+
+Receive batches on [Ingesting Events](/docs/ingest). Configure capture on [Autocapture](/docs/autocapture).

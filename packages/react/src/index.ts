@@ -17,7 +17,7 @@ const LandscapeContext = createContext<LandscapeClient | null>(null);
 
 /** Props for {@link LandscapeProvider}. */
 export interface LandscapeProviderProps {
-  /** Config used when no `client` is supplied. `autoPageViews` defaults to `false` here. */
+  /** Config used when no `client` is supplied. `autocapture.pageViews` defaults to `false` here. */
   config?: LandscapeConfig;
   /** Optional pre-built client; provider will not destroy it on unmount. */
   client?: LandscapeClient;
@@ -35,7 +35,8 @@ export function LandscapeProvider({
 }: LandscapeProviderProps) {
   const client = useMemo(() => {
     if (externalClient) return externalClient;
-    return init({ autoPageViews: false, ...config });
+    const { autocapture, ...rest } = config ?? {};
+    return init({ autocapture: autocapture ?? { pageViews: false }, ...rest });
   }, [externalClient, config]);
 
   useEffect(() => {

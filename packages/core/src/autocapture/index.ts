@@ -45,8 +45,8 @@ export function isAutocaptureEnabled(
 }
 
 /**
- * Registers DOM listeners. `pageViews` is unified with `autoPageViews` in
- * `LandscapeClient` — this module does not emit `$pageview`.
+ * Registers DOM listeners. `pageViews` is handled by `LandscapeClient`
+ * (initial `$pageview` on start) — this module does not emit `$pageview`.
  */
 export function startAutocapture(
   emit: (name: string, properties: EventProperties) => void,

@@ -1,12 +1,13 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 
-const SECTION_ORDER = ["Docs", "Framework", "API", "Migration"] as const;
+const SECTION_ORDER = ["Docs", "Ingest", "Framework", "API", "Migration"] as const;
 
 function sectionTitle(
-  section: "introduction" | "getting-started" | "framework" | "api" | "migration",
+  section: "introduction" | "getting-started" | "ingest" | "framework" | "api" | "migration",
 ): (typeof SECTION_ORDER)[number] {
   if (section === "introduction" || section === "getting-started") return "Docs";
+  if (section === "ingest") return "Ingest";
   if (section === "framework") return "Framework";
   if (section === "api") return "API";
   return "Migration";
@@ -30,14 +31,14 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     "# Landscape",
     "",
-    "> Embedded, framework-agnostic analytics library by hyperreal. Autocapture-first: `init()` starts behavioral tracking; custom `track()` is an optional plugin. Not a hosted dashboard or ingestion service — you own the data and the UI.",
+    "> Analytics library you install in your app. `init()` starts autocapture. Custom `track()` is an optional plugin. Landscape POSTs `{ events, context? }` to your `endpoint`. It does not host a dashboard or ingestion service.",
     "",
     "Install `@hyperreal/landscape-core`. Core verbs: `init`, `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, `reset`. Optional `@hyperreal/landscape-plugins-manual-tracking` adds `track`.",
     "",
   ];
 
   groups.get("Docs")?.unshift(
-    `- [Home](${href("/")}): Product overview and positioning versus hosted analytics platforms.`,
+    `- [Home](${href("/")}): Product overview.`,
   );
 
   for (const title of SECTION_ORDER) {

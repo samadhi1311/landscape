@@ -1,20 +1,12 @@
 ---
 title: identify
-description: Associate subsequent events with a known user id and traits.
+description: Attach a user id to later events and emit an $identify event.
 section: api
 order: 12
 verb: identify
 ---
 
-## Signature
-
-```ts
-function identify(userId: string, traits?: EventProperties): void
-```
-
-Associates subsequent events with a known user and emits an `$identify` event with the merged traits.
-
-## Example
+## Identify a user
 
 ```ts
 import { identify } from "@hyperreal/landscape-core";
@@ -22,8 +14,19 @@ import { identify } from "@hyperreal/landscape-core";
 identify("user_123", { plan: "pro", role: "admin" });
 ```
 
-## Notes
+Call `init` first. Module-level `identify` no-ops when no client exists.
 
-- `userId` should be a stable host-owned identifier.
-- Traits are stored on the client and merged into later identifies / user-property updates.
-- No-ops when consent is denied or `init` has not run.
+## Signature
+
+```ts
+function identify(userId: string, traits?: EventProperties): void
+```
+
+## Behavior
+
+- Sets `userId` on the client. Later events include that `userId`.
+- Merges `traits` into stored user traits.
+- Emits `$identify` with `{ userId, ...traits }`.
+- No-ops when consent is denied.
+
+`userId` is a stable identifier you own. Treat it as untrusted once it reaches your ingest route.

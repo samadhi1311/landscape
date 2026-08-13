@@ -1,6 +1,6 @@
 ---
 title: Getting Started
-description: Install Landscape and emit your first event in under five minutes.
+description: Install Landscape, call init, and start capturing events.
 section: getting-started
 order: 1
 ---
@@ -11,7 +11,7 @@ order: 1
 pnpm add @hyperreal/landscape-core
 ```
 
-## First event
+## Capture events
 
 ```ts
 import { init } from "@hyperreal/landscape-core";
@@ -19,7 +19,28 @@ import { init } from "@hyperreal/landscape-core";
 init({ endpoint: "/api/events" });
 ```
 
-Autocapture starts immediately in the browser (clicks, forms, page views, outbound links, downloads, scroll). Custom events are optional:
+`endpoint` is your ingest route. Landscape POSTs JSON `{ events, context? }` to it.
+
+Without `endpoint` or a custom `transport`, sends are no-ops. Events are not delivered.
+
+## What starts by default
+
+In the browser, `init()`:
+
+- starts autocapture (clicks, forms, outbound links, downloads, scroll, rage clicks)
+- emits one `$pageview`
+- attaches metadata such as `$path`, `$browser`, and `$country`
+- flushes every 10 events or 5000 ms, and on `pagehide` / `visibilitychange` to hidden
+
+Consent defaults to `{ analytics: true }` until something is stored. See [setConsent](/docs/api/set-consent).
+
+## Record a custom event
+
+`track` is not exported from `@hyperreal/landscape-core`.
+
+```bash
+pnpm add @hyperreal/landscape-plugins-manual-tracking
+```
 
 ```ts
 import { init } from "@hyperreal/landscape-core";
@@ -30,41 +51,18 @@ init({ endpoint: "/api/events", plugins: [manual.plugin] });
 manual.track("signed_up", { plan: "pro" });
 ```
 
-`endpoint` is **your** ingestion URL. Landscape POSTs batches there as `{ events, context? }` — see the wire-format note in the repo README. Until you point `endpoint` (or a custom `transport`) at something that accepts that shape, events buffer locally and retry.
+Register `manual.plugin` in `init({ plugins })` before calling `manual.track`. Calling `track` earlier logs a warning and returns `undefined`.
 
-## Minimal options
+## Receive batches
 
-```ts
-init({
-  endpoint: "/api/events",
-  batchSize: 10,
-  flushIntervalMs: 5000,
-  autoPageViews: true, // default: emit $pageview on init in the browser
-});
-```
+Handle POST `/api/events` (or your `endpoint`) and return 2xx. Merge `context` into each event's `properties`. See [Ingesting Events](/docs/ingest). Runnable reference: `examples/server/src/index.ts`.
 
-## Typed schemas + contracts
+## Next
 
-```ts
-import { defineEvents, generateContract, v } from "@hyperreal/landscape-schema";
-
-const events = defineEvents({
-  signed_up: v.object({ plan: v.string() }),
-});
-
-init({ endpoint: "/api/events", validator: events.validator });
-
-// JSON Schema for your ingestion docs / OpenAPI components
-const contract = generateContract(events);
-```
-
-Zod: `@hyperreal/landscape-schema/zod` (`defineEventsZod`, `generateContractZod`).
-
-## Next steps
-
-- Autocapture categories and payloads: [Autocapture](/docs/autocapture)
-- React apps: [Framework · React](/docs/framework/react)
-- Verb reference: [init](/docs/api/init), [track](/docs/api/track), and the rest under API
-- Migrating from another product: [Migration](/docs/migration/ga4)
-
-> Tip: run the monorepo examples (`pnpm dev`) for a mock ingestion server on port 4000 and playgrounds on 4001–4004.
+| Task | Page |
+|---|---|
+| Toggle autocapture categories | [Autocapture](/docs/autocapture) |
+| React / Next.js | [React](/docs/framework/react) |
+| Validate custom events | [Typed events](/docs/typed-events) |
+| Web Vitals and errors | [Plugins](/docs/plugins) |
+| `init` options | [init](/docs/api/init) |

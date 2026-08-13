@@ -1,13 +1,11 @@
 ---
 title: From Segment
-description: Map analytics.js track / identify / page to Landscape.
+description: Replace analytics.js track, identify, and page with Landscape verbs.
 section: migration
 order: 31
 ---
 
-Segment is a hosted CDP that routes events to destinations. Landscape covers the **collection** side only: same verb vocabulary, your transport and storage.
-
-## Call mapping
+## Map calls
 
 | Segment | Landscape |
 |---|---|
@@ -15,18 +13,13 @@ Segment is a hosted CDP that routes events to destinations. Landscape covers the
 | `analytics.track(event, properties)` | `manual.track(event, properties)` |
 | `analytics.identify(userId, traits)` | `identify(userId, traits)` |
 | `analytics.page(name, properties)` | `page(properties)` |
-| `analytics.group(…)` | not built-in — model as `track` / traits if needed |
+| `analytics.group(…)` | not built in; emit a custom event or fold account fields into traits |
 | `analytics.reset()` | `reset()` |
 | `analytics.user().traits()` updates | `setUserProperties(traits)` |
 
-## Example
+## Replace an event
 
 ```ts
-// Before (Segment)
-analytics.track("Order Completed", { revenue: 49.0 });
-analytics.identify("user_123", { email: "a@b.co" });
-
-// After (Landscape)
 import { init, identify } from "@hyperreal/landscape-core";
 import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
 
@@ -36,8 +29,8 @@ manual.track("Order Completed", { revenue: 49.0 });
 identify("user_123", { email: "a@b.co" });
 ```
 
-## Gotchas
+## Constraints
 
-- No write key, no Segment cloud destinations. Your server must accept Landscape’s `{ events, context? }` wire format (or you supply a custom `transport`).
-- `group` / account-level APIs are not part of the fixed verb set — emit a custom event or fold account fields into traits.
-- Client-side destination fan-out (Pixel, etc.) is your responsibility if you still need it; Landscape will not load third-party tags.
+- There is no write key and no Segment destinations. Your server must accept `{ events, context? }`, or you supply a custom `transport`. See [Ingesting Events](/docs/ingest).
+- `group` is not a core verb.
+- Landscape does not load third-party tags. If you still need client-side destination fan-out, you own that code.

@@ -185,7 +185,6 @@ describe("LandscapeClient", () => {
     const onError = vi.fn();
     let trackFn: ((name: string) => unknown) | undefined;
     const client = new LandscapeClient({
-      autoPageViews: false,
       storage: new MemoryStorage(),
       eventStore: new MemoryEventStore(),
       collectMetadata: false,
@@ -214,7 +213,7 @@ describe("LandscapeClient", () => {
   it("autocaptures clicks by default", async () => {
     const sent: LandscapeEvent[][] = [];
     const client = new LandscapeClient({
-      autoPageViews: false,
+      autocapture: { pageViews: false },
       storage: new MemoryStorage(),
       eventStore: new MemoryEventStore(),
       collectMetadata: false,
@@ -260,7 +259,6 @@ describe("LandscapeClient", () => {
   it("calls onInit when registerPlugin runs after start", async () => {
     const onInit = vi.fn();
     const client = new LandscapeClient({
-      autoPageViews: false,
       autocapture: false,
       storage: new MemoryStorage(),
       eventStore: new MemoryEventStore(),

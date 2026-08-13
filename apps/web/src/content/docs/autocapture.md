@@ -1,11 +1,11 @@
 ---
 title: Autocapture
-description: Default-on behavioral capture — categories, payloads, and toggles.
+description: Control which DOM events Landscape records after init.
 section: getting-started
 order: 2
 ---
 
-Autocapture starts in the browser the moment `init()` runs. Categories are enumerated in `AUTOCAPTURE_COLLECTORS` and each is independently toggleable.
+## Start capture
 
 ```ts
 import { init } from "@hyperreal/landscape-core";
@@ -13,39 +13,51 @@ import { init } from "@hyperreal/landscape-core";
 init({ endpoint: "/api/events" });
 ```
 
+Autocapture registers DOM listeners in the browser when `init()` runs. Categories live in `AUTOCAPTURE_COLLECTORS` (`packages/core/src/autocapture/index.ts`). Omitted keys default to enabled.
+
+Listeners do not run without `window` (SSR is a no-op).
+
 ## Categories
 
-| Category | Event | Trigger | Payload | Notes |
+| Category | Event | Trigger | Properties | Default |
 |---|---|---|---|---|
-| `clicks` | `$click` | capture-phase `click` | `tag`, `id`, `classList`, `data-*`, `href`, `x`, `y` | No `innerText` unless `captureElementText: true` |
-| `forms` | `$form_submit` | `submit` | `formId`, `formName`, `action`, `fieldNames` | Field **values** are never captured |
-| `outboundLinks` | `$outbound_link` | click on cross-origin `<a>` | click payload plus `host` | Subset of clicks |
-| `downloads` | `$file_download` | click on a download link | click payload plus `filename`, `extension` | Known extensions, or `download` attribute |
-| `scroll` | `$scroll_depth` | throttled `scroll` | `percent` (`25` / `50` / `75` / `100`) | Once per threshold per page; resets on `page()` |
-| `rageClicks` | `$rage_click` | ≥3 clicks in ~1s within 32px | same as `$click` plus `count` | Global spatial window |
-| `pageViews` | `$pageview` | `init` (browser) and `page()` / router trackers | `url`, `path`, `title` | Also gated by `autoPageViews` |
+| `clicks` | `$click` | capture-phase `click` | `tag`, `id`, `classList`, `data`, `href`, `x`, `y`; `text` when `captureElementText` is `true` | on |
+| `forms` | `$form_submit` | `submit` | `formId`, `formName`, `action`, `fieldNames` | on |
+| `outboundLinks` | `$outbound_link` | click on a cross-origin `<a>` | click properties plus `host` | on |
+| `downloads` | `$file_download` | click on a download link | click properties plus `filename`, `extension` | on |
+| `scroll` | `$scroll_depth` | throttled `scroll` | `percent`: `25`, `50`, `75`, or `100` | on |
+| `rageClicks` | `$rage_click` | 3 or more clicks in 1000 ms within 32px | click properties plus `count` | on |
+| `pageViews` | `$pageview` | `init` in the browser, `page()`, or a router tracker | `url`, `path`, `title` | on |
 
-## Config
+## Toggle categories
 
 ```ts
 init({
   endpoint: "/api/events",
-  autocapture: true, // default — all categories on
-  // autocapture: false, // disable all
-  // autocapture: { forms: false, rageClicks: false },
+  autocapture: true,
   captureElementText: false,
   downloadExtensions: ["pdf", "zip", "doc", "docx", "xls", "xlsx", "csv", "dmg", "exe", "pkg"],
-  autoPageViews: true,
-  debug: false, // `true` logs autocapture events via console.debug
+  debug: false,
 });
 ```
 
-`pageViews: false` on the `autocapture` map suppresses the initial `$pageview` the same way `autoPageViews: false` does. Explicit `page()` calls still emit.
+| Option | Default | Effect |
+|---|---|---|
+| `autocapture: true` | yes | all categories on |
+| `autocapture: false` | | all categories off |
+| `autocapture: { forms: false, rageClicks: false }` | | listed categories off; others on |
+| `captureElementText` | `false` | set `true` to include trimmed `text` (max 128 characters) on `$click` / `$rage_click` |
+| `downloadExtensions` | `pdf`, `zip`, `doc`, `docx`, `xls`, `xlsx`, `csv`, `dmg`, `exe`, `pkg` | extensions treated as `$file_download`; the `download` attribute also counts |
+| `debug` | `false` | set `true` to `console.debug` each autocapture event |
 
-`redactPath` also applies to click `href` pathnames, not only `$path` metadata.
+`autocapture: { pageViews: false }` suppresses the initial `$pageview`. Explicit `page()` calls still emit.
 
-## Related
+## Limitations
 
-- [init](/docs/api/init) — full option list
-- [page](/docs/api/page) — SPA / router page views
-- [track](/docs/api/track) — optional custom events
+- Click attribution walks up to `a`, `button`, `input`, `select`, `textarea`, `label`, `summary`, or an element with `id` or `data-*`. Otherwise the event target is used. `data` is the element's `dataset` object.
+- Form **values** are never captured. Only field names.
+- Scroll thresholds fire once per page. `page()` resets them.
+- `redactPath` also applies to click `href` pathnames, not only `$path`. Default is no redaction. See [init](/docs/api/init).
+- SPA navigations do not emit `$pageview` unless you call `page()` or mount a [router tracker](/docs/framework/react).
+
+Custom events: [track](/docs/api/track).

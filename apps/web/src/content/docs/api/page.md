@@ -1,20 +1,12 @@
 ---
 title: page
-description: Record a page or screen view.
+description: Emit a $pageview with the current URL, path, and title.
 section: api
 order: 13
 verb: page
 ---
 
-## Signature
-
-```ts
-function page(properties?: EventProperties): void
-```
-
-Emits a `$pageview` with `url`, `path`, and `title` when the DOM is available, plus any extra properties you pass.
-
-## Example
+## Record a page view
 
 ```ts
 import { page } from "@hyperreal/landscape-core";
@@ -22,8 +14,26 @@ import { page } from "@hyperreal/landscape-core";
 page({ path: "/pricing", title: "Pricing" });
 ```
 
-## Notes
+Call `init` first. Module-level `page` no-ops when no client exists.
 
-- With `autoPageViews: true` (default), `init` already fires one page view in the browser. Set `autoPageViews: false` **or** `autocapture: { pageViews: false }` to skip it.
-- In SPAs, prefer a router tracker (React Router / Next.js) or call `page()` on each navigation — dynamic `$path` / `$referrer` / UTM are recomputed per emit.
-- Framework adapters set `autoPageViews: false` on the provider so trackers own page views and avoid double counting.
+## Signature
+
+```ts
+function page(properties?: EventProperties): void
+```
+
+## Behavior
+
+Emits `$pageview` with `url`, `path`, and `title` from the DOM when available, then your `properties`. Extra keys override `url`, `path`, or `title`.
+
+Resets scroll-depth thresholds for the new page.
+
+No-ops when consent is denied.
+
+## Defaults
+
+`init` already emits one `$pageview` in the browser. Set `autocapture: { pageViews: false }` to skip it.
+
+`LandscapeProvider` defaults `autocapture.pageViews` to `false` so a router tracker owns page views. See [React](/docs/framework/react).
+
+`$path`, `$referrer`, and UTM metadata are recomputed on each emit.

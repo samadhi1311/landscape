@@ -1,20 +1,12 @@
 ---
 title: init
-description: Create and configure the Landscape client.
+description: Create the singleton Landscape client and start autocapture.
 section: api
 order: 10
 verb: init
 ---
 
-## Signature
-
-```ts
-function init(config?: LandscapeConfig): LandscapeClient
-```
-
-Creates (or replaces) the singleton client. Subsequent module-level `identify`, `page`, etc. call through this instance. Returns the active `LandscapeClient`. Autocapture starts on `init()` in the browser.
-
-## Example
+## Create the client
 
 ```ts
 import { init } from "@hyperreal/landscape-core";
@@ -22,39 +14,105 @@ import { init } from "@hyperreal/landscape-core";
 init({ endpoint: "/api/events" });
 ```
 
-Custom events via the optional manual-tracking plugin:
+`init` (`packages/core/src/index.ts`) creates the singleton. Module-level `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, and `reset` call through this instance. A second `init` destroys the previous client and replaces it.
+
+Returns the active `LandscapeClient`.
+
+## Signature
 
 ```ts
-import { init } from "@hyperreal/landscape-core";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
-
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
-manual.track("signed_up", { plan: "pro" });
+function init(config?: LandscapeConfig): LandscapeClient
 ```
+
+`config` defaults to `{}`. Options are defined on `LandscapeConfig` in `packages/core/src/types.ts`.
+
+## Side effects
+
+In the browser, `init()` starts autocapture and emits one `$pageview` unless `autocapture.pageViews` is `false`.
+
+Without `endpoint` or `transport`, sends are no-ops. Events are not delivered.
+
+Public methods never throw into the host app. Pass `onError` to observe failures.
 
 ## Common options
 
-| Option | Default | Notes |
+| Option | Default | Effect |
 |---|---|---|
-| `endpoint` | — | Host ingestion URL for default `HttpTransport` |
-| `transport` | from `endpoint` | Custom sender; overrides `endpoint` |
-| `batchSize` | `10` | Flush when buffer reaches this size |
-| `flushIntervalMs` | `5000` | Interval flush |
-| `autoPageViews` | `true` | Emit `$pageview` on init when `window` exists. Also gated by `autocapture.pageViews`. |
-| `defaultConsent` | `true` | Used when nothing is stored yet |
-| `collectMetadata` | `true` | `boolean` or per-collector map (e.g. `{ browser: false }`) to narrow the default set |
-| `autocapture` | `true` | `boolean` or per-category map (e.g. `{ forms: false }`) |
-| `captureElementText` | `false` | Include element `innerText` on click events |
-| `downloadExtensions` | pdf, zip, doc, … | Extensions treated as `$file_download` |
-| `redactPath` | identity | Opt-in `$path` and click `href` pathname stripping |
-| `debug` | `false` | Log autocapture events via `console.debug` |
-| `validator` | — | Schema validator for non-`$` events |
-| `plugins` | — | Registered at init |
-| `onError` | — | Host error sink; public API never throws into the app |
+| `endpoint` | unset | ingest URL for `HttpTransport` |
+| `transport` | from `endpoint`, else no-op | custom sender; overrides `endpoint` |
+| `batchSize` | `10` | flush when the in-memory buffer reaches this size |
+| `flushIntervalMs` | `5000` | interval flush in ms |
+| `defaultConsent` | `true` | used when no consent is stored |
+| `autocapture` | `true` | `false` disables all; a map disables listed categories. `pageViews: false` skips the initial `$pageview` |
+| `collectMetadata` | `true` | `false` disables all; a map disables listed collectors |
+| `captureElementText` | `false` | include trimmed `text` (max 128 characters) on click events |
+| `debug` | `false` | `console.debug` autocapture events |
+| `validator` | unset | schema validator for non-`$` events |
+| `plugins` | unset | registered at init |
+| `onError` | unset | `(error, source) => void` |
 
-## Related
+## All options
 
-- Instance API: construct `LandscapeClient` directly when you need multiple clients
-- `getClient()` returns the singleton or `null` before `init`
-- Autocapture categories: [Autocapture](/docs/autocapture)
+| Option | Default |
+|---|---|
+| `downloadExtensions` | `pdf`, `zip`, `doc`, `docx`, `xls`, `xlsx`, `csv`, `dmg`, `exe`, `pkg` |
+| `redactPath` | identity (no stripping) |
+| `country` | unset; otherwise skips timezone/locale fallback |
+| `sessionTimeoutMs` | `30 * 60 * 1000` (30 minutes) |
+| `maxSessionMs` | `24 * 60 * 60 * 1000` (24 hours) |
+| `maxQueueSize` | `200` |
+| `maxEventAgeMs` | `7 * 24 * 60 * 60 * 1000` (7 days) |
+| `retryBaseMs` | `1000` |
+| `retryMaxMs` | `60000` |
+| `pluginCircuitBreakerThreshold` | `3` |
+| `storage` | `createConfigStorage()` (localStorage, then sessionStorage, then memory) |
+| `eventStore` | IndexedDB (`landscape` / `events`) with memory fallback |
+| `enrichers` | `[]` |
+
+`storage` holds visitor, session, and consent only. The event queue uses `eventStore`, never `storage`.
+
+## Metadata collectors
+
+Default `collectMetadata: true` attaches:
+
+| Collector | Fields | Source |
+|---|---|---|
+| `userAgent` | `$userAgent` | `navigator.userAgent` |
+| `browser` | `$browser` | `brave`, `edge`, `opera`, `chrome`, `firefox`, `safari`, or `unknown` |
+| `deviceCategory` | `$deviceCategory` | `mobile`, `tablet`, or `desktop` |
+| `viewport` | `$viewportWidth`, `$viewportHeight` | `window.innerWidth` / `innerHeight` |
+| `screen` | `$screenWidth`, `$screenHeight` | `screen.width` / `screen.height` |
+| `language` | `$language` | `navigator.language` |
+| `timezone` | `$timezone` | IANA name from `Intl` |
+| `country` | `$country`, `$countrySource` | ISO 3166-1 alpha-2; source `cdn`, `timezone`, or `locale`. Omitted when unresolved. |
+| `path` | `$path` | `location.pathname` |
+| `referrer` | `$referrer` | `document.referrer` when present |
+| `utm` | `$utm_source`, `$utm_medium`, `$utm_campaign`, `$utm_term`, `$utm_content` | query string; omitted when absent |
+
+Not collected: IP address, coordinates, device fingerprints, canvas or audio signals, cross-site identifiers.
+
+```ts
+init({
+  endpoint: "/api/events",
+  collectMetadata: { userAgent: false },
+});
+```
+
+Path redaction:
+
+```ts
+import { combineRedactors, redactNumericSegments, redactUuidSegments } from "@hyperreal/landscape-core";
+
+init({
+  endpoint: "/api/events",
+  redactPath: combineRedactors(redactNumericSegments, redactUuidSegments),
+});
+```
+
+Numeric path segments and UUIDs become `/:id`. Applies to `$path` and click `href` pathnames.
+
+## Multiple clients
+
+Construct `LandscapeClient` directly when you need more than the singleton. `getClient()` returns the singleton or `null` before `init`.
+
+Autocapture: [Autocapture](/docs/autocapture). Ingest route: [Ingesting Events](/docs/ingest).

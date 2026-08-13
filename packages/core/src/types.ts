@@ -137,7 +137,7 @@ export interface LandscapeConfig {
   /**
    * Toggle autocapture categories. Defaults to all enabled.
    * Pass `false` to disable all, or a partial map to disable specific categories.
-   * `pageViews: false` also suppresses the initial `$pageview` (same as `autoPageViews: false`).
+   * `pageViews: false` suppresses the initial `$pageview`.
    */
   autocapture?: CollectAutocaptureConfig;
   /** Include element `innerText` on click/rage-click events. Default: `false`. */
@@ -155,6 +155,4 @@ export interface LandscapeConfig {
   debug?: boolean;
   /** Host error sink; public API never throws into the host app. */
   onError?: (error: unknown, source: string) => void;
-  /** Emit `$pageview` on init when `window` is available. Default: `true`. */
-  autoPageViews?: boolean;
 }

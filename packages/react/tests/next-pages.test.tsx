@@ -25,7 +25,7 @@ describe("NextPagesRouterTracker", () => {
     const { NextPagesRouterTracker } = await import("../src/next-pages.js");
     const page = vi.fn((_properties?: Record<string, unknown>) => {});
     const client = new LandscapeClient({
-      autoPageViews: false,
+      autocapture: { pageViews: false },
       storage: new MemoryStorage(),
       eventStore: new MemoryEventStore(),
       transport: { async send() {} },

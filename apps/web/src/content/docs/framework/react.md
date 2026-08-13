@@ -1,19 +1,17 @@
 ---
 title: React
-description: Provider, hooks, and router trackers for React, React Router, and Next.js.
+description: Wrap the tree with LandscapeProvider and emit page views from the router.
 section: framework
-order: 2
+order: 6
 ---
 
-Install the adapter next to core:
+## Install
 
 ```bash
 pnpm add @hyperreal/landscape-core @hyperreal/landscape-react
 ```
 
-## Provider
-
-Wrap your tree with `LandscapeProvider`. It creates a client via `init` when you do not pass one; `autoPageViews` defaults to `false` so route trackers own page views.
+## Wrap the tree
 
 ```tsx
 import { LandscapeProvider } from "@hyperreal/landscape-react";
@@ -27,18 +25,34 @@ export function App({ children }: { children: React.ReactNode }) {
 }
 ```
 
-Pass an existing `client` if you need to share one instance across roots; the provider will not destroy an external client on unmount.
+`LandscapeProvider` (`packages/react/src/index.ts`) calls `init()` when you omit `client`. It defaults `autocapture.pageViews` to `false` so a router tracker owns `$pageview`. Pass `autocapture: { pageViews: true }` in `config` to override.
 
-## Hooks
+Pass `client` to share one instance across roots. The provider does not destroy an external client on unmount. A provider-created client is destroyed on unmount.
+
+## Record custom events
+
+Register the plugin on the provider and wrap with `ManualTrackingProvider`.
 
 ```tsx
+import { LandscapeProvider } from "@hyperreal/landscape-react";
+import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+import { ManualTrackingProvider, useManualTrack } from "@hyperreal/landscape-plugins-manual-tracking/react";
 import { useIdentify, usePageView } from "@hyperreal/landscape-react";
-import { useManualTrack } from "@hyperreal/landscape-plugins-manual-tracking/react";
+
+const manual = manualTrackingPlugin();
+
+export function Root({ children }: { children: React.ReactNode }) {
+  return (
+    <LandscapeProvider config={{ endpoint: "/api/events", plugins: [manual.plugin] }}>
+      <ManualTrackingProvider tracking={manual}>{children}</ManualTrackingProvider>
+    </LandscapeProvider>
+  );
+}
 
 function Checkout() {
   const track = useManualTrack();
   const identify = useIdentify();
-  const page = usePageView(); // pass { enabled: false } to no-op
+  const page = usePageView();
 
   return (
     <button
@@ -54,28 +68,43 @@ function Checkout() {
 }
 ```
 
-Wrap the tree with `ManualTrackingProvider` (and register `manual.plugin` in `init` / provider config). `useLandscape()` returns the raw `LandscapeClient` when you need `flush`, `setConsent`, or `registerPlugin`.
+| Hook | Package | Behavior |
+|---|---|---|
+| `useManualTrack()` | `@hyperreal/landscape-plugins-manual-tracking/react` | throws outside `ManualTrackingProvider` |
+| `useIdentify()` | `@hyperreal/landscape-react` | bound `identify` |
+| `usePageView()` | `@hyperreal/landscape-react` | bound `page`; pass `{ enabled: false }` to no-op |
+| `useLandscape()` | `@hyperreal/landscape-react` | raw `LandscapeClient`; throws outside `LandscapeProvider` |
 
-## Router trackers
+Use `useLandscape()` for `flush`, `setConsent`, and `registerPlugin`.
 
-Render the matching tracker **inside** `LandscapeProvider`. Each emits `$pageview` on navigation and dedupes identical pathname+search keys.
+## Track route changes
+
+Render one tracker inside `LandscapeProvider`. Each emits `$pageview` and dedupes identical pathname + search keys.
 
 ### React Router
 
+Render inside both `LandscapeProvider` and the router tree (`packages/react/src/react-router.ts`).
+
 ```tsx
+import { BrowserRouter } from "react-router";
+import { LandscapeProvider } from "@hyperreal/landscape-react";
 import { ReactRouterTracker } from "@hyperreal/landscape-react/react-router";
 
-<LandscapeProvider config={{ endpoint: "/api/events" }}>
-  <BrowserRouter>
-    <ReactRouterTracker />
-    <Routes>{/* … */}</Routes>
-  </BrowserRouter>
-</LandscapeProvider>
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <LandscapeProvider config={{ endpoint: "/api/events" }}>
+      <BrowserRouter>
+        <ReactRouterTracker />
+        {children}
+      </BrowserRouter>
+    </LandscapeProvider>
+  );
+}
 ```
 
 ### Next.js App Router
 
-Client component — typically in a root layout client wrapper:
+Client component. Typical location: a root layout wrapper (`packages/react/src/next-app.ts`).
 
 ```tsx
 "use client";
@@ -96,10 +125,11 @@ export function Analytics({ children }: { children: React.ReactNode }) {
 ### Next.js Pages Router
 
 ```tsx
+import type { AppProps } from "next/app";
 import { LandscapeProvider } from "@hyperreal/landscape-react";
 import { NextPagesRouterTracker } from "@hyperreal/landscape-react/next-pages";
 
-export default function App({ Component, pageProps }) {
+export default function App({ Component, pageProps }: AppProps) {
   return (
     <LandscapeProvider config={{ endpoint: "/api/events" }}>
       <NextPagesRouterTracker />
@@ -109,8 +139,10 @@ export default function App({ Component, pageProps }) {
 }
 ```
 
-## SSR and double counting
+`NextPagesRouterTracker` (`packages/react/src/next-pages.ts`) listens to `routeChangeComplete` only. It does not emit the first page. Call `page()` once, or set `autocapture: { pageViews: true }` in `config`.
 
-- Core `init` / `page` no-op safely without `window`. Autocapture listeners are browser-only.
-- Prefer `autoPageViews: false` under the provider and let a single router tracker emit page views — avoid also calling `page()` on every mount during hydration.
-- Do not mount two trackers for the same router tree.
+## Constraints
+
+- `init` and `page` no-op without `window`. Autocapture listeners are browser-only.
+- Do not mount two trackers on the same tree.
+- Do not also call `page()` on every mount during hydration if a tracker is already emitting.

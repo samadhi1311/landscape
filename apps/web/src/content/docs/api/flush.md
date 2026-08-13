@@ -1,20 +1,12 @@
 ---
 title: flush
-description: Force the current batch to send immediately.
+description: Send the in-memory batch and attempt to upload the durable queue.
 section: api
 order: 16
 verb: flush
 ---
 
-## Signature
-
-```ts
-function flush(): Promise<void>
-```
-
-Flushes the in-memory batch and attempts to upload the durable event queue.
-
-## Example
+## Flush now
 
 ```ts
 import { flush } from "@hyperreal/landscape-core";
@@ -22,8 +14,27 @@ import { flush } from "@hyperreal/landscape-core";
 await flush();
 ```
 
-## Notes
+Call `init` first. Module-level `flush` no-ops when no client exists.
 
-- Batches also flush on size threshold, interval, `pagehide`, and `visibilitychange` → hidden.
-- Transport order: `sendBeacon` → `fetch` with `keepalive` → standard `fetch`.
-- Failures leave events in the EventStore; the retry scheduler drains later.
+## Signature
+
+```ts
+function flush(): Promise<void>
+```
+
+Waits until the client is ready, flushes the in-memory batch, then uploads the durable queue.
+
+## Automatic flushes
+
+Batches also flush when:
+
+- the buffer reaches `batchSize` (default `10`)
+- `flushIntervalMs` elapses (default `5000`)
+- `pagehide` fires
+- `visibilitychange` moves the document to `hidden`
+
+## Transport and failures
+
+`HttpTransport` tries `sendBeacon`, then `fetch` with `keepalive`, then `fetch`. `sendBeacon` reports success when the browser queues the request. It does not read the HTTP status. `fetch` treats non-2xx as a transport error.
+
+Failed sends leave events in the event store. The retry scheduler drains later (`retryBaseMs` default `1000`, `retryMaxMs` default `60000`). Offline (`navigator.onLine === false`) skips upload and schedules retry.

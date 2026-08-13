@@ -1,20 +1,12 @@
 ---
 title: setUserProperties
-description: Update traits on the current identified user.
+description: Merge traits on the current user without changing userId.
 section: api
 order: 14
 verb: setUserProperties
 ---
 
-## Signature
-
-```ts
-function setUserProperties(traits: EventProperties): void
-```
-
-Merges traits into the client’s user traits and emits a `$user_properties` event. Does not change the current `userId`.
-
-## Example
+## Update traits
 
 ```ts
 import { setUserProperties } from "@hyperreal/landscape-core";
@@ -22,7 +14,18 @@ import { setUserProperties } from "@hyperreal/landscape-core";
 setUserProperties({ plan: "enterprise", seats: 10 });
 ```
 
-## Notes
+Call `init` first. Module-level `setUserProperties` no-ops when no client exists.
 
-- Use [`identify`](/docs/api/identify) when assigning or changing the user id.
-- No-ops when consent is denied or no client is initialized.
+## Signature
+
+```ts
+function setUserProperties(traits: EventProperties): void
+```
+
+## Behavior
+
+Merges `traits` into stored user traits and emits `$user_properties` with those traits. Does not change `userId`.
+
+No-ops when consent is denied.
+
+To assign or change the user id, call [identify](/docs/api/identify).

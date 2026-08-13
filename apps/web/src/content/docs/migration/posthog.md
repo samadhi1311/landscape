@@ -1,13 +1,11 @@
 ---
 title: From PostHog
-description: Map posthog.capture / identify to Landscape verbs.
+description: Replace posthog.capture and identify with Landscape verbs.
 section: migration
 order: 32
 ---
 
-PostHog is a product-analytics platform (ingestion, storage, UI — self-hostable or cloud). Landscape replaces the **SDK collection** layer only; you bring the backend and dashboards.
-
-## Call mapping
+## Map calls
 
 | PostHog | Landscape |
 |---|---|
@@ -15,18 +13,13 @@ PostHog is a product-analytics platform (ingestion, storage, UI — self-hostabl
 | `posthog.capture(event, properties)` | `manual.track(event, properties)` |
 | `posthog.identify(distinctId, properties)` | `identify(distinctId, properties)` |
 | `posthog.people.set(properties)` | `setUserProperties(properties)` |
-| Autocapture / pageview config | default-on autocapture in core; `page()` or a router tracker |
+| Autocapture / pageview config | default-on autocapture; `page()` or a router tracker |
 | `posthog.reset()` | `reset()` |
-| Feature flags / session replay | not in Landscape — keep a separate tool if needed |
+| Feature flags / session replay | not in Landscape |
 
-## Example
+## Replace an event
 
 ```ts
-// Before (PostHog)
-posthog.capture("button_clicked", { id: "cta" });
-posthog.identify("user_123", { plan: "pro" });
-
-// After (Landscape)
 import { init, identify } from "@hyperreal/landscape-core";
 import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
 
@@ -36,8 +29,8 @@ manual.track("button_clicked", { id: "cta" });
 identify("user_123", { plan: "pro" });
 ```
 
-## Gotchas
+## Constraints
 
-- Session recording is not provided. Behavioral autocapture (clicks, forms, outbound links, downloads, scroll, rage clicks) is on by default in core.
-- `$pageview` / `$pageleave` PostHog conventions become Landscape `page()` / `$pageview`; leave/unload flushes use `sendBeacon` under the hood via `flush` on hide.
-- Distinct IDs map cleanly to `identify` + anonymous `visitorId` managed by Landscape until identify.
+- Session recording is not provided. Clicks, forms, outbound links, downloads, scroll, and rage clicks are on by default. See [Autocapture](/docs/autocapture).
+- PostHog `$pageview` maps to Landscape `page()` / `$pageview`. Unload flush uses `sendBeacon` via `flush` on hide.
+- Anonymous `visitorId` is managed until `identify`. Pass that id as `distinctId` equivalent.
