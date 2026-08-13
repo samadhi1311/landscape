@@ -1,6 +1,6 @@
 {
   "name": "@hyperreal/landscape-react",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "React adapter for Landscape analytics",
   "type": "module",
   "sideEffects": false,
@@ -24,7 +24,9 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json",
     "dev": "tsup --watch",
@@ -57,7 +59,7 @@
     "react-dom": "19.2.8",
     "react-router": "8.3.0",
     "tsup": "8.5.1",
-    "typescript": "7.0.2",
+    "typescript": "5.9.3",
     "vitest": "4.1.10"
   }
 }

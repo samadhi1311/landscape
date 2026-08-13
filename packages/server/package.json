@@ -1,6 +1,6 @@
 {
   "name": "@hyperreal/landscape-server",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Node/edge-compatible Landscape client for server-side event emission",
   "type": "module",
   "sideEffects": false,
@@ -12,7 +12,9 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json",
     "dev": "tsup --watch",
@@ -27,7 +29,7 @@
     "@hyperreal/landscape-core": "workspace:*",
     "@types/node": "26.2.0",
     "tsup": "8.5.1",
-    "typescript": "7.0.2",
+    "typescript": "5.9.3",
     "vitest": "4.1.10"
   }
 }

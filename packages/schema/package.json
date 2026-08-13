@@ -1,6 +1,6 @@
 {
   "name": "@hyperreal/landscape-schema",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Schema helpers for Landscape event contracts",
   "type": "module",
   "sideEffects": false,
@@ -16,7 +16,9 @@
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json",
     "dev": "tsup --watch",
@@ -39,7 +41,7 @@
   "devDependencies": {
     "@hyperreal/landscape-core": "workspace:*",
     "tsup": "8.5.1",
-    "typescript": "7.0.2",
+    "typescript": "5.9.3",
     "vitest": "4.1.10",
     "zod": "4.4.3"
   }

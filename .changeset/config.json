@@ -10,6 +10,9 @@
   "ignore": [
     "@hyperreal/example-server",
     "@hyperreal/example-vanilla",
-    "@hyperreal/example-react"
+    "@hyperreal/example-react",
+    "@hyperreal/example-next-app",
+    "@hyperreal/example-next-pages",
+    "web"
   ]
 }

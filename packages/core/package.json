@@ -1,6 +1,6 @@
 {
   "name": "@hyperreal/landscape-core",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Framework-agnostic analytics core for Landscape",
   "type": "module",
   "sideEffects": false,
@@ -28,7 +28,7 @@
     "happy-dom": "20.11.2",
     "size-limit": "13.0.3",
     "tsup": "8.5.1",
-    "typescript": "7.0.2",
+    "typescript": "5.9.3",
     "vitest": "4.1.10",
     "@size-limit/preset-small-lib": "13.0.3",
     "@size-limit/file": "13.0.3",
