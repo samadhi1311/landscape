@@ -19,6 +19,11 @@ export const METADATA_COLLECTORS = [
 
 export type MetadataCollectorName = (typeof METADATA_COLLECTORS)[number];
 
+/** Global on/off, or per-collector map (omitted keys default to enabled). */
+export type CollectMetadataConfig =
+  | boolean
+  | Partial<Record<MetadataCollectorName, boolean>>;
+
 export type BrowserName =
   | "brave"
   | "edge"
@@ -53,35 +58,59 @@ export interface DynamicMetadata {
 type Nav = Navigator & { brave?: object; maxTouchPoints?: number };
 
 let cache: CachedMetadata | null = null;
-let cachePresetCountry: string | undefined;
+let cacheKey: string | undefined;
+
+export function isCollectorEnabled(
+  config: CollectMetadataConfig | undefined,
+  name: MetadataCollectorName,
+): boolean {
+  if (config === false) return false;
+  if (config === true || config === undefined) return true;
+  return config[name] !== false;
+}
+
+function collectorCacheKey(
+  config: CollectMetadataConfig | undefined,
+  presetCountry?: string,
+): string {
+  return `${JSON.stringify(config ?? true)}:${presetCountry ?? ""}`;
+}
 
 /** Collect static metadata once and cache (PRD §15.2). */
-export function getCachedMetadata(enabled = true, presetCountry?: string): CachedMetadata {
-  if (!enabled) return {};
-  if (cache && cachePresetCountry === presetCountry) return cache;
-  cachePresetCountry = presetCountry;
-  cache = collectStatic(presetCountry);
+export function getCachedMetadata(
+  config: CollectMetadataConfig = true,
+  presetCountry?: string,
+): CachedMetadata {
+  if (config === false) return {};
+  const key = collectorCacheKey(config, presetCountry);
+  if (cache && cacheKey === key) return cache;
+  cacheKey = key;
+  cache = collectStatic(config, presetCountry);
   return cache;
 }
 
 /** Fresh path / referrer / utm for the current navigation. */
 export function getDynamicMeta(
-  enabled = true,
+  config: CollectMetadataConfig = true,
   redactPath?: PathRedactor,
 ): DynamicMetadata {
-  if (!enabled) return {};
+  if (config === false) return {};
   if (typeof window === "undefined") return {};
 
   const meta: DynamicMetadata = {};
 
-  if (typeof document !== "undefined") {
+  if (isCollectorEnabled(config, "referrer") && typeof document !== "undefined") {
     meta.referrer = document.referrer || undefined;
   }
 
   if (typeof location !== "undefined") {
-    const raw = location.pathname;
-    meta.path = redactPath ? redactPath(raw) : raw;
-    meta.utm = collectUtm(location.search);
+    if (isCollectorEnabled(config, "path")) {
+      const raw = location.pathname;
+      meta.path = redactPath ? redactPath(raw) : raw;
+    }
+    if (isCollectorEnabled(config, "utm")) {
+      meta.utm = collectUtm(location.search);
+    }
   }
 
   return meta;
@@ -89,7 +118,7 @@ export function getDynamicMeta(
 
 export function resetMetadataCache(): void {
   cache = null;
-  cachePresetCountry = undefined;
+  cacheKey = undefined;
 }
 
 /** Brave via `navigator.brave`; else UA tokens. Exported for tests. */
@@ -115,38 +144,49 @@ export function detectDeviceCategory(nav: Nav): DeviceCategory {
   return "desktop";
 }
 
-function collectStatic(presetCountry?: string): CachedMetadata {
+function collectStatic(
+  config: CollectMetadataConfig,
+  presetCountry?: string,
+): CachedMetadata {
   if (typeof window === "undefined") return {};
 
   const meta: CachedMetadata = {};
   if (typeof navigator !== "undefined") {
     const nav = navigator as Nav;
-    meta.userAgent = nav.userAgent;
-    meta.language = nav.language;
-    meta.browser = detectBrowser(nav);
-    meta.deviceCategory = detectDeviceCategory(nav);
+    if (isCollectorEnabled(config, "userAgent")) meta.userAgent = nav.userAgent;
+    if (isCollectorEnabled(config, "language")) meta.language = nav.language;
+    if (isCollectorEnabled(config, "browser")) meta.browser = detectBrowser(nav);
+    if (isCollectorEnabled(config, "deviceCategory")) {
+      meta.deviceCategory = detectDeviceCategory(nav);
+    }
   }
 
-  meta.viewport = { width: window.innerWidth, height: window.innerHeight };
+  if (isCollectorEnabled(config, "viewport")) {
+    meta.viewport = { width: window.innerWidth, height: window.innerHeight };
+  }
 
-  if (typeof screen !== "undefined") {
+  if (isCollectorEnabled(config, "screen") && typeof screen !== "undefined") {
     meta.screen = { width: screen.width, height: screen.height };
   }
 
-  try {
-    meta.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  } catch {
-    /* ignore */
+  if (isCollectorEnabled(config, "timezone")) {
+    try {
+      meta.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {
+      /* ignore */
+    }
   }
 
-  const { country, source } = resolveCountry({
-    presetCountry,
-    timeZone: meta.timezone,
-    locale: meta.language,
-  });
-  if (country) {
-    meta.country = country;
-    meta.countrySource = source;
+  if (isCollectorEnabled(config, "country")) {
+    const { country, source } = resolveCountry({
+      presetCountry,
+      timeZone: meta.timezone,
+      locale: meta.language,
+    });
+    if (country) {
+      meta.country = country;
+      meta.countrySource = source;
+    }
   }
 
   return meta;

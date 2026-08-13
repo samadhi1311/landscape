@@ -17,13 +17,22 @@ track("signed_up", { plan: "pro" });
 
 Full API reference: [docs/api](./docs/api). React: `@hyperreal/landscape-react`.
 
+Schema contracts (JSON Schema for host ingestion):
+
+```ts
+import { defineEvents, generateContract, v } from "@hyperreal/landscape-schema";
+
+const events = defineEvents({ signed_up: v.object({ plan: v.string() }) });
+const contract = generateContract(events); // { schemaVersion, events }
+```
+
 ## Packages
 
 | Package | Entry points |
 |---|---|
 | `@hyperreal/landscape-core` | `@hyperreal/landscape-core` — runtime pipeline |
-| `@hyperreal/landscape-schema` | `@hyperreal/landscape-schema` — Valibot event contracts (`defineEvents`, `defineEvent`, `assertBackwardCompatible`) |
-| | `@hyperreal/landscape-schema/zod` — Zod adapter (optional peer: `zod`) |
+| `@hyperreal/landscape-schema` | `@hyperreal/landscape-schema` — Valibot event contracts (`defineEvents`, `defineEvent`, `assertBackwardCompatible`, `generateContract`) |
+| | `@hyperreal/landscape-schema/zod` — Zod adapter (`defineEventsZod`, `generateContractZod`; optional peer: `zod`) |
 | `@hyperreal/landscape-react` | `@hyperreal/landscape-react` — `LandscapeProvider`, hooks |
 | | `@hyperreal/landscape-react/react-router` — `ReactRouterTracker` |
 | | `@hyperreal/landscape-react/next-app` — `NextAppRouterTracker` |

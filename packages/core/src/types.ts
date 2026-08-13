@@ -1,3 +1,5 @@
+import type { CollectMetadataConfig } from "./metadata.js";
+
 /** JSON-serializable value used in event properties. */
 export type JsonValue =
   | string
@@ -126,8 +128,11 @@ export interface LandscapeConfig {
   pluginCircuitBreakerThreshold?: number;
   /** Default analytics consent when none is stored. Defaults to `true`. */
   defaultConsent?: boolean;
-  /** Toggle automatic metadata collectors. Defaults to enabled. */
-  collectMetadata?: boolean;
+  /**
+   * Toggle automatic metadata collectors. Defaults to all enabled.
+   * Pass `false` to disable all, or a partial map to disable specific collectors.
+   */
+  collectMetadata?: CollectMetadataConfig;
   /** Opt-in PII path stripping for `$path` (identity / no-op by default). */
   redactPath?: PathRedactor;
   /** Host-supplied pre-resolved country (e.g. SSR from a CDN header); short-circuits timezone/locale fallback. */

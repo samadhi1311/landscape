@@ -6,6 +6,15 @@ type AnyZodSchema = z.ZodType;
 /** Map of event name → Zod schema. */
 export type ZodEventSchemaMap = Record<string, AnyZodSchema>;
 
+/** JSON Schema document (draft-07-compatible object). */
+export type JsonSchema = Record<string, unknown>;
+
+/** Host-facing contract produced by {@link generateContractZod}. */
+export interface EventContract {
+  schemaVersion: string;
+  events: Record<string, JsonSchema>;
+}
+
 /** Result of {@link defineEventsZod}: schemas, version, and a core-compatible validator. */
 export interface DefinedZodEvents<TSchemas extends ZodEventSchemaMap> {
   schemas: TSchemas;
@@ -90,6 +99,20 @@ export function defineEventZod<TName extends string, TSchema extends AnyZodSchem
   options: { schemaVersion?: string } = {},
 ): DefinedZodEvents<Record<TName, TSchema>> {
   return defineEventsZod({ [name]: schema } as Record<TName, TSchema>, options);
+}
+
+/**
+ * Introspects Zod event schemas into a JSON Schema contract (PRD §9.1).
+ * Uses Zod 4's native `z.toJSONSchema()`.
+ */
+export function generateContractZod<TSchemas extends ZodEventSchemaMap>(
+  defined: DefinedZodEvents<TSchemas>,
+): EventContract {
+  const events: Record<string, JsonSchema> = {};
+  for (const [name, schema] of Object.entries(defined.schemas)) {
+    events[name] = z.toJSONSchema(schema) as JsonSchema;
+  }
+  return { schemaVersion: defined.schemaVersion, events };
 }
 
 export { z };

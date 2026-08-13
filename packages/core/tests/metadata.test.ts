@@ -58,6 +58,21 @@ describe("metadata", () => {
     expect(getDynamicMeta(false)).toEqual({});
   });
 
+  it("honors per-collector toggles", () => {
+    const meta = getCachedMetadata({ browser: false, viewport: false });
+    expect(meta.browser).toBeUndefined();
+    expect(meta.viewport).toBeUndefined();
+    expect(meta.deviceCategory).toBeDefined();
+    expect(meta.userAgent).toBeDefined();
+
+    const original = window.location.pathname;
+    history.replaceState({}, "", "/only-path");
+    const dynamic = getDynamicMeta({ path: false, referrer: true });
+    expect(dynamic.path).toBeUndefined();
+    expect(dynamic).toHaveProperty("referrer");
+    history.replaceState({}, "", original);
+  });
+
   it("recomputes dynamic path on each call", () => {
     const original = window.location.pathname;
     history.replaceState({}, "", "/first");

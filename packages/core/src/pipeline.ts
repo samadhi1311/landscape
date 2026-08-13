@@ -1,7 +1,11 @@
 import { Batcher } from "./batcher.js";
 import { ConsentManager } from "./consent.js";
 import { createId } from "./id.js";
-import { getCachedMetadata, getDynamicMeta } from "./metadata.js";
+import {
+  getCachedMetadata,
+  getDynamicMeta,
+  type CollectMetadataConfig,
+} from "./metadata.js";
 import { PluginHost } from "./plugin.js";
 import { EventQueue } from "./queue.js";
 import { RetryScheduler } from "./retry-scheduler.js";
@@ -37,7 +41,7 @@ export class Pipeline {
   private transport: Transport;
   private validator?: Validator;
   private enrichers: Enricher[];
-  private collectMetadata: boolean;
+  private collectMetadata: CollectMetadataConfig;
   private presetCountry?: string;
   private redactPath?: PathRedactor;
   private userId?: string;
@@ -50,7 +54,7 @@ export class Pipeline {
     this.validator = config.validator;
     this.enrichers = config.enrichers ?? [];
     this.onError = config.onError;
-    this.collectMetadata = config.collectMetadata !== false;
+    this.collectMetadata = config.collectMetadata ?? true;
     this.presetCountry = config.country;
     this.redactPath = config.redactPath;
 

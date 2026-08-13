@@ -38,7 +38,12 @@ export {
   getDynamicMeta,
   resetMetadataCache,
 } from "./metadata.js";
-export type { BrowserName, DeviceCategory } from "./metadata.js";
+export type {
+  BrowserName,
+  CollectMetadataConfig,
+  DeviceCategory,
+  MetadataCollectorName,
+} from "./metadata.js";
 export {
   combineRedactors,
   redactNumericSegments,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defineEventZod, defineEventsZod, z } from "../src/zod.js";
+import { defineEventZod, defineEventsZod, generateContractZod, z } from "../src/zod.js";
 
 describe("defineEventsZod", () => {
   it("validates known events", () => {
@@ -32,5 +32,30 @@ describe("defineEventZod", () => {
     });
     expect(ok.success).toBe(true);
     expect(ok.data?.schemaVersion).toBe("1");
+  });
+});
+
+describe("generateContractZod", () => {
+  it("emits JSON Schema per event with schemaVersion", () => {
+    const registry = defineEventsZod(
+      {
+        button_clicked: z.object({
+          id: z.string(),
+          plan: z.string().optional(),
+        }),
+      },
+      { schemaVersion: "2" },
+    );
+
+    const contract = generateContractZod(registry);
+    expect(contract.schemaVersion).toBe("2");
+    expect(contract.events.button_clicked).toMatchObject({
+      type: "object",
+      properties: {
+        id: { type: "string" },
+        plan: { type: "string" },
+      },
+    });
+    expect(contract.events.button_clicked?.required).toEqual(["id"]);
   });
 });

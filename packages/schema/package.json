@@ -27,6 +27,7 @@
     "lint": "eslint src"
   },
   "dependencies": {
+    "@valibot/to-json-schema": "1.7.1",
     "valibot": "1.4.2"
   },
   "peerDependencies": {

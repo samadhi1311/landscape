@@ -1,10 +1,20 @@
 import * as v from "valibot";
+import { toJsonSchema } from "@valibot/to-json-schema";
 import type { EventProperties, ValidationResult, Validator } from "@hyperreal/landscape-core";
 
 type AnySchema = v.BaseSchema<unknown, unknown, v.BaseIssue<unknown>>;
 
 /** Map of event name → Valibot schema. */
 export type EventSchemaMap = Record<string, AnySchema>;
+
+/** JSON Schema document (draft-07-compatible object). */
+export type JsonSchema = Record<string, unknown>;
+
+/** Host-facing contract produced by {@link generateContract}. */
+export interface EventContract {
+  schemaVersion: string;
+  events: Record<string, JsonSchema>;
+}
 
 /** Result of {@link defineEvents}: schemas, version, and a core-compatible validator. */
 export interface DefinedEvents<TSchemas extends EventSchemaMap> {
@@ -90,6 +100,20 @@ export function defineEvent<TName extends string, TSchema extends AnySchema>(
   options: { schemaVersion?: string } = {},
 ): DefinedEvents<Record<TName, TSchema>> {
   return defineEvents({ [name]: schema } as Record<TName, TSchema>, options);
+}
+
+/**
+ * Introspects Valibot event schemas into a JSON Schema contract (PRD §9.1).
+ * Suitable for docs or host ingestion OpenAPI `components.schemas`.
+ */
+export function generateContract<TSchemas extends EventSchemaMap>(
+  defined: DefinedEvents<TSchemas>,
+): EventContract {
+  const events: Record<string, JsonSchema> = {};
+  for (const [name, schema] of Object.entries(defined.schemas)) {
+    events[name] = toJsonSchema(schema) as JsonSchema;
+  }
+  return { schemaVersion: defined.schemaVersion, events };
 }
 
 export { assertBackwardCompatible } from "./evolution.js";

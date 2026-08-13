@@ -33,7 +33,7 @@ track("signed_up", { plan: "pro" });
 | `flushIntervalMs` | `5000` | Interval flush |
 | `autoPageViews` | `true` | Emit `$pageview` on init when `window` exists |
 | `defaultConsent` | `true` | Used when nothing is stored yet |
-| `collectMetadata` | `true` | Toggle automatic metadata collectors |
+| `collectMetadata` | `true` | `boolean` or per-collector map (e.g. `{ browser: false }`) to narrow the default set |
 | `redactPath` | identity | Opt-in `$path` PII stripping |
 | `validator` | — | Schema validator for non-`$` events |
 | `plugins` | — | Registered at init |

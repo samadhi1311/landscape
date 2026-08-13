@@ -33,6 +33,23 @@ init({
 });
 ```
 
+## Typed schemas + contracts
+
+```ts
+import { defineEvents, generateContract, v } from "@hyperreal/landscape-schema";
+
+const events = defineEvents({
+  signed_up: v.object({ plan: v.string() }),
+});
+
+init({ endpoint: "/api/events", validator: events.validator });
+
+// JSON Schema for your ingestion docs / OpenAPI components
+const contract = generateContract(events);
+```
+
+Zod: `@hyperreal/landscape-schema/zod` (`defineEventsZod`, `generateContractZod`).
+
 ## Next steps
 
 - React apps: [Framework · React](/docs/framework/react)

@@ -12,6 +12,41 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.20.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+
+      - uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-node${{ matrix.node-version }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            turbo-${{ runner.os }}-node${{ matrix.node-version }}-
+            turbo-${{ runner.os }}-
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run ci
+
+  server-runtime-matrix:
+    runs-on: ubuntu-latest
+    needs: ci
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [node, bun, deno]
     steps:
       - uses: actions/checkout@v4
 
@@ -24,13 +59,32 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - uses: actions/cache@v4
-        with:
-          path: .turbo
-          key: turbo-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            turbo-${{ runner.os }}-
-
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm run ci
+      - run: pnpm --filter @hyperreal/landscape-core build
+      - run: pnpm --filter @hyperreal/landscape-server build
+
+      - name: Smoke (node)
+        if: matrix.runtime == 'node'
+        working-directory: packages/server
+        run: node smoke/smoke.mjs
+
+      - name: Setup Bun
+        if: matrix.runtime == 'bun'
+        uses: oven-sh/setup-bun@v2
+
+      - name: Smoke (bun)
+        if: matrix.runtime == 'bun'
+        working-directory: packages/server
+        run: bun smoke/smoke.mjs
+
+      - name: Setup Deno
+        if: matrix.runtime == 'deno'
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Smoke (deno)
+        if: matrix.runtime == 'deno'
+        working-directory: packages/server
+        run: deno run --allow-read smoke/smoke.mjs

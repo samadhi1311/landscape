@@ -2,21 +2,22 @@ import type { StorageAdapter } from "./storage/adapter.js";
 import { MemoryStorage } from "./storage/memory.js";
 
 /**
- * Tiny localStorage-backed store for config-only values (visitor ID, session, consent).
- * Never used for the event queue (PRD §5.6).
+ * Tiny config store for visitor ID, session, and consent (PRD §5.6).
+ * Degrades localStorage → sessionStorage → in-memory (PRD §5 / plan §2.2).
+ * Never used for the event queue.
  */
 export class ConfigStorage implements StorageAdapter {
   private fallback = new MemoryStorage();
-  private available: boolean;
+  private storage: Storage | null;
 
   constructor(private prefix = "landscape:") {
-    this.available = canUseLocalStorage();
+    this.storage = pickStorage();
   }
 
   get(key: string): unknown {
-    if (!this.available) return this.fallback.get(key);
+    if (!this.storage) return this.fallback.get(key);
     try {
-      const raw = localStorage.getItem(this.prefix + key);
+      const raw = this.storage.getItem(this.prefix + key);
       if (raw == null) return null;
       return JSON.parse(raw) as unknown;
     } catch {
@@ -25,40 +26,43 @@ export class ConfigStorage implements StorageAdapter {
   }
 
   set(key: string, value: unknown): void {
-    if (!this.available) {
+    if (!this.storage) {
       this.fallback.set(key, value);
       return;
     }
     try {
-      localStorage.setItem(this.prefix + key, JSON.stringify(value));
+      this.storage.setItem(this.prefix + key, JSON.stringify(value));
     } catch {
       this.fallback.set(key, value);
     }
   }
 
   remove(key: string): void {
-    if (!this.available) {
+    if (!this.storage) {
       this.fallback.remove(key);
       return;
     }
     try {
-      localStorage.removeItem(this.prefix + key);
+      this.storage.removeItem(this.prefix + key);
     } catch {
       this.fallback.remove(key);
     }
   }
 }
 
-function canUseLocalStorage(): boolean {
-  try {
-    if (typeof localStorage === "undefined") return false;
-    const key = "__landscape_test__";
-    localStorage.setItem(key, "1");
-    localStorage.removeItem(key);
-    return true;
-  } catch {
-    return false;
+function pickStorage(): Storage | null {
+  for (const candidate of [() => localStorage, () => sessionStorage]) {
+    try {
+      const storage = candidate();
+      const key = "__landscape_test__";
+      storage.setItem(key, "1");
+      storage.removeItem(key);
+      return storage;
+    } catch {
+      continue;
+    }
   }
+  return null;
 }
 
 export function createConfigStorage(): StorageAdapter {
