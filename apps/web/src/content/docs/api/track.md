@@ -1,6 +1,6 @@
 ---
 title: track
-description: Record a named analytics event with optional properties.
+description: Record a named custom event via the optional manual-tracking plugin.
 section: api
 order: 11
 verb: track
@@ -15,16 +15,19 @@ function track(
 ): LandscapeEvent | undefined
 ```
 
-Records an event through the active client. No-ops if `init()` has not been called.
+`track` is **not** exported from `@hyperreal/landscape-core`. Install `@hyperreal/landscape-plugins-manual-tracking`, register the plugin at `init`, then call `manual.track`.
 
-Returns the recorded event, or `undefined` if consent is denied, validation failed, or no client is initialized. Names prefixed with `$` are reserved for built-ins (`$pageview`, `$identify`, …).
+Returns the recorded event, or `undefined` if consent is denied, validation failed, or the plugin has not been initialized. Names prefixed with `$` are reserved for built-ins (`$pageview`, `$identify`, `$click`, …).
 
 ## Example
 
 ```ts
-import { track } from "@hyperreal/landscape-core";
+import { init } from "@hyperreal/landscape-core";
+import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
 
-track("button_clicked", { id: "cta", source: "hero" });
+const manual = manualTrackingPlugin();
+init({ endpoint: "/api/events", plugins: [manual.plugin] });
+manual.track("button_clicked", { id: "cta", source: "hero" });
 ```
 
 ## Notes
@@ -32,3 +35,4 @@ track("button_clicked", { id: "cta", source: "hero" });
 - Properties are JSON-serializable key/value pairs (`EventProperties`).
 - Automatic metadata (browser, path, country, …) is merged into `properties` before batching.
 - With a `validator` from `@hyperreal/landscape-schema`, invalid custom events are dropped and reported via `onError`.
+- For typed `track` args, use `createTypedTrack` from `@hyperreal/landscape-plugins-manual-tracking/typed`.

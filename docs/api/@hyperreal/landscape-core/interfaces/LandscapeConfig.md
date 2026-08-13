@@ -10,6 +10,16 @@ Configuration for [LandscapeClient](../classes/LandscapeClient.md) / [init](../f
 
 ## Properties
 
+### autocapture?
+
+> `optional` **autocapture?**: [`CollectAutocaptureConfig`](../type-aliases/CollectAutocaptureConfig.md)
+
+Toggle autocapture categories. Defaults to all enabled.
+Pass `false` to disable all, or a partial map to disable specific categories.
+`pageViews: false` also suppresses the initial `$pageview` (same as `autoPageViews: false`).
+
+***
+
 ### autoPageViews?
 
 > `optional` **autoPageViews?**: `boolean`
@@ -26,11 +36,20 @@ Max events per batch before flush. Default: `10`.
 
 ***
 
+### captureElementText?
+
+> `optional` **captureElementText?**: `boolean`
+
+Include element `innerText` on click/rage-click events. Default: `false`.
+
+***
+
 ### collectMetadata?
 
-> `optional` **collectMetadata?**: `boolean`
+> `optional` **collectMetadata?**: [`CollectMetadataConfig`](../type-aliases/CollectMetadataConfig.md)
 
-Toggle automatic metadata collectors. Defaults to enabled.
+Toggle automatic metadata collectors. Defaults to all enabled.
+Pass `false` to disable all, or a partial map to disable specific collectors.
 
 ***
 
@@ -46,6 +65,8 @@ Host-supplied pre-resolved country (e.g. SSR from a CDN header); short-circuits 
 
 > `optional` **debug?**: `boolean`
 
+Log autocapture events via `console.debug`. Default: `false`.
+
 ***
 
 ### defaultConsent?
@@ -53,6 +74,15 @@ Host-supplied pre-resolved country (e.g. SSR from a CDN header); short-circuits 
 > `optional` **defaultConsent?**: `boolean`
 
 Default analytics consent when none is stored. Defaults to `true`.
+
+***
+
+### downloadExtensions?
+
+> `optional` **downloadExtensions?**: `string`[]
+
+File extensions treated as `$file_download` targets.
+Default: `pdf`, `zip`, `doc`, `docx`, `xls`, `xlsx`, `csv`, `dmg`, `exe`, `pkg`.
 
 ***
 
@@ -154,7 +184,7 @@ Plugins registered at init.
 
 > `optional` **redactPath?**: [`PathRedactor`](../type-aliases/PathRedactor.md)
 
-Opt-in PII path stripping for `$path` (identity / no-op by default).
+Opt-in PII path stripping for `$path` and click `href` pathnames (identity / no-op by default).
 
 ***
 

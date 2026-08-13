@@ -1,8 +1,8 @@
-import { useIdentify, useLandscape, useTrack } from "@hyperreal/landscape-react";
+import { useIdentify, useLandscape } from "@hyperreal/landscape-react";
 import { useState } from "react";
+import { track } from "../lib/tracking";
 
 export function HomePage() {
-  const track = useTrack();
   const identify = useIdentify();
   const client = useLandscape();
   const [consent, setConsent] = useState(() => client.getConsent().analytics);

@@ -1,8 +1,6 @@
-import { useTrack } from "@hyperreal/landscape-react";
+import { track } from "../lib/tracking";
 
 export function PricingPage() {
-  const track = useTrack();
-
   return (
     <section className="panel">
       <h2>Pricing</h2>

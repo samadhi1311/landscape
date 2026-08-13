@@ -6,15 +6,15 @@
 
 # Function: getCachedMetadata()
 
-> **getCachedMetadata**(`enabled?`, `presetCountry?`): `CachedMetadata`
+> **getCachedMetadata**(`config?`, `presetCountry?`): `CachedMetadata`
 
 Collect static metadata once and cache (PRD §15.2).
 
 ## Parameters
 
-### enabled?
+### config?
 
-`boolean` = `true`
+[`CollectMetadataConfig`](../type-aliases/CollectMetadataConfig.md) = `true`
 
 ### presetCountry?
 

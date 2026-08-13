@@ -6,8 +6,9 @@
 
 # Class: ConfigStorage
 
-Tiny localStorage-backed store for config-only values (visitor ID, session, consent).
-Never used for the event queue (PRD §5.6).
+Tiny config store for visitor ID, session, and consent (PRD §5.6).
+Degrades localStorage → sessionStorage → in-memory (PRD §5 / plan §2.2).
+Never used for the event queue.
 
 ## Implements
 

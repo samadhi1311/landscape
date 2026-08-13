@@ -8,7 +8,7 @@
 
 > **defineEventsZod**\<`TSchemas`\>(`schemas`, `options?`): [`DefinedZodEvents`](../interfaces/DefinedZodEvents.md)\<`TSchemas`\>
 
-Builds a typed event registry and Validator from Zod schemas.
+Builds a typed event registry and [Validator](../../../landscape-core/interfaces/Validator.md) from Zod schemas.
 
 ## Type Parameters
 

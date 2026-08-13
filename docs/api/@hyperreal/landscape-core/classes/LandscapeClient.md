@@ -192,40 +192,6 @@ Traits to merge and emit as `$user_properties`.
 
 ***
 
-### track()
-
-> **track**(`name`, `properties?`): [`LandscapeEvent`](../interfaces/LandscapeEvent.md) \| `undefined`
-
-Records a named event.
-
-#### Parameters
-
-##### name
-
-`string`
-
-Event name (`$`-prefixed names are reserved for built-ins).
-
-##### properties?
-
-[`EventProperties`](../type-aliases/EventProperties.md)
-
-Arbitrary JSON-serializable event properties.
-
-#### Returns
-
-[`LandscapeEvent`](../interfaces/LandscapeEvent.md) \| `undefined`
-
-The recorded event, or `undefined` if consent is denied or validation failed.
-
-#### Example
-
-```ts
-client.track("button_clicked", { id: "cta" });
-```
-
-***
-
 ### whenReady()
 
 > **whenReady**(): `Promise`\<`void`\>

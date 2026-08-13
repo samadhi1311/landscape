@@ -32,10 +32,11 @@ Pass an existing `client` if you need to share one instance across roots; the pr
 ## Hooks
 
 ```tsx
-import { useTrack, useIdentify, usePageView } from "@hyperreal/landscape-react";
+import { useIdentify, usePageView } from "@hyperreal/landscape-react";
+import { useManualTrack } from "@hyperreal/landscape-plugins-manual-tracking/react";
 
 function Checkout() {
-  const track = useTrack();
+  const track = useManualTrack();
   const identify = useIdentify();
   const page = usePageView(); // pass { enabled: false } to no-op
 
@@ -53,7 +54,7 @@ function Checkout() {
 }
 ```
 
-`useLandscape()` returns the raw `LandscapeClient` when you need `flush`, `setConsent`, or `registerPlugin`.
+Wrap the tree with `ManualTrackingProvider` (and register `manual.plugin` in `init` / provider config). `useLandscape()` returns the raw `LandscapeClient` when you need `flush`, `setConsent`, or `registerPlugin`.
 
 ## Router trackers
 
@@ -110,6 +111,6 @@ export default function App({ Component, pageProps }) {
 
 ## SSR and double counting
 
-- Core `init` / `track` no-op safely without `window`.
+- Core `init` / `page` no-op safely without `window`. Autocapture listeners are browser-only.
 - Prefer `autoPageViews: false` under the provider and let a single router tracker emit page views — avoid also calling `page()` on every mount during hydration.
 - Do not mount two trackers for the same router tree.

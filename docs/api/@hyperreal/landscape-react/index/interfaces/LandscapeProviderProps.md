@@ -18,7 +18,7 @@ Props for [LandscapeProvider](../functions/LandscapeProvider.md).
 
 ### client?
 
-> `optional` **client?**: `any`
+> `optional` **client?**: [`LandscapeClient`](../../../landscape-core/classes/LandscapeClient.md)
 
 Optional pre-built client; provider will not destroy it on unmount.
 
@@ -26,6 +26,6 @@ Optional pre-built client; provider will not destroy it on unmount.
 
 ### config?
 
-> `optional` **config?**: `any`
+> `optional` **config?**: [`LandscapeConfig`](../../../landscape-core/interfaces/LandscapeConfig.md)
 
 Config used when no `client` is supplied. `autoPageViews` defaults to `false` here.

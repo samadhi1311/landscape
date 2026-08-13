@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@hyperreal/landscape-core": "workspace:*",
+    "@hyperreal/landscape-plugins-manual-tracking": "workspace:*",
     "@hyperreal/landscape-react": "workspace:*",
     "@hyperreal/landscape-schema": "workspace:*",
     "next": "16.3.0",

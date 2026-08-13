@@ -27,8 +27,7 @@ The active [LandscapeClient](../classes/LandscapeClient.md).
 ## Example
 
 ```ts
-import { init, track } from "@hyperreal/landscape-core";
+import { init } from "@hyperreal/landscape-core";
 
 init({ endpoint: "/api/events" });
-track("signed_up", { plan: "pro" });
 ```

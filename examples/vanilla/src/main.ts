@@ -1,5 +1,7 @@
 import "../../shared/landscape-ui.css";
 import { init } from "@hyperreal/landscape-core";
+import { createTypedTrack } from "@hyperreal/landscape-plugins-manual-tracking/typed";
+import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
 import { defineEvents, v } from "@hyperreal/landscape-schema";
 
 const ENDPOINT = "http://localhost:4000/events";
@@ -12,6 +14,8 @@ const events = defineEvents({
   }),
 });
 
+const manual = manualTrackingPlugin();
+const track = createTypedTrack(manual, events);
 const analytics = init({
   endpoint: ENDPOINT,
   validator: events.validator,
@@ -19,6 +23,7 @@ const analytics = init({
   flushIntervalMs: 3000,
   autoPageViews: true,
   debug: true,
+  plugins: [manual.plugin],
   onError: (error, source) => {
     setStatus(`Error in ${source}: ${String(error)}`);
   },
@@ -39,7 +44,7 @@ function refreshConsentStatus(): void {
 }
 
 document.querySelector("#track")?.addEventListener("click", () => {
-  analytics.track("button_clicked", { id: "cta", source: "vanilla" });
+  track("button_clicked", { id: "cta", source: "vanilla" });
   setStatus("Tracked button_clicked");
 });
 

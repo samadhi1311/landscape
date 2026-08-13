@@ -1,9 +1,9 @@
 "use client";
 
-import { useTrack } from "@hyperreal/landscape-react";
+import { useManualTrack } from "@hyperreal/landscape-plugins-manual-tracking/react";
 
 export function PricingPanel() {
-  const track = useTrack();
+  const track = useManualTrack();
 
   return (
     <section className="panel">

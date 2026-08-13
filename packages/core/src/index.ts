@@ -1,3 +1,4 @@
+import { isAutocaptureEnabled } from "./autocapture/index.js";
 import { createConfigStorage } from "./config-storage.js";
 import { isolate, isolateAsync } from "./errors.js";
 import { Pipeline } from "./pipeline.js";
@@ -9,7 +10,6 @@ import type {
   EventProperties,
   EventStore,
   LandscapeConfig,
-  LandscapeEvent,
   Plugin,
   StorageAdapter,
   Transport,
@@ -44,6 +44,11 @@ export type {
   DeviceCategory,
   MetadataCollectorName,
 } from "./metadata.js";
+export { AUTOCAPTURE_COLLECTORS, isAutocaptureEnabled } from "./autocapture/index.js";
+export type {
+  AutocaptureCollectorName,
+  CollectAutocaptureConfig,
+} from "./autocapture/index.js";
 export {
   combineRedactors,
   redactNumericSegments,
@@ -93,7 +98,11 @@ export class LandscapeClient {
 
     this.pipeline = new Pipeline({ ...config, storage, transport, eventStore });
     this.ready = this.pipeline.start().then(() => {
-      if (config.autoPageViews !== false && typeof window !== "undefined") {
+      if (
+        config.autoPageViews !== false &&
+        isAutocaptureEnabled(config.autocapture, "pageViews") &&
+        typeof window !== "undefined"
+      ) {
         this.page();
       }
     });
@@ -102,24 +111,6 @@ export class LandscapeClient {
   /** Resolves when the pipeline has started and any auto page view has been queued. */
   whenReady(): Promise<void> {
     return this.ready;
-  }
-
-  /**
-   * Records a named event.
-   * @param name Event name (`$`-prefixed names are reserved for built-ins).
-   * @param properties Arbitrary JSON-serializable event properties.
-   * @returns The recorded event, or `undefined` if consent is denied or validation failed.
-   * @example
-   * ```ts
-   * client.track("button_clicked", { id: "cta" });
-   * ```
-   */
-  track(name: string, properties?: EventProperties): LandscapeEvent | undefined {
-    return isolate(
-      () => this.pipeline.emit(name, properties ?? {}),
-      this.config.onError,
-      "track",
-    )();
   }
 
   /**
@@ -209,10 +200,9 @@ export class LandscapeClient {
  * @returns The active {@link LandscapeClient}.
  * @example
  * ```ts
- * import { init, track } from "@hyperreal/landscape-core";
+ * import { init } from "@hyperreal/landscape-core";
  *
  * init({ endpoint: "/api/events" });
- * track("signed_up", { plan: "pro" });
  * ```
  */
 export function init(config: LandscapeConfig = {}): LandscapeClient {
@@ -226,20 +216,6 @@ export function init(config: LandscapeConfig = {}): LandscapeClient {
  */
 export function getClient(): LandscapeClient | null {
   return client;
-}
-
-/**
- * Records an event through the active client. No-ops if `init()` has not been called.
- * @param name Event name (`$`-prefixed names are reserved for built-ins).
- * @param properties Arbitrary JSON-serializable event properties.
- * @returns The recorded event, or `undefined` if consent is denied, validation failed, or no client is initialized.
- * @example
- * ```ts
- * track("button_clicked", { id: "cta" });
- * ```
- */
-export function track(name: string, properties?: EventProperties): LandscapeEvent | undefined {
-  return client?.track(name, properties);
 }
 
 /**

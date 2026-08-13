@@ -30,10 +30,10 @@ Result of [defineEvents](../functions/defineEvents.md): schemas, version, and a 
 
 ### trackArgs
 
-> **trackArgs**: \{ \[K in string \| number \| symbol\]: \[name: K, properties: InferOutput\<TSchemas\[K\]\> extends EventProperties ? InferOutput\<TSchemas\[K\]\> : EventProperties\] \}\[keyof `TSchemas`\]
+> **trackArgs**: \{ \[K in string \| number \| symbol\]: \[name: K, properties: InferOutput\<TSchemas\[K\]\> extends EventProperties ? InferOutput : EventProperties\] \}\[keyof `TSchemas`\]
 
 ***
 
 ### validator
 
-> **validator**: `Validator`\<\{ `name`: keyof `TSchemas` & `string`; `properties`: `EventProperties`; `schemaVersion`: `string`; \}\>
+> **validator**: [`Validator`](../../../landscape-core/interfaces/Validator.md)\<\{ `name`: keyof `TSchemas` & `string`; `properties`: [`EventProperties`](../../../landscape-core/type-aliases/EventProperties.md); `schemaVersion`: `string`; \}\>

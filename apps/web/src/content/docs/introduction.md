@@ -12,7 +12,7 @@ Landscape is an embedded, framework-agnostic analytics library you install into 
 A type-safe event pipeline that runs in-page:
 
 ```text
-track()
+DOM listeners (autocapture) / Manual track() (optional plugin)
   → Event Queue
   → Enrichment
   → Batching
@@ -21,7 +21,7 @@ track()
   → your ingestion endpoint
 ```
 
-Public verbs stay fixed: `init`, `track`, `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, `reset`. Packages cover the browser core, optional schema contracts (Valibot/Zod), React adapters, a Node/edge server client, and first-party plugins (web vitals, error tracking).
+Public verbs stay fixed: `init`, `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, `reset`. Custom `track()` lives in `@hyperreal/landscape-plugins-manual-tracking`. Packages cover the browser core (autocapture-first), optional schema contracts (Valibot/Zod), React adapters, a Node/edge server client, and first-party plugins (web vitals, error tracking, manual tracking).
 
 ## What it is not
 
@@ -43,4 +43,4 @@ That boundary is deliberate. Tools like GA4, Segment, Mixpanel, PostHog, or Plau
 | Server / edge | `@hyperreal/landscape-server` |
 | Web Vitals / errors | `@hyperreal/landscape-plugins-*` |
 
-> Privacy by default: no PII, no fingerprinting, no cross-site tracking. Automatically collected metadata is enumerated and opt-in path redaction is available.
+> Privacy by default: no PII, no fingerprinting, no cross-site tracking. Automatically collected metadata and autocapture categories are enumerated — see [Autocapture](/docs/autocapture).

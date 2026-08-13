@@ -24,6 +24,6 @@ page({ path: "/pricing", title: "Pricing" });
 
 ## Notes
 
-- With `autoPageViews: true` (default), `init` already fires one page view in the browser.
+- With `autoPageViews: true` (default), `init` already fires one page view in the browser. Set `autoPageViews: false` **or** `autocapture: { pageViews: false }` to skip it.
 - In SPAs, prefer a router tracker (React Router / Next.js) or call `page()` on each navigation — dynamic `$path` / `$referrer` / UTM are recomputed per emit.
 - Framework adapters set `autoPageViews: false` on the provider so trackers own page views and avoid double counting.

@@ -6,15 +6,15 @@
 
 # Function: getDynamicMeta()
 
-> **getDynamicMeta**(`enabled?`, `redactPath?`): `DynamicMetadata`
+> **getDynamicMeta**(`config?`, `redactPath?`): `DynamicMetadata`
 
 Fresh path / referrer / utm for the current navigation.
 
 ## Parameters
 
-### enabled?
+### config?
 
-`boolean` = `true`
+[`CollectMetadataConfig`](../type-aliases/CollectMetadataConfig.md) = `true`
 
 ### redactPath?
 

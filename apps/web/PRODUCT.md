@@ -21,30 +21,33 @@ This site is the documentation and marketing surface for **Landscape** (`@hyperr
 
 ## Positioning
 
-Landscape is a dependency, not a destination — comparable to how an ORM relates to a database, not how a SaaS analytics tool relates to an app. Where GA/Segment/Mixpanel/PostHog/Plausible are hosted platforms with their own UI, Landscape has no hosted dashboard, no ingestion service, and no UI of its own: it's the collection/pipeline layer the host application owns and builds its own dashboards on top of.
+Landscape is a dependency, not a destination — comparable to how an ORM relates to a database, not how a SaaS analytics tool relates to an app. Where GA/Segment/Mixpanel/PostHog/Plausible are hosted platforms with their own UI, Landscape has no hosted dashboard, no ingestion service, and no UI of its own: it's the collection/pipeline layer the host application owns and builds its own dashboards on top of. Landscape matches GA-style drop-in autocapture (clicks, forms, navigation, outbound links, downloads, scroll) out of the box — same zero-instrumentation UX, but data never leaves the host application.
 
 ## Operating Context
 
 - Visitors arrive to evaluate (compare vs. GA4/Segment/PostHog/Mixpanel/Plausible), then to integrate (quick-start, API reference, framework guide) and later to reference (cookbook recipes, migration guides).
+- Quick-start onboarding covers zero-config autocapture only (`init()` → events flow). Typed custom events (`track()`) are a distinct, later doc step via the manual-tracking plugin guide — do not conflate the two paths.
 - Framework-specific docs: React (MVP), with Vue/Svelte/Astro/SolidJS/Next.js/Nuxt/SvelteKit/Remix planned for V1.
 - Site sits in the same pnpm/turborepo monorepo as the library packages (`packages/core`, `packages/react`, `packages/schema`) and runnable examples (`examples/vanilla`, `examples/react`, `examples/server`), which double as living documentation.
 
 ## Capabilities and Constraints
 
-- Must document: `init()`, `track`, `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, `reset` — the fixed public verb vocabulary (never expand casually).
-- Quick-start must credibly demonstrate <5 minute time-to-first-event.
+- Must document core verbs (autocapture-first): `init`, `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, `reset` — the fixed public verb vocabulary (never expand casually).
+- Must document optional manual-tracking verb: `track` (via `@hyperreal/landscape-plugins-manual-tracking`) — separate from core, not required for autocapture.
+- Quick-start must credibly demonstrate <5 minute time-to-first-event (autocapture-only; no `track()` calls required).
 - API reference is generated from TSDoc in source, not hand-authored — docs content pipeline should assume this.
 - Must carry migration guides from GA4, Segment, PostHog, Mixpanel.
 - Must carry framework integration guides per adapter, including SSR-specific gotchas (e.g. avoiding double-counted page views on hydration).
 - Must document the enumerated default-collected metadata list (PRD §5.4) accurately — this list is privacy-audited in the library itself, so docs must never imply more or less than what's actually collected.
+- Must document the default autocapture category list (clicks, forms, outbound links, downloads, scroll, rage clicks, page views — PRD §5.1) as accurately and completely as the metadata list — same privacy-audit rigor applies.
 - Constraint: this is a docs/marketing site only — it must not imply Landscape ships a hosted dashboard, ingestion endpoint, or storage layer (explicit non-goal of the product).
 - Currently an unbuilt Astro starter scaffold (`apps/web`) — no content, pages, or visual system yet.
 
 ## Brand Commitments
 
 - Provider: **hyperreal.** Product: **Landscape**.
-- Package naming: `@hyperreal/landscape-core`, `-react`, `-schema`, `-server`, `-plugins-*`.
-- API naming convention: verb-first functions (`track`, `identify`), noun-first types (`LandscapeEvent`, `LandscapeSession`).
+- Package naming: `@hyperreal/landscape-core`, `-react`, `-schema`, `-server`, `-plugins-*` (incl. `-plugins-manual-tracking`, `-plugins-web-vitals`, `-plugins-error-tracking`).
+- API naming convention: verb-first functions (`identify`, `page`; `track` via manual-tracking plugin), noun-first types (`LandscapeEvent`, `LandscapeSession`).
 
 ## Evidence on Hand
 
@@ -58,5 +61,5 @@ Landscape is a dependency, not a destination — comparable to how an ORM relate
 1. Analytics is a dependency, not a destination — the site's tone should read like library docs (Zod, TanStack Query), not a SaaS product page.
 2. Privacy-by-default is a headline differentiator, not a footnote — no PII, no fingerprinting, no cross-site tracking, ever, by default.
 3. DX is a primary success metric: time-to-first-event and "does TypeScript catch my mistake" are the claims to prove, not just state.
-4. Host owns the data and the UI; Landscape owns the hard mechanics (session, batching, offline queue, schema validation, error isolation). The site must keep this boundary clear.
-5. Every automatically-collected field is documented and enumerable — no silent magic beyond what's written down.
+4. Host owns the data and the UI; Landscape owns the hard mechanics (autocapture, session, batching, offline queue, schema validation, error isolation). The site must keep this boundary clear.
+5. Default behavior is documented, not silent — every automatically-collected field and autocapture category is enumerable and individually toggleable; nothing is captured that isn't written down.

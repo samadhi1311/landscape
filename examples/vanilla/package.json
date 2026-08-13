@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@hyperreal/landscape-core": "workspace:*",
+    "@hyperreal/landscape-plugins-manual-tracking": "workspace:*",
     "@hyperreal/landscape-schema": "workspace:*",
     "valibot": "1.4.2"
   },

@@ -6,13 +6,13 @@
 
 # Function: useLandscape()
 
-> **useLandscape**(): `LandscapeClient`
+> **useLandscape**(): [`LandscapeClient`](../../../landscape-core/classes/LandscapeClient.md)
 
-Returns the LandscapeClient from the nearest [LandscapeProvider](LandscapeProvider.md).
+Returns the [LandscapeClient](../../../landscape-core/classes/LandscapeClient.md) from the nearest [LandscapeProvider](LandscapeProvider.md).
 
 ## Returns
 
-`LandscapeClient`
+[`LandscapeClient`](../../../landscape-core/classes/LandscapeClient.md)
 
 ## Throws
 

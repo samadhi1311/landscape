@@ -6,7 +6,8 @@
     "../../packages/schema",
     "../../packages/server",
     "../../packages/plugin-web-vitals",
-    "../../packages/plugin-error-tracking"
+    "../../packages/plugin-error-tracking",
+    "../../packages/plugin-manual-tracking"
   ],
   "entryPointStrategy": "packages",
   "out": "../../docs/api",

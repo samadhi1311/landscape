@@ -35,16 +35,21 @@
 
 ## Type Aliases
 
+- [AutocaptureCollectorName](type-aliases/AutocaptureCollectorName.md)
 - [BrowserName](type-aliases/BrowserName.md)
+- [CollectAutocaptureConfig](type-aliases/CollectAutocaptureConfig.md)
+- [CollectMetadataConfig](type-aliases/CollectMetadataConfig.md)
 - [CountrySource](type-aliases/CountrySource.md)
 - [DeviceCategory](type-aliases/DeviceCategory.md)
 - [EventProperties](type-aliases/EventProperties.md)
 - [HeaderLookup](type-aliases/HeaderLookup.md)
+- [MetadataCollectorName](type-aliases/MetadataCollectorName.md)
 - [PathRedactor](type-aliases/PathRedactor.md)
 - [WireEnvelope](type-aliases/WireEnvelope.md)
 
 ## Variables
 
+- [AUTOCAPTURE\_COLLECTORS](variables/AUTOCAPTURE_COLLECTORS.md)
 - [METADATA\_COLLECTORS](variables/METADATA_COLLECTORS.md)
 - [STATIC\_CONTEXT\_KEYS](variables/STATIC_CONTEXT_KEYS.md)
 
@@ -58,6 +63,7 @@
 - [getDynamicMeta](functions/getDynamicMeta.md)
 - [identify](functions/identify.md)
 - [init](functions/init.md)
+- [isAutocaptureEnabled](functions/isAutocaptureEnabled.md)
 - [page](functions/page.md)
 - [redactNumericSegments](functions/redactNumericSegments.md)
 - [redactUuidSegments](functions/redactUuidSegments.md)
@@ -67,4 +73,3 @@
 - [setConsent](functions/setConsent.md)
 - [setUserProperties](functions/setUserProperties.md)
 - [splitBatchContext](functions/splitBatchContext.md)
-- [track](functions/track.md)

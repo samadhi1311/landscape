@@ -30,10 +30,10 @@ Result of [defineEventsZod](../functions/defineEventsZod.md): schemas, version, 
 
 ### trackArgs
 
-> **trackArgs**: \{ \[K in string \| number \| symbol\]: \[name: K, properties: output\<TSchemas\[K\]\> extends EventProperties ? output\<TSchemas\[K\]\> : EventProperties\] \}\[keyof `TSchemas`\]
+> **trackArgs**: \{ \[K in string \| number \| symbol\]: \[name: K, properties: output\<TSchemas\[K\]\> extends EventProperties ? output : EventProperties\] \}\[keyof `TSchemas`\]
 
 ***
 
 ### validator
 
-> **validator**: `Validator`\<\{ `name`: keyof `TSchemas` & `string`; `properties`: `EventProperties`; `schemaVersion`: `string`; \}\>
+> **validator**: [`Validator`](../../../landscape-core/interfaces/Validator.md)\<\{ `name`: keyof `TSchemas` & `string`; `properties`: [`EventProperties`](../../../landscape-core/type-aliases/EventProperties.md); `schemaVersion`: `string`; \}\>

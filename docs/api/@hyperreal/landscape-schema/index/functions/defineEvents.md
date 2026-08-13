@@ -8,7 +8,7 @@
 
 > **defineEvents**\<`TSchemas`\>(`schemas`, `options?`): [`DefinedEvents`](../interfaces/DefinedEvents.md)\<`TSchemas`\>
 
-Builds a typed event registry and Validator from Valibot schemas.
+Builds a typed event registry and [Validator](../../../landscape-core/interfaces/Validator.md) from Valibot schemas.
 
 ## Type Parameters
 

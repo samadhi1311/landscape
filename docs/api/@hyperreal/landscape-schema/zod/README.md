@@ -9,12 +9,15 @@
 ## Interfaces
 
 - [DefinedZodEvents](interfaces/DefinedZodEvents.md)
+- [EventContract](interfaces/EventContract.md)
 
 ## Type Aliases
 
+- [JsonSchema](type-aliases/JsonSchema.md)
 - [ZodEventSchemaMap](type-aliases/ZodEventSchemaMap.md)
 
 ## Functions
 
 - [defineEventsZod](functions/defineEventsZod.md)
 - [defineEventZod](functions/defineEventZod.md)
+- [generateContractZod](functions/generateContractZod.md)

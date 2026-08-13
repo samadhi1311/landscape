@@ -3,17 +3,8 @@ import { render, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { createElement } from "react";
 import { LandscapeClient, MemoryEventStore, MemoryStorage } from "@hyperreal/landscape-core";
-import { LandscapeProvider, usePageView, useTrack } from "../src/index.js";
+import { LandscapeProvider, usePageView } from "../src/index.js";
 import { ReactRouterTracker } from "../src/react-router.js";
-
-function TrackButton() {
-  const track = useTrack();
-  return createElement(
-    "button",
-    { onClick: () => track("button_clicked", { id: "x" }) },
-    "Track",
-  );
-}
 
 function ManualPageButton() {
   const pageView = usePageView();
@@ -39,7 +30,7 @@ describe("LandscapeProvider", () => {
             client,
             children: [
               createElement(ReactRouterTracker),
-              createElement(TrackButton),
+              createElement("div", null, "Home"),
             ],
           }),
         },

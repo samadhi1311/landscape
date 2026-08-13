@@ -1,0 +1,60 @@
+{
+  "name": "@hyperreal/landscape-plugins-manual-tracking",
+  "version": "0.1.0",
+  "description": "Optional custom/business event tracking (track) for Landscape",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./typed": {
+      "types": "./dist/typed.d.ts",
+      "import": "./dist/typed.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.tests.json",
+    "lint": "eslint src"
+  },
+  "peerDependencies": {
+    "@hyperreal/landscape-core": "workspace:*",
+    "@hyperreal/landscape-schema": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@hyperreal/landscape-schema": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@hyperreal/landscape-core": "workspace:*",
+    "@hyperreal/landscape-schema": "workspace:*",
+    "@testing-library/react": "16.3.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "happy-dom": "20.11.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "tsup": "8.5.1",
+    "typescript": "5.9.3",
+    "valibot": "1.4.2",
+    "vitest": "4.1.10"
+  }
+}

@@ -11,7 +11,6 @@ import {
   type EventProperties,
   type LandscapeClient,
   type LandscapeConfig,
-  type LandscapeEvent,
 } from "@hyperreal/landscape-core";
 
 const LandscapeContext = createContext<LandscapeClient | null>(null);
@@ -58,17 +57,6 @@ export function useLandscape(): LandscapeClient {
     throw new Error("useLandscape must be used within LandscapeProvider");
   }
   return client;
-}
-
-/**
- * Returns a stable `track` callback bound to the provider client.
- */
-export function useTrack(): (
-  name: string,
-  properties?: EventProperties,
-) => LandscapeEvent | undefined {
-  const client = useLandscape();
-  return (name, properties) => client.track(name, properties);
 }
 
 /**

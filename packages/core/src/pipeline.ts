@@ -1,3 +1,8 @@
+import {
+  startAutocapture,
+  type AutocaptureHandle,
+  type CollectAutocaptureConfig,
+} from "./autocapture/index.js";
 import { Batcher } from "./batcher.js";
 import { ConsentManager } from "./consent.js";
 import { createId } from "./id.js";
@@ -19,6 +24,7 @@ import type {
   LandscapeEvent,
   PathRedactor,
   Plugin,
+  PluginContext,
   Transport,
   Validator,
 } from "./types.js";
@@ -42,12 +48,18 @@ export class Pipeline {
   private validator?: Validator;
   private enrichers: Enricher[];
   private collectMetadata: CollectMetadataConfig;
+  private autocaptureConfig: CollectAutocaptureConfig;
+  private captureElementText: boolean;
+  private downloadExtensions?: string[];
+  private debug: boolean;
   private presetCountry?: string;
   private redactPath?: PathRedactor;
   private userId?: string;
   private userTraits: EventProperties = {};
   private onError?: (error: unknown, source: string) => void;
   private started = false;
+  private pluginContext?: PluginContext;
+  private autocapture: AutocaptureHandle | undefined;
 
   constructor(config: LandscapeConfig & PipelineDeps) {
     this.transport = config.transport;
@@ -55,6 +67,10 @@ export class Pipeline {
     this.enrichers = config.enrichers ?? [];
     this.onError = config.onError;
     this.collectMetadata = config.collectMetadata ?? true;
+    this.autocaptureConfig = config.autocapture ?? true;
+    this.captureElementText = config.captureElementText === true;
+    this.downloadExtensions = config.downloadExtensions;
+    this.debug = config.debug === true;
     this.presetCountry = config.country;
     this.redactPath = config.redactPath;
 
@@ -93,21 +109,39 @@ export class Pipeline {
     this.started = true;
     this.batcher.start();
     this.retry.start();
-    this.plugins.onInit({
+    this.pluginContext = {
       track: (name, properties) => this.emit(name, properties ?? {}),
       getConsent: () => this.getConsent(),
-    });
+    };
+    this.plugins.onInit(this.pluginContext);
+    if (typeof window !== "undefined") {
+      this.autocapture = startAutocapture(
+        (name, properties) => this.emit(name, properties),
+        this.autocaptureConfig,
+        {
+          captureElementText: this.captureElementText,
+          downloadExtensions: this.downloadExtensions,
+          redactPath: this.redactPath,
+          debug: this.debug,
+        },
+      );
+    }
     await this.uploadPending();
   }
 
   stop(): void {
+    this.autocapture?.stop();
+    this.autocapture = undefined;
     this.batcher.stop();
     this.retry.stop();
     this.started = false;
   }
 
   registerPlugin(plugin: Plugin): void {
-    this.plugins.register(plugin);
+    if (!this.plugins.register(plugin)) return;
+    if (this.started && this.pluginContext) {
+      this.plugins.initOne(plugin, this.pluginContext);
+    }
   }
 
   getConsent(): ConsentState {
@@ -186,6 +220,7 @@ export class Pipeline {
 
   page(properties: EventProperties = {}): void {
     if (!this.consent.isAllowed()) return;
+    this.autocapture?.resetScroll();
     const url = typeof location !== "undefined" ? location.href : "";
     const path = typeof location !== "undefined" ? location.pathname : "";
     const title = typeof document !== "undefined" ? document.title : "";

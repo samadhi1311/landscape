@@ -66,4 +66,19 @@ describe("PluginHost", () => {
     });
     expect(host.onBeforeTrack(makeEvent())).toBeNull();
   });
+
+  it("initOne runs onInit for a single plugin", () => {
+    const a: Plugin = { name: "a", onInit: vi.fn() };
+    const b: Plugin = { name: "b", onInit: vi.fn() };
+    const host = new PluginHost();
+    host.register(a);
+    host.register(b);
+    const ctx = {
+      track: () => undefined,
+      getConsent: () => ({ analytics: true }),
+    };
+    host.initOne(b, ctx);
+    expect(a.onInit).not.toHaveBeenCalled();
+    expect(b.onInit).toHaveBeenCalledWith(ctx);
+  });
 });

@@ -6,7 +6,7 @@
 
 # Function: errorTrackingPlugin()
 
-> **errorTrackingPlugin**(`options?`): `Plugin`
+> **errorTrackingPlugin**(`options?`): [`Plugin`](../../landscape-core/interfaces/Plugin.md)
 
 Plugin that tracks `window` `error` and `unhandledrejection` events.
 
@@ -20,4 +20,4 @@ Optional event name overrides.
 
 ## Returns
 
-`Plugin`
+[`Plugin`](../../landscape-core/interfaces/Plugin.md)

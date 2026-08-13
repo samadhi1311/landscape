@@ -60,6 +60,9 @@ importers:
       '@hyperreal/landscape-core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@hyperreal/landscape-plugins-manual-tracking':
+        specifier: workspace:*
+        version: link:../../packages/plugin-manual-tracking
       '@hyperreal/landscape-react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -106,6 +109,9 @@ importers:
       '@hyperreal/landscape-core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@hyperreal/landscape-plugins-manual-tracking':
+        specifier: workspace:*
+        version: link:../../packages/plugin-manual-tracking
       '@hyperreal/landscape-react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -152,6 +158,9 @@ importers:
       '@hyperreal/landscape-core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@hyperreal/landscape-plugins-manual-tracking':
+        specifier: workspace:*
+        version: link:../../packages/plugin-manual-tracking
       '@hyperreal/landscape-react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -214,6 +223,9 @@ importers:
       '@hyperreal/landscape-core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@hyperreal/landscape-plugins-manual-tracking':
+        specifier: workspace:*
+        version: link:../../packages/plugin-manual-tracking
       '@hyperreal/landscape-schema':
         specifier: workspace:*
         version: link:../../packages/schema
@@ -256,7 +268,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.1)(tsx@4.23.11)(yaml@2.9.0))
+        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.27.7)(tsx@4.23.11)(yaml@2.9.0))
 
   packages/plugin-error-tracking:
     devDependencies:
@@ -272,6 +284,45 @@ importers:
       typescript:
         specifier: 5.9.3
         version: 5.9.3
+      vitest:
+        specifier: 4.1.10
+        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.1)(tsx@4.23.11)(yaml@2.9.0))
+
+  packages/plugin-manual-tracking:
+    devDependencies:
+      '@hyperreal/landscape-core':
+        specifier: workspace:*
+        version: link:../core
+      '@hyperreal/landscape-schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@testing-library/react':
+        specifier: 16.3.2
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@types/react':
+        specifier: 19.2.18
+        version: 19.2.18
+      '@types/react-dom':
+        specifier: 19.2.4
+        version: 19.2.4(@types/react@19.2.18)
+      happy-dom:
+        specifier: 20.11.2
+        version: 20.11.2
+      react:
+        specifier: 19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: 19.2.8
+        version: 19.2.8(react@19.2.8)
+      tsup:
+        specifier: 8.5.1
+        version: 8.5.1(postcss@8.5.26)(supports-color@7.2.0)(tsx@4.23.11)(typescript@5.9.3)(yaml@2.9.0)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      valibot:
+        specifier: 1.4.2
+        version: 1.4.2(typescript@5.9.3)
       vitest:
         specifier: 4.1.10
         version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.1)(tsx@4.23.11)(yaml@2.9.0))
@@ -357,7 +408,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: 4.1.10
-        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.27.7)(tsx@4.23.11)(yaml@2.9.0))
+        version: 4.1.10(@types/node@26.2.0)(happy-dom@20.11.2)(vite@8.2.1(@types/node@26.2.0)(esbuild@0.28.1)(tsx@4.23.11)(yaml@2.9.0))
       zod:
         specifier: 4.4.3
         version: 4.4.3

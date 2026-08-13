@@ -1,3 +1,4 @@
+import type { CollectAutocaptureConfig } from "./autocapture/index.js";
 import type { CollectMetadataConfig } from "./metadata.js";
 
 /** JSON-serializable value used in event properties. */
@@ -133,10 +134,24 @@ export interface LandscapeConfig {
    * Pass `false` to disable all, or a partial map to disable specific collectors.
    */
   collectMetadata?: CollectMetadataConfig;
-  /** Opt-in PII path stripping for `$path` (identity / no-op by default). */
+  /**
+   * Toggle autocapture categories. Defaults to all enabled.
+   * Pass `false` to disable all, or a partial map to disable specific categories.
+   * `pageViews: false` also suppresses the initial `$pageview` (same as `autoPageViews: false`).
+   */
+  autocapture?: CollectAutocaptureConfig;
+  /** Include element `innerText` on click/rage-click events. Default: `false`. */
+  captureElementText?: boolean;
+  /**
+   * File extensions treated as `$file_download` targets.
+   * Default: `pdf`, `zip`, `doc`, `docx`, `xls`, `xlsx`, `csv`, `dmg`, `exe`, `pkg`.
+   */
+  downloadExtensions?: string[];
+  /** Opt-in PII path stripping for `$path` and click `href` pathnames (identity / no-op by default). */
   redactPath?: PathRedactor;
   /** Host-supplied pre-resolved country (e.g. SSR from a CDN header); short-circuits timezone/locale fallback. */
   country?: string;
+  /** Log autocapture events via `console.debug`. Default: `false`. */
   debug?: boolean;
   /** Host error sink; public API never throws into the host app. */
   onError?: (error: unknown, source: string) => void;

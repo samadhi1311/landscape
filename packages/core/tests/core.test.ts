@@ -181,14 +181,24 @@ describe("Pipeline", () => {
 });
 
 describe("LandscapeClient", () => {
-  it("isolates track errors", async () => {
+  it("isolates plugin emit errors", async () => {
     const onError = vi.fn();
+    let trackFn: ((name: string) => unknown) | undefined;
     const client = new LandscapeClient({
       autoPageViews: false,
       storage: new MemoryStorage(),
       eventStore: new MemoryEventStore(),
       collectMetadata: false,
+      autocapture: false,
       onError,
+      plugins: [
+        {
+          name: "emit-ok",
+          onInit(ctx) {
+            trackFn = ctx.track;
+          },
+        },
+      ],
       transport: {
         async send() {
           throw new Error("network");
@@ -197,7 +207,69 @@ describe("LandscapeClient", () => {
       batchSize: 1,
     });
     await client.whenReady();
-    expect(() => client.track("ok")).not.toThrow();
+    expect(() => trackFn?.("ok")).not.toThrow();
+    client.destroy();
+  });
+
+  it("autocaptures clicks by default", async () => {
+    const sent: LandscapeEvent[][] = [];
+    const client = new LandscapeClient({
+      autoPageViews: false,
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      collectMetadata: false,
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+      transport: {
+        async send(batch) {
+          sent.push(batch);
+        },
+      },
+    });
+    await client.whenReady();
+    const btn = document.createElement("button");
+    document.body.appendChild(btn);
+    btn.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 0, clientY: 0 }));
+    await client.flush();
+    expect(sent.flat().some((e) => e.name === "$click")).toBe(true);
+    btn.remove();
+    client.destroy();
+  });
+
+  it("skips auto page view when autocapture.pageViews is false", async () => {
+    const sent: LandscapeEvent[][] = [];
+    const client = new LandscapeClient({
+      autocapture: { pageViews: false },
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      collectMetadata: false,
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+      transport: {
+        async send(batch) {
+          sent.push(batch);
+        },
+      },
+    });
+    await client.whenReady();
+    await client.flush();
+    expect(sent.flat().some((e) => e.name === "$pageview")).toBe(false);
+    client.destroy();
+  });
+
+  it("calls onInit when registerPlugin runs after start", async () => {
+    const onInit = vi.fn();
+    const client = new LandscapeClient({
+      autoPageViews: false,
+      autocapture: false,
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      collectMetadata: false,
+      transport: { async send() {} },
+    });
+    await client.whenReady();
+    client.registerPlugin({ name: "late", onInit });
+    expect(onInit).toHaveBeenCalledTimes(1);
     client.destroy();
   });
 });

@@ -12,7 +12,7 @@ Mixpanel is a hosted product-analytics SaaS with its own UI and ingestion. Lands
 | Mixpanel | Landscape |
 |---|---|
 | `mixpanel.init(token)` | `init({ endpoint })` |
-| `mixpanel.track(event, properties)` | `track(event, properties)` |
+| `mixpanel.track(event, properties)` | `manual.track(event, properties)` |
 | `mixpanel.identify(userId)` | `identify(userId)` |
 | `mixpanel.people.set(traits)` | `setUserProperties(traits)` |
 | `mixpanel.track_pageview` / manual page | `page(properties)` |
@@ -27,11 +27,13 @@ mixpanel.track("Purchase", { amount: 49 });
 mixpanel.people.set({ plan: "pro" });
 
 // After (Landscape)
-import { init, track, identify, setUserProperties } from "@hyperreal/landscape-core";
+import { init, identify, setUserProperties } from "@hyperreal/landscape-core";
+import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
 
-init({ endpoint: "/api/events" });
+const manual = manualTrackingPlugin();
+init({ endpoint: "/api/events", plugins: [manual.plugin] });
 identify("user_123");
-track("Purchase", { amount: 49 });
+manual.track("Purchase", { amount: 49 });
 setUserProperties({ plan: "pro" });
 ```
 

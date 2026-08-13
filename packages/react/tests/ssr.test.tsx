@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { LandscapeClient, MemoryEventStore, MemoryStorage } from "@hyperreal/landscape-core";
-import { LandscapeProvider, useTrack } from "../src/index.js";
+import { LandscapeProvider, useIdentify } from "../src/index.js";
 
-function TrackButton() {
-  const track = useTrack();
-  return createElement("button", { onClick: () => track("x") }, "Track");
+function IdentifyButton() {
+  const identify = useIdentify();
+  return createElement("button", { onClick: () => identify("u1") }, "Id");
 }
 
 describe("SSR safety", () => {
@@ -20,7 +20,7 @@ describe("SSR safety", () => {
     });
     expect(() =>
       renderToStaticMarkup(
-        createElement(LandscapeProvider, { client, children: createElement(TrackButton) }),
+        createElement(LandscapeProvider, { client, children: createElement(IdentifyButton) }),
       ),
     ).not.toThrow();
     client.destroy();

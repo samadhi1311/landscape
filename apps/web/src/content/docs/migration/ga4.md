@@ -12,7 +12,7 @@ GA4 is a hosted measurement platform with Google’s dashboard and data plane. L
 | GA4 | Landscape |
 |---|---|
 | `gtag('config', MEASUREMENT_ID)` | `init({ endpoint })` |
-| `gtag('event', name, params)` | `track(name, params)` |
+| `gtag('event', name, params)` | `manual.track(name, params)` |
 | `gtag('set', 'user_id', id)` / `user_id` config | `identify(id)` |
 | `gtag('event', 'page_view', …)` / enhanced measurement pageviews | `page(properties)` or a router tracker |
 | Consent Mode (`analytics_storage`) | `setConsent({ analytics })` |
@@ -25,10 +25,12 @@ GA4 is a hosted measurement platform with Google’s dashboard and data plane. L
 gtag("event", "sign_up", { method: "google" });
 
 // After (Landscape)
-import { init, track } from "@hyperreal/landscape-core";
+import { init } from "@hyperreal/landscape-core";
+import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
 
-init({ endpoint: "/api/events" });
-track("sign_up", { method: "google" });
+const manual = manualTrackingPlugin();
+init({ endpoint: "/api/events", plugins: [manual.plugin] });
+manual.track("sign_up", { method: "google" });
 ```
 
 ## Gotchas

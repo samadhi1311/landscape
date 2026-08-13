@@ -18,9 +18,10 @@ export class PluginHost {
     private reportError?: (error: unknown, source: string) => void,
   ) {}
 
-  register(plugin: Plugin): void {
-    if (this.plugins.some((p) => p.name === plugin.name)) return;
+  register(plugin: Plugin): boolean {
+    if (this.plugins.some((p) => p.name === plugin.name)) return false;
     this.plugins.push(plugin);
+    return true;
   }
 
   registerMany(plugins: Plugin[]): void {
@@ -29,6 +30,10 @@ export class PluginHost {
 
   onInit(ctx: PluginContext): void {
     this.forEach("onInit", (plugin) => plugin.onInit?.(ctx));
+  }
+
+  initOne(plugin: Plugin, ctx: PluginContext): void {
+    this.run(plugin, "onInit", () => plugin.onInit?.(ctx));
   }
 
   onBeforeTrack(event: LandscapeEvent): LandscapeEvent | null {

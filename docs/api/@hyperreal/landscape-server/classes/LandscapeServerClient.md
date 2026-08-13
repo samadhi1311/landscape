@@ -53,7 +53,7 @@ Stops the interval timer and flushes remaining events.
 
 ### track()
 
-> **track**(`name`, `properties?`, `context?`): `any`
+> **track**(`name`, `properties?`, `context?`): [`LandscapeEvent`](../../landscape-core/interfaces/LandscapeEvent.md) \| `undefined`
 
 Records a server-side event.
 
@@ -67,7 +67,7 @@ Event name.
 
 ##### properties?
 
-`EventProperties` = `{}`
+[`EventProperties`](../../landscape-core/type-aliases/EventProperties.md) = `{}`
 
 Event properties.
 
@@ -79,6 +79,6 @@ Optional visitor/session/user and geo hints from the request.
 
 #### Returns
 
-`any`
+[`LandscapeEvent`](../../landscape-core/interfaces/LandscapeEvent.md) \| `undefined`
 
 The recorded event, or `undefined` on validation failure.

@@ -14,10 +14,20 @@ pnpm add @hyperreal/landscape-core
 ## First event
 
 ```ts
-import { init, track } from "@hyperreal/landscape-core";
+import { init } from "@hyperreal/landscape-core";
 
 init({ endpoint: "/api/events" });
-track("signed_up", { plan: "pro" });
+```
+
+Autocapture starts immediately in the browser (clicks, forms, page views, outbound links, downloads, scroll). Custom events are optional:
+
+```ts
+import { init } from "@hyperreal/landscape-core";
+import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+
+const manual = manualTrackingPlugin();
+init({ endpoint: "/api/events", plugins: [manual.plugin] });
+manual.track("signed_up", { plan: "pro" });
 ```
 
 `endpoint` is **your** ingestion URL. Landscape POSTs batches there as `{ events, context? }` — see the wire-format note in the repo README. Until you point `endpoint` (or a custom `transport`) at something that accepts that shape, events buffer locally and retry.
@@ -52,6 +62,7 @@ Zod: `@hyperreal/landscape-schema/zod` (`defineEventsZod`, `generateContractZod`
 
 ## Next steps
 
+- Autocapture categories and payloads: [Autocapture](/docs/autocapture)
 - React apps: [Framework · React](/docs/framework/react)
 - Verb reference: [init](/docs/api/init), [track](/docs/api/track), and the rest under API
 - Migrating from another product: [Migration](/docs/migration/ga4)

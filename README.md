@@ -9,10 +9,21 @@ pnpm add @hyperreal/landscape-core
 ```
 
 ```ts
-import { init, track } from "@hyperreal/landscape-core";
+import { init } from "@hyperreal/landscape-core";
 
 init({ endpoint: "/api/events" });
-track("signed_up", { plan: "pro" });
+// Clicks, forms, page views, outbound links, downloads, and scroll are captured automatically.
+```
+
+Custom events (optional):
+
+```ts
+import { init } from "@hyperreal/landscape-core";
+import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+
+const manual = manualTrackingPlugin();
+init({ endpoint: "/api/events", plugins: [manual.plugin] });
+manual.track("signed_up", { plan: "pro" });
 ```
 
 Full API reference: [docs/api](./docs/api). React: `@hyperreal/landscape-react`.
@@ -40,6 +51,9 @@ const contract = generateContract(events); // { schemaVersion, events }
 | `@hyperreal/landscape-server` | `@hyperreal/landscape-server` — Node/edge server-side client |
 | `@hyperreal/landscape-plugins-web-vitals` | `@hyperreal/landscape-plugins-web-vitals` — CLS/LCP/INP/FCP/TTFB |
 | `@hyperreal/landscape-plugins-error-tracking` | `@hyperreal/landscape-plugins-error-tracking` — unhandled error/rejection |
+| `@hyperreal/landscape-plugins-manual-tracking` | `@hyperreal/landscape-plugins-manual-tracking` — optional `track()` for custom events |
+| | `@hyperreal/landscape-plugins-manual-tracking/typed` — `createTypedTrack` |
+| | `@hyperreal/landscape-plugins-manual-tracking/react` — `ManualTrackingProvider`, `useManualTrack` |
 
 ## Examples
 
