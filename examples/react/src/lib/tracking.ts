@@ -1,5 +1,5 @@
+import { getClient } from "@hyperreal/landscape-core";
 import { createTypedTrack } from "@hyperreal/landscape-plugins-manual-tracking/typed";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
 import { defineEvents, v } from "@hyperreal/landscape-schema";
 
 export const events = defineEvents({
@@ -12,5 +12,7 @@ export const events = defineEvents({
   }),
 });
 
-export const manual = manualTrackingPlugin();
-export const track = createTypedTrack(manual, events);
+export const track = createTypedTrack(
+  { track: (name, properties) => getClient()?.track(name, properties) },
+  events,
+);

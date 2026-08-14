@@ -10,6 +10,7 @@ import type {
   EventProperties,
   EventStore,
   LandscapeConfig,
+  LandscapeEvent,
   Plugin,
   StorageAdapter,
   Transport,
@@ -150,6 +151,19 @@ export class LandscapeClient {
   }
 
   /**
+   * Records a custom event.
+   * `$`-prefixed names are reserved for built-ins. Returns `undefined` when
+   * consent is denied or a `validator` rejects the event.
+   */
+  track(name: string, properties?: EventProperties): LandscapeEvent | undefined {
+    return isolate(
+      () => this.pipeline.emit(name, properties ?? {}),
+      this.config.onError,
+      "track",
+    )();
+  }
+
+  /**
    * Updates analytics consent. When granted, drains any pending durable queue.
    * @param state Consent flags (`{ analytics: boolean }`).
    * @example
@@ -244,6 +258,18 @@ export function setUserProperties(traits: EventProperties): void {
  */
 export function page(properties?: EventProperties): void {
   client?.page(properties);
+}
+
+/**
+ * Records a custom event via the active client. No-ops when {@link init} has not been called.
+ * `$`-prefixed names are reserved for built-ins. Returns `undefined` when consent is denied
+ * or a `validator` rejects the event.
+ */
+export function track(
+  name: string,
+  properties?: EventProperties,
+): LandscapeEvent | undefined {
+  return client?.track(name, properties);
 }
 
 /**

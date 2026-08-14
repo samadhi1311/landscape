@@ -4,20 +4,17 @@
 
 [Landscape API](../../../../README.md) / [@hyperreal/landscape-plugins-manual-tracking](../../README.md) / [index](../README.md) / manualTrackingPlugin
 
-# Function: manualTrackingPlugin()
+# ~~Function: manualTrackingPlugin()~~
 
 > **manualTrackingPlugin**(): [`ManualTracking`](../interfaces/ManualTracking.md)
-
-Optional custom-event surface. Register `plugin` in `init({ plugins })`, then call `track`.
 
 ## Returns
 
 [`ManualTracking`](../interfaces/ManualTracking.md)
 
-## Example
+## Deprecated
 
-```ts
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
-manual.track("checkout_completed", { plan: "pro" });
-```
+Use `track` from `@hyperreal/landscape-core`.
+
+Compatibility shim. Register `plugin` in `init({ plugins })`, or skip it —
+`manual.track` falls back to the singleton client after `init()`.

@@ -15,15 +15,13 @@ init({ endpoint: "/api/events" });
 // Clicks, forms, page views, outbound links, downloads, and scroll are captured automatically.
 ```
 
-Custom events (optional):
+Custom events:
 
 ```ts
-import { init } from "@hyperreal/landscape-core";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+import { init, track } from "@hyperreal/landscape-core";
 
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
-manual.track("signed_up", { plan: "pro" });
+init({ endpoint: "/api/events" });
+track("signed_up", { plan: "pro" });
 ```
 
 Full API reference: [docs/api](./docs/api). React: `@hyperreal/landscape-react`.
@@ -41,7 +39,7 @@ const contract = generateContract(events); // { schemaVersion, events }
 
 | Package | Entry points |
 |---|---|
-| `@hyperreal/landscape-core` | `@hyperreal/landscape-core` — runtime pipeline |
+| `@hyperreal/landscape-core` | `@hyperreal/landscape-core` — runtime pipeline (`init`, `identify`, `page`, `track`, …) |
 | `@hyperreal/landscape-schema` | `@hyperreal/landscape-schema` — Valibot event contracts (`defineEvents`, `defineEvent`, `assertBackwardCompatible`, `generateContract`) |
 | | `@hyperreal/landscape-schema/zod` — Zod adapter (`defineEventsZod`, `generateContractZod`; optional peer: `zod`) |
 | `@hyperreal/landscape-react` | `@hyperreal/landscape-react` — `LandscapeProvider`, hooks |
@@ -51,9 +49,7 @@ const contract = generateContract(events); // { schemaVersion, events }
 | `@hyperreal/landscape-server` | `@hyperreal/landscape-server` — Node/edge server-side client |
 | `@hyperreal/landscape-plugins-web-vitals` | `@hyperreal/landscape-plugins-web-vitals` — CLS/LCP/INP/FCP/TTFB |
 | `@hyperreal/landscape-plugins-error-tracking` | `@hyperreal/landscape-plugins-error-tracking` — unhandled error/rejection |
-| `@hyperreal/landscape-plugins-manual-tracking` | `@hyperreal/landscape-plugins-manual-tracking` — optional `track()` for custom events |
-| | `@hyperreal/landscape-plugins-manual-tracking/typed` — `createTypedTrack` |
-| | `@hyperreal/landscape-plugins-manual-tracking/react` — `ManualTrackingProvider`, `useManualTrack` |
+| `@hyperreal/landscape-plugins-manual-tracking` | deprecated shim; use core `track()`. `/typed` still exports `createTypedTrack` |
 
 ## Examples
 

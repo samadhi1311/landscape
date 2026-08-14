@@ -36,22 +36,14 @@ Consent defaults to `{ analytics: true }` until something is stored. See [setCon
 
 ## Record a custom event
 
-`track` is not exported from `@hyperreal/landscape-core`.
-
-```bash
-pnpm add @hyperreal/landscape-plugins-manual-tracking
-```
-
 ```ts
-import { init } from "@hyperreal/landscape-core";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+import { init, track } from "@hyperreal/landscape-core";
 
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
-manual.track("signed_up", { plan: "pro" });
+init({ endpoint: "/api/events" });
+track("signed_up", { plan: "pro" });
 ```
 
-Register `manual.plugin` in `init({ plugins })` before calling `manual.track`. Calling `track` earlier logs a warning and returns `undefined`.
+Autocapture does not require `track()`. Use it for custom or business events. See [track](/docs/api/track).
 
 ## Receive batches
 

@@ -68,7 +68,7 @@ getClient()?.registerPlugin(webVitalsPlugin());
 
 ## Custom `track()`
 
-Use `@hyperreal/landscape-plugins-manual-tracking`. See [track](/docs/api/track).
+`track()` is a core verb. See [track](/docs/api/track). `@hyperreal/landscape-plugins-manual-tracking` is a deprecated compatibility shim.
 
 ## Plugin contract
 

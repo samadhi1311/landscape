@@ -10,7 +10,7 @@ order: 31
 | Segment | Landscape |
 |---|---|
 | `analytics.load(writeKey)` | `init({ endpoint })` |
-| `analytics.track(event, properties)` | `manual.track(event, properties)` |
+| `analytics.track(event, properties)` | `track(event, properties)` |
 | `analytics.identify(userId, traits)` | `identify(userId, traits)` |
 | `analytics.page(name, properties)` | `page(properties)` |
 | `analytics.group(…)` | not built in; emit a custom event or fold account fields into traits |
@@ -20,12 +20,10 @@ order: 31
 ## Replace an event
 
 ```ts
-import { init, identify } from "@hyperreal/landscape-core";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+import { init, identify, track } from "@hyperreal/landscape-core";
 
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
-manual.track("Order Completed", { revenue: 49.0 });
+init({ endpoint: "/api/events" });
+track("Order Completed", { revenue: 49.0 });
 identify("user_123", { email: "a@b.co" });
 ```
 

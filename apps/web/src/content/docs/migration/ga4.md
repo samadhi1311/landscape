@@ -10,7 +10,7 @@ order: 30
 | GA4 | Landscape |
 |---|---|
 | `gtag('config', MEASUREMENT_ID)` | `init({ endpoint })` |
-| `gtag('event', name, params)` | `manual.track(name, params)` |
+| `gtag('event', name, params)` | `track(name, params)` |
 | `gtag('set', 'user_id', id)` | `identify(id)` |
 | `gtag('event', 'page_view', …)` | `page(properties)` or a router tracker |
 | Consent Mode (`analytics_storage`) | `setConsent({ analytics })` |
@@ -19,12 +19,10 @@ order: 30
 ## Replace an event
 
 ```ts
-import { init } from "@hyperreal/landscape-core";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+import { init, track } from "@hyperreal/landscape-core";
 
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
-manual.track("sign_up", { method: "google" });
+init({ endpoint: "/api/events" });
+track("sign_up", { method: "google" });
 ```
 
 ## Constraints

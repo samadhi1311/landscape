@@ -12,4 +12,4 @@
 
 ## Functions
 
-- [manualTrackingPlugin](functions/manualTrackingPlugin.md)
+- [~~manualTrackingPlugin~~](functions/manualTrackingPlugin.md)

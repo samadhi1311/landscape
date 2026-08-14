@@ -73,3 +73,4 @@
 - [setConsent](functions/setConsent.md)
 - [setUserProperties](functions/setUserProperties.md)
 - [splitBatchContext](functions/splitBatchContext.md)
+- [track](functions/track.md)

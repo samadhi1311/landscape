@@ -1,11 +1,10 @@
 "use client";
 
-import { useIdentify, useLandscape } from "@hyperreal/landscape-react";
-import { useManualTrack } from "@hyperreal/landscape-plugins-manual-tracking/react";
+import { useIdentify, useLandscape, useTrack } from "@hyperreal/landscape-react";
 import { useState } from "react";
 
 export function HomePanel() {
-  const track = useManualTrack();
+  const track = useTrack();
   const identify = useIdentify();
   const client = useLandscape();
   const [consent, setConsent] = useState(() => client.getConsent().analytics);

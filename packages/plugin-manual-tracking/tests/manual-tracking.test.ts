@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  init,
   LandscapeClient,
   MemoryEventStore,
   MemoryStorage,
@@ -94,6 +95,30 @@ describe("manualTrackingPlugin", () => {
     expect(event?.name).toBe("late_event");
     await client.flush();
     expect(sent.flat().some((e) => e.name === "late_event")).toBe(true);
+    client.destroy();
+  });
+
+  it("falls back to singleton track() without registering the plugin", async () => {
+    const sent: LandscapeEvent[][] = [];
+    const manual = manualTrackingPlugin();
+    const client = init({
+      collectMetadata: false,
+      autocapture: false,
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+      transport: {
+        async send(batch) {
+          sent.push(batch);
+        },
+      },
+    });
+    await client.whenReady();
+    const event = manual.track("from_shim", { ok: true });
+    expect(event?.name).toBe("from_shim");
+    await client.flush();
+    expect(sent.flat().some((e) => e.name === "from_shim")).toBe(true);
     client.destroy();
   });
 });

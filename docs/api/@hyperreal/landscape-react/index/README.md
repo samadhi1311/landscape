@@ -16,3 +16,4 @@
 - [useIdentify](functions/useIdentify.md)
 - [useLandscape](functions/useLandscape.md)
 - [usePageView](functions/usePageView.md)
+- [useTrack](functions/useTrack.md)

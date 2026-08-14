@@ -26,14 +26,14 @@ Landscape is a dependency, not a destination — comparable to how an ORM relate
 ## Operating Context
 
 - Visitors arrive to evaluate (compare vs. GA4/Segment/PostHog/Mixpanel/Plausible), then to integrate (quick-start, API reference, framework guide) and later to reference (cookbook recipes, migration guides).
-- Quick-start onboarding covers zero-config autocapture only (`init()` → events flow). Typed custom events (`track()`) are a distinct, later doc step via the manual-tracking plugin guide — do not conflate the two paths.
+- Quick-start onboarding covers zero-config autocapture only (`init()` → events flow). Typed custom events (`track()`) are a distinct, later doc step — do not conflate the two paths.
 - Framework-specific docs: React (MVP), with Vue/Svelte/Astro/SolidJS/Next.js/Nuxt/SvelteKit/Remix planned for V1.
 - Site sits in the same pnpm/turborepo monorepo as the library packages (`packages/core`, `packages/react`, `packages/schema`) and runnable examples (`examples/vanilla`, `examples/react`, `examples/server`), which double as living documentation.
 
 ## Capabilities and Constraints
 
-- Must document core verbs (autocapture-first): `init`, `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, `reset` — the fixed public verb vocabulary (never expand casually).
-- Must document optional manual-tracking verb: `track` (via `@hyperreal/landscape-plugins-manual-tracking`) — separate from core, not required for autocapture.
+- Must document core verbs (autocapture-first): `init`, `identify`, `page`, `track`, `setUserProperties`, `setConsent`, `flush`, `reset` — the fixed public verb vocabulary (never expand casually).
+- `track` is optional at the call site (not required for autocapture). `@hyperreal/landscape-plugins-manual-tracking` is a deprecated compatibility shim — do not present it as the primary path.
 - Quick-start must credibly demonstrate <5 minute time-to-first-event (autocapture-only; no `track()` calls required).
 - API reference is generated from TSDoc in source, not hand-authored — docs content pipeline should assume this.
 - Must carry migration guides from GA4, Segment, PostHog, Mixpanel.
@@ -46,8 +46,8 @@ Landscape is a dependency, not a destination — comparable to how an ORM relate
 ## Brand Commitments
 
 - Provider: **hyperreal.** Product: **Landscape**.
-- Package naming: `@hyperreal/landscape-core`, `-react`, `-schema`, `-server`, `-plugins-*` (incl. `-plugins-manual-tracking`, `-plugins-web-vitals`, `-plugins-error-tracking`).
-- API naming convention: verb-first functions (`identify`, `page`; `track` via manual-tracking plugin), noun-first types (`LandscapeEvent`, `LandscapeSession`).
+- Package naming: `@hyperreal/landscape-core`, `-react`, `-schema`, `-server`, `-plugins-*` (incl. deprecated `-plugins-manual-tracking`, `-plugins-web-vitals`, `-plugins-error-tracking`).
+- API naming convention: verb-first functions (`identify`, `page`, `track`), noun-first types (`LandscapeEvent`, `LandscapeSession`).
 
 ## Evidence on Hand
 

@@ -60,9 +60,6 @@ importers:
       '@hyperreal/landscape-core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@hyperreal/landscape-plugins-manual-tracking':
-        specifier: workspace:*
-        version: link:../../packages/plugin-manual-tracking
       '@hyperreal/landscape-react':
         specifier: workspace:*
         version: link:../../packages/react
@@ -109,9 +106,6 @@ importers:
       '@hyperreal/landscape-core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@hyperreal/landscape-plugins-manual-tracking':
-        specifier: workspace:*
-        version: link:../../packages/plugin-manual-tracking
       '@hyperreal/landscape-react':
         specifier: workspace:*
         version: link:../../packages/react

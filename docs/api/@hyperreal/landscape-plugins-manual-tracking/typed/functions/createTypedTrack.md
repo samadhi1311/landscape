@@ -6,10 +6,11 @@
 
 # Function: createTypedTrack()
 
-> **createTypedTrack**\<`T`\>(`manual`, `_events`): (...`args`) => [`LandscapeEvent`](../../../landscape-core/interfaces/LandscapeEvent.md) \| `undefined`
+> **createTypedTrack**\<`T`\>(`source`, `_events`): (...`args`) => [`LandscapeEvent`](../../../landscape-core/interfaces/LandscapeEvent.md) \| `undefined`
 
-Narrows [ManualTracking.track](../../index/interfaces/ManualTracking.md#track) to a schema registry's `trackArgs` tuple.
-Pass the result of `defineEvents` / `defineEventsZod`.
+Narrows a `track` function to a schema registry's `trackArgs` tuple.
+Pass a Landscape client or the deprecated manual-tracking shim, plus
+the result of `defineEvents` / `defineEventsZod`.
 
 ## Type Parameters
 
@@ -19,9 +20,11 @@ Pass the result of `defineEvents` / `defineEventsZod`.
 
 ## Parameters
 
-### manual
+### source
 
-[`ManualTracking`](../../index/interfaces/ManualTracking.md)
+#### track
+
+(`name`, `properties?`) => [`LandscapeEvent`](../../../landscape-core/interfaces/LandscapeEvent.md) \| `undefined`
 
 ### \_events
 

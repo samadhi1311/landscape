@@ -192,6 +192,30 @@ Traits to merge and emit as `$user_properties`.
 
 ***
 
+### track()
+
+> **track**(`name`, `properties?`): [`LandscapeEvent`](../interfaces/LandscapeEvent.md) \| `undefined`
+
+Records a custom event.
+`$`-prefixed names are reserved for built-ins. Returns `undefined` when
+consent is denied or a `validator` rejects the event.
+
+#### Parameters
+
+##### name
+
+`string`
+
+##### properties?
+
+[`EventProperties`](../type-aliases/EventProperties.md)
+
+#### Returns
+
+[`LandscapeEvent`](../interfaces/LandscapeEvent.md) \| `undefined`
+
+***
+
 ### whenReady()
 
 > **whenReady**(): `Promise`\<`void`\>

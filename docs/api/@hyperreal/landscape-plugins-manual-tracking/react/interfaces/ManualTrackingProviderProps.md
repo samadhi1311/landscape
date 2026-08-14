@@ -4,18 +4,20 @@
 
 [Landscape API](../../../../README.md) / [@hyperreal/landscape-plugins-manual-tracking](../../README.md) / [react](../README.md) / ManualTrackingProviderProps
 
-# Interface: ManualTrackingProviderProps
+# ~~Interface: ManualTrackingProviderProps~~
 
-Props for [ManualTrackingProvider](../functions/ManualTrackingProvider.md).
+## Deprecated
+
+Use `useTrack` from `@hyperreal/landscape-react`.
 
 ## Properties
 
-### children
+### ~~children~~
 
 > **children**: `ReactNode`
 
 ***
 
-### tracking
+### ~~tracking~~
 
 > **tracking**: [`ManualTracking`](../../index/interfaces/ManualTracking.md)

@@ -8,9 +8,9 @@
 
 ## Interfaces
 
-- [ManualTrackingProviderProps](interfaces/ManualTrackingProviderProps.md)
+- [~~ManualTrackingProviderProps~~](interfaces/ManualTrackingProviderProps.md)
 
 ## Functions
 
-- [ManualTrackingProvider](functions/ManualTrackingProvider.md)
-- [useManualTrack](functions/useManualTrack.md)
+- [~~ManualTrackingProvider~~](functions/ManualTrackingProvider.md)
+- [~~useManualTrack~~](functions/useManualTrack.md)

@@ -1,6 +1,6 @@
 ---
 title: track
-description: Record a named custom event with the manual-tracking plugin.
+description: Record a named custom event.
 section: api
 order: 11
 verb: track
@@ -9,15 +9,13 @@ verb: track
 ## Record a custom event
 
 ```ts
-import { init } from "@hyperreal/landscape-core";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+import { init, track } from "@hyperreal/landscape-core";
 
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
-manual.track("button_clicked", { id: "cta", source: "hero" });
+init({ endpoint: "/api/events" });
+track("button_clicked", { id: "cta", source: "hero" });
 ```
 
-`track` is not exported from `@hyperreal/landscape-core`. Install `@hyperreal/landscape-plugins-manual-tracking`, register `manual.plugin` in `init({ plugins })`, then call `manual.track`.
+Call `init` first. Module-level `track` no-ops when no client exists.
 
 ## Signature
 
@@ -34,7 +32,7 @@ function track(
 
 The recorded event, or `undefined` when:
 
-- `track` runs before `init` (console warning)
+- `track` runs before `init`
 - consent is denied
 - a `validator` rejects the event
 
@@ -47,10 +45,11 @@ The recorded event, or `undefined` when:
 ## Typed arguments
 
 ```ts
+import { init, getClient } from "@hyperreal/landscape-core";
 import { createTypedTrack } from "@hyperreal/landscape-plugins-manual-tracking/typed";
 
-const track = createTypedTrack(manual, events);
+const track = createTypedTrack(getClient()!, events);
 track("signed_up", { plan: "pro" });
 ```
 
-See [Typed events](/docs/typed-events). React: `useManualTrack` on [React](/docs/framework/react).
+See [Typed events](/docs/typed-events). React: `useTrack` on [React](/docs/framework/react).

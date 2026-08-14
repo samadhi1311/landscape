@@ -1,8 +1,9 @@
-import type {
-  EventProperties,
-  LandscapeEvent,
-  Plugin,
-  PluginContext,
+import {
+  getClient,
+  type EventProperties,
+  type LandscapeEvent,
+  type Plugin,
+  type PluginContext,
 } from "@hyperreal/landscape-core";
 
 /** Plugin plus a `track()` bound after `onInit`. */
@@ -12,14 +13,10 @@ export interface ManualTracking {
 }
 
 /**
- * Optional custom-event surface. Register `plugin` in `init({ plugins })`, then call `track`.
+ * @deprecated Use `track` from `@hyperreal/landscape-core`.
  *
- * @example
- * ```ts
- * const manual = manualTrackingPlugin();
- * init({ endpoint: "/api/events", plugins: [manual.plugin] });
- * manual.track("checkout_completed", { plan: "pro" });
- * ```
+ * Compatibility shim. Register `plugin` in `init({ plugins })`, or skip it —
+ * `manual.track` falls back to the singleton client after `init()`.
  */
 export function manualTrackingPlugin(): ManualTracking {
   let ctxTrack: PluginContext["track"] | undefined;
@@ -32,13 +29,15 @@ export function manualTrackingPlugin(): ManualTracking {
       },
     },
     track: (name, properties) => {
-      if (!ctxTrack) {
+      if (ctxTrack) return ctxTrack(name, properties);
+      const client = getClient();
+      if (!client) {
         console.warn(
-          "[landscape] manualTrackingPlugin: track() called before init — register plugin in init({ plugins })",
+          "[landscape] manualTrackingPlugin: track() called before init — use track() from @hyperreal/landscape-core",
         );
         return undefined;
       }
-      return ctxTrack(name, properties);
+      return client.track(name, properties);
     },
   };
 }

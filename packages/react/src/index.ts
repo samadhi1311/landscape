@@ -69,6 +69,17 @@ export function useIdentify(): (userId: string, traits?: EventProperties) => voi
 }
 
 /**
+ * Returns a `track` callback bound to the provider client.
+ */
+export function useTrack(): (
+  name: string,
+  properties?: EventProperties,
+) => ReturnType<LandscapeClient["track"]> {
+  const client = useLandscape();
+  return (name, properties) => client.track(name, properties);
+}
+
+/**
  * Manual page-view helper. Pass `{ enabled: false }` to no-op.
  * @param options.enabled When `false`, the returned function does nothing. Default: `true`.
  */

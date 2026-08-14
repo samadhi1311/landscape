@@ -1,14 +1,16 @@
 import type { EventProperties, LandscapeEvent } from "@hyperreal/landscape-core";
-import type { ManualTracking } from "./index.js";
 
 /**
- * Narrows {@link ManualTracking.track} to a schema registry's `trackArgs` tuple.
- * Pass the result of `defineEvents` / `defineEventsZod`.
+ * Narrows a `track` function to a schema registry's `trackArgs` tuple.
+ * Pass a Landscape client or the deprecated manual-tracking shim, plus
+ * the result of `defineEvents` / `defineEventsZod`.
  */
 export function createTypedTrack<T extends { trackArgs: [string, EventProperties?] }>(
-  manual: ManualTracking,
+  source: {
+    track: (name: string, properties?: EventProperties) => LandscapeEvent | undefined;
+  },
   _events: T,
 ): (...args: T["trackArgs"]) => LandscapeEvent | undefined {
   return ((name: string, properties?: EventProperties) =>
-    manual.track(name, properties)) as (...args: T["trackArgs"]) => LandscapeEvent | undefined;
+    source.track(name, properties)) as (...args: T["trackArgs"]) => LandscapeEvent | undefined;
 }

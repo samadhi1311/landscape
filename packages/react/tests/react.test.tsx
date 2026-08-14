@@ -3,7 +3,7 @@ import { render, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { createElement } from "react";
 import { LandscapeClient, MemoryEventStore, MemoryStorage } from "@hyperreal/landscape-core";
-import { LandscapeProvider, usePageView } from "../src/index.js";
+import { LandscapeProvider, usePageView, useTrack } from "../src/index.js";
 import { ReactRouterTracker } from "../src/react-router.js";
 
 function ManualPageButton() {
@@ -86,6 +86,33 @@ describe("LandscapeProvider", () => {
     );
     getByText("Page").click();
     expect(page).toHaveBeenCalledWith({ manual: true });
+    client.destroy();
+  });
+
+  it("exposes useTrack", () => {
+    const track = vi.fn((_name: string, _properties?: Record<string, unknown>) => undefined);
+    const client = new LandscapeClient({
+      autocapture: { pageViews: false },
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      transport: { async send() {} },
+    });
+    client.track = track;
+
+    function TrackButton() {
+      const trackEvent = useTrack();
+      return createElement(
+        "button",
+        { onClick: () => trackEvent("button_clicked", { id: "cta" }) },
+        "Track",
+      );
+    }
+
+    const { getByText } = render(
+      createElement(LandscapeProvider, { client, children: createElement(TrackButton) }),
+    );
+    getByText("Track").click();
+    expect(track).toHaveBeenCalledWith("button_clicked", { id: "cta" });
     client.destroy();
   });
 });

@@ -270,4 +270,78 @@ describe("LandscapeClient", () => {
     expect(onInit).toHaveBeenCalledTimes(1);
     client.destroy();
   });
+
+  it("tracks a custom event", async () => {
+    const sent: LandscapeEvent[][] = [];
+    const client = new LandscapeClient({
+      autocapture: false,
+      collectMetadata: false,
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+      transport: {
+        async send(batch) {
+          sent.push(batch);
+        },
+      },
+    });
+    await client.whenReady();
+    const event = client.track("checkout_completed", { plan: "pro" });
+    expect(event?.name).toBe("checkout_completed");
+    await client.flush();
+    expect(sent.flat().some((e) => e.name === "checkout_completed")).toBe(true);
+    client.destroy();
+  });
+
+  it("drops track() when consent is denied", async () => {
+    const sent: LandscapeEvent[][] = [];
+    const client = new LandscapeClient({
+      autocapture: false,
+      collectMetadata: false,
+      defaultConsent: false,
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+      transport: {
+        async send(batch) {
+          sent.push(batch);
+        },
+      },
+    });
+    await client.whenReady();
+    expect(client.track("checkout_completed")).toBeUndefined();
+    await client.flush();
+    expect(sent.flat()).toHaveLength(0);
+    client.destroy();
+  });
+
+  it("drops track() when validator rejects", async () => {
+    const onError = vi.fn();
+    const sent: LandscapeEvent[][] = [];
+    const client = new LandscapeClient({
+      autocapture: false,
+      collectMetadata: false,
+      storage: new MemoryStorage(),
+      eventStore: new MemoryEventStore(),
+      batchSize: 1,
+      flushIntervalMs: 60_000,
+      onError,
+      validator: {
+        parse: () => ({ success: false, error: new Error("bad") }),
+      },
+      transport: {
+        async send(batch) {
+          sent.push(batch);
+        },
+      },
+    });
+    await client.whenReady();
+    expect(client.track("checkout_completed")).toBeUndefined();
+    expect(onError).toHaveBeenCalled();
+    await client.flush();
+    expect(sent.flat().some((e) => e.name === "checkout_completed")).toBe(false);
+    client.destroy();
+  });
 });

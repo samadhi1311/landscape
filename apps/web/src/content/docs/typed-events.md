@@ -8,33 +8,32 @@ order: 4
 ## Validate with Valibot
 
 ```bash
-pnpm add @hyperreal/landscape-core @hyperreal/landscape-schema @hyperreal/landscape-plugins-manual-tracking
+pnpm add @hyperreal/landscape-core @hyperreal/landscape-schema
 ```
 
 ```ts
 import { init } from "@hyperreal/landscape-core";
 import { defineEvents, generateContract, v } from "@hyperreal/landscape-schema";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
 import { createTypedTrack } from "@hyperreal/landscape-plugins-manual-tracking/typed";
 
 const events = defineEvents({
   signed_up: v.object({ plan: v.string() }),
 });
 
-const manual = manualTrackingPlugin();
-init({
+const client = init({
   endpoint: "/api/events",
-  plugins: [manual.plugin],
   validator: events.validator,
 });
 
-const track = createTypedTrack(manual, events);
+const track = createTypedTrack(client, events);
 track("signed_up", { plan: "pro" });
 
 const contract = generateContract(events);
 ```
 
 `defineEvents` lives in `packages/schema/src/index.ts`. `schemaVersion` defaults to `"1"`. Validated events include that version on the payload.
+
+`createTypedTrack` lives on the deprecated `@hyperreal/landscape-plugins-manual-tracking/typed` export. You can also call `track()` from core untyped.
 
 ## Validate with Zod
 

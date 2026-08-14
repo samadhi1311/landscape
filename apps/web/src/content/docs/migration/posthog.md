@@ -10,7 +10,7 @@ order: 32
 | PostHog | Landscape |
 |---|---|
 | `posthog.init(apiKey, { api_host })` | `init({ endpoint })` |
-| `posthog.capture(event, properties)` | `manual.track(event, properties)` |
+| `posthog.capture(event, properties)` | `track(event, properties)` |
 | `posthog.identify(distinctId, properties)` | `identify(distinctId, properties)` |
 | `posthog.people.set(properties)` | `setUserProperties(properties)` |
 | Autocapture / pageview config | default-on autocapture; `page()` or a router tracker |
@@ -20,12 +20,10 @@ order: 32
 ## Replace an event
 
 ```ts
-import { init, identify } from "@hyperreal/landscape-core";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+import { init, identify, track } from "@hyperreal/landscape-core";
 
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
-manual.track("button_clicked", { id: "cta" });
+init({ endpoint: "/api/events" });
+track("button_clicked", { id: "cta" });
 identify("user_123", { plan: "pro" });
 ```
 

@@ -2,9 +2,8 @@ import { useMemo } from "react";
 import { Route, Routes } from "react-router";
 import { LandscapeProvider } from "@hyperreal/landscape-react";
 import { ReactRouterTracker } from "@hyperreal/landscape-react/react-router";
-import { ManualTrackingProvider } from "@hyperreal/landscape-plugins-manual-tracking/react";
 import { Nav } from "./components/Nav";
-import { events, manual } from "./lib/tracking";
+import { events } from "./lib/tracking";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage } from "./pages/AboutPage";
 import { PricingPage } from "./pages/PricingPage";
@@ -17,14 +16,12 @@ export function App() {
       validator: events.validator,
       batchSize: 3,
       flushIntervalMs: 3000,
-      plugins: [manual.plugin],
     }),
     [],
   );
 
   return (
     <LandscapeProvider config={config}>
-      <ManualTrackingProvider tracking={manual}>
       <ReactRouterTracker />
       <header className="title-bar">
         <span className="wordmark">LANDSCAPE</span>
@@ -40,7 +37,6 @@ export function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
         </Routes>
       </main>
-      </ManualTrackingProvider>
     </LandscapeProvider>
   );
 }

@@ -17,7 +17,7 @@ import { init } from "@hyperreal/landscape-core";
 init({ endpoint: "/api/events" });
 ```
 
-`init()` starts clicks, forms, page views, outbound links, downloads, and scroll capture in the browser. Custom `track()` is an optional plugin. See [Getting Started](/docs/getting-started).
+`init()` starts clicks, forms, page views, outbound links, downloads, and scroll capture in the browser. Call `track()` for custom events. See [Getting Started](/docs/getting-started).
 
 ## Packages
 
@@ -25,7 +25,7 @@ init({ endpoint: "/api/events" });
 |---|---|
 | Browser capture | `@hyperreal/landscape-core` |
 | React, React Router, Next.js | `@hyperreal/landscape-react` |
-| Custom `track()` | `@hyperreal/landscape-plugins-manual-tracking` |
+| Custom `track()` | `@hyperreal/landscape-core` (`track`) |
 | Typed event contracts | `@hyperreal/landscape-schema` or `@hyperreal/landscape-schema/zod` |
 | Node / edge emit | `@hyperreal/landscape-server` |
 | Web Vitals / unhandled errors | `@hyperreal/landscape-plugins-web-vitals`, `@hyperreal/landscape-plugins-error-tracking` |
@@ -40,7 +40,7 @@ init({ endpoint: "/api/events" });
 | `collectMetadata` | all collectors on |
 | `batchSize` | `10` |
 | `flushIntervalMs` | `5000` |
-| `track()` | not in core; add the manual-tracking plugin |
+| `track()` | core verb; not required for autocapture |
 
 ## Constraints
 

@@ -31,26 +31,19 @@ Pass `client` to share one instance across roots. The provider does not destroy 
 
 ## Record custom events
 
-Register the plugin on the provider and wrap with `ManualTrackingProvider`.
-
 ```tsx
-import { LandscapeProvider } from "@hyperreal/landscape-react";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
-import { ManualTrackingProvider, useManualTrack } from "@hyperreal/landscape-plugins-manual-tracking/react";
-import { useIdentify, usePageView } from "@hyperreal/landscape-react";
-
-const manual = manualTrackingPlugin();
+import { LandscapeProvider, useIdentify, usePageView, useTrack } from "@hyperreal/landscape-react";
 
 export function Root({ children }: { children: React.ReactNode }) {
   return (
-    <LandscapeProvider config={{ endpoint: "/api/events", plugins: [manual.plugin] }}>
-      <ManualTrackingProvider tracking={manual}>{children}</ManualTrackingProvider>
+    <LandscapeProvider config={{ endpoint: "/api/events" }}>
+      {children}
     </LandscapeProvider>
   );
 }
 
 function Checkout() {
-  const track = useManualTrack();
+  const track = useTrack();
   const identify = useIdentify();
   const page = usePageView();
 
@@ -70,7 +63,7 @@ function Checkout() {
 
 | Hook | Package | Behavior |
 |---|---|---|
-| `useManualTrack()` | `@hyperreal/landscape-plugins-manual-tracking/react` | throws outside `ManualTrackingProvider` |
+| `useTrack()` | `@hyperreal/landscape-react` | bound `track`; throws outside `LandscapeProvider` |
 | `useIdentify()` | `@hyperreal/landscape-react` | bound `identify` |
 | `usePageView()` | `@hyperreal/landscape-react` | bound `page`; pass `{ enabled: false }` to no-op |
 | `useLandscape()` | `@hyperreal/landscape-react` | raw `LandscapeClient`; throws outside `LandscapeProvider` |

@@ -31,9 +31,9 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     "# Landscape",
     "",
-    "> Analytics library you install in your app. `init()` starts autocapture. Custom `track()` is an optional plugin. Landscape POSTs `{ events, context? }` to your `endpoint`. It does not host a dashboard or ingestion service.",
+    "> Analytics library you install in your app. `init()` starts autocapture. Call `track()` for custom events. Landscape POSTs `{ events, context? }` to your `endpoint`. It does not host a dashboard or ingestion service.",
     "",
-    "Install `@hyperreal/landscape-core`. Core verbs: `init`, `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, `reset`. Optional `@hyperreal/landscape-plugins-manual-tracking` adds `track`.",
+    "Install `@hyperreal/landscape-core`. Core verbs: `init`, `identify`, `page`, `track`, `setUserProperties`, `setConsent`, `flush`, `reset`.",
     "",
   ];
 

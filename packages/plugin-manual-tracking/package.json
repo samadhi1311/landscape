@@ -1,7 +1,8 @@
 {
   "name": "@hyperreal/landscape-plugins-manual-tracking",
   "version": "0.1.0",
-  "description": "Optional custom/business event tracking (track) for Landscape",
+  "description": "Deprecated compatibility shim. Use track() from @hyperreal/landscape-core.",
+  "deprecated": "Use track() from @hyperreal/landscape-core.",
   "type": "module",
   "sideEffects": false,
   "exports": {

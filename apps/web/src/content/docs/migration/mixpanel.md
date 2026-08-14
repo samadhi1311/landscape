@@ -10,7 +10,7 @@ order: 33
 | Mixpanel | Landscape |
 |---|---|
 | `mixpanel.init(token)` | `init({ endpoint })` |
-| `mixpanel.track(event, properties)` | `manual.track(event, properties)` |
+| `mixpanel.track(event, properties)` | `track(event, properties)` |
 | `mixpanel.identify(userId)` | `identify(userId)` |
 | `mixpanel.people.set(traits)` | `setUserProperties(traits)` |
 | `mixpanel.track_pageview` | `page(properties)` |
@@ -20,13 +20,11 @@ order: 33
 ## Replace an event
 
 ```ts
-import { init, identify, setUserProperties } from "@hyperreal/landscape-core";
-import { manualTrackingPlugin } from "@hyperreal/landscape-plugins-manual-tracking";
+import { init, identify, setUserProperties, track } from "@hyperreal/landscape-core";
 
-const manual = manualTrackingPlugin();
-init({ endpoint: "/api/events", plugins: [manual.plugin] });
+init({ endpoint: "/api/events" });
 identify("user_123");
-manual.track("Purchase", { amount: 49 });
+track("Purchase", { amount: 49 });
 setUserProperties({ plan: "pro" });
 ```
 

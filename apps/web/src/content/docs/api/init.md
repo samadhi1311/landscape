@@ -14,7 +14,7 @@ import { init } from "@hyperreal/landscape-core";
 init({ endpoint: "/api/events" });
 ```
 
-`init` (`packages/core/src/index.ts`) creates the singleton. Module-level `identify`, `page`, `setUserProperties`, `setConsent`, `flush`, and `reset` call through this instance. A second `init` destroys the previous client and replaces it.
+`init` (`packages/core/src/index.ts`) creates the singleton. Module-level `identify`, `page`, `track`, `setUserProperties`, `setConsent`, `flush`, and `reset` call through this instance. A second `init` destroys the previous client and replaces it.
 
 Returns the active `LandscapeClient`.
 
