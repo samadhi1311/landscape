@@ -1,21 +1,19 @@
 ---
 const rows = [
-  { who: 'Google Analytics', model: 'Hosted, external dashboard, opaque data ownership' },
-  { who: 'Segment', model: 'Hosted CDP routing data to destinations' },
-  { who: 'Mixpanel', model: 'Hosted SaaS analytics platform with its own UI' },
-  { who: 'PostHog', model: 'Self-hostable, but ships as a full ingestion + storage + dashboard platform' },
-  { who: 'Plausible / Umami', model: 'Lightweight and privacy-first, still a separate hosted product with its own dashboard' },
+  { who: 'Google Analytics', model: 'Hosted dashboard. Their data.' },
+  { who: 'Segment', model: 'Hosted CDP. Routes events to other tools.' },
+  { who: 'Mixpanel', model: 'Hosted analytics with its own UI.' },
+  { who: 'PostHog', model: 'Self-hostable stack. Ingestion, storage, and a dashboard.' },
+  { who: 'Plausible / Umami', model: 'Light and private. Still a hosted product.' },
 ];
 ---
 
 <section class="positioning">
   <header class="positioning__head">
-    <h2>A dependency, not a destination.</h2>
+    <h2>Not a destination.</h2>
     <p>
-      Every option below is a platform: ingestion, storage, and dashboard, operated somewhat
-      independently of the product it measures. Landscape has no dashboard and no ingestion
-      service of its own. It's the client- and server-side library layer, closer to how
-      an ORM relates to a database than how a SaaS tool relates to an app.
+      The tools below run ingestion, storage, and a dashboard for you. Landscape is just the
+      library. You own the rest.
     </p>
   </header>
 
@@ -37,12 +35,12 @@ const rows = [
       }
       <tr class="spec-sheet__self">
         <td class="mono">Landscape</td>
-        <td>Embedded library &mdash; your database, your API, your dashboard</td>
+        <td>Your database. Your API. Your dashboard.</td>
       </tr>
     </tbody>
   </table>
 
-  <p class="tick-label positioning__caption">FIG. 2 &mdash; where Landscape sits, by model</p>
+  <p class="tick-label positioning__caption">FIG. 2 where Landscape sits</p>
 </section>
 
 <style>

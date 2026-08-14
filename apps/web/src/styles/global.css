@@ -43,7 +43,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1,
+h1 {
+  font-weight: 300;
+  letter-spacing: -0.08em;
+}
+
 h2 {
   font-weight: 300;
   letter-spacing: -0.05em;

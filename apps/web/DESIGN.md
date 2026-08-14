@@ -14,7 +14,7 @@ typography:
     fontSize: "clamp(2.75rem, 7vw, 5.5rem)"
     fontWeight: 300
     lineHeight: 0.98
-    letterSpacing: "-0.05em"
+    letterSpacing: "-0.08em"
   title:
     fontFamily: "IBM Plex Sans, system-ui, sans-serif"
     fontSize: "clamp(1.4rem, 2.2vw, 1.9rem)"
@@ -107,14 +107,14 @@ A near-monochrome drafting palette. No accent hue remains in the system; chroma 
 **Character:** Technical and measured. Display is light-weight and large; mono stamps carry authority without costume.
 
 ### Hierarchy
-- **Display** (300, `clamp(2.75rem, 7vw, 5.5rem)`, line-height 0.98, tracking `-0.05em`): hero claim only.
-- **Title** (300, `clamp(1.4rem, 2.2vw, 1.9rem)`, tracking `-0.05em`): section headings below the fold — same thin cut as display.
+- **Display** (300, `clamp(2.75rem, 7vw, 5.5rem)`, line-height 0.98, tracking `-0.08em`): every `h1`, including the hero claim.
+- **Title** (300, `clamp(1.4rem, 2.2vw, 1.9rem)`, tracking `-0.05em`): `h2` section headings below the fold.
 - **Body** (400, `1rem`, line-height 1.55): supporting prose; measure capped near `--measure` (68ch) / hero plate ~44ch.
 - **Label** (500, `0.75rem`–`0.8125rem`, tracking `0.06em`, uppercase): CTA, nav cells, table headers, wordmark adjacent stamps.
 - **Tick** (400, `0.6875rem`, tracking `0.02em`, uppercase): figure captions, dimension labels, boundary stamps.
 
 ### Named Rules
-**The Tracking Floor Rule.** Letter-spacing never goes tighter than `-0.05em` on display or title (hard floor `-0.06em`).
+**The Tracking Floor Rule.** `h1` / display tracking is `-0.08em`. Title (`h2`) stays at `-0.05em`. Never tighter than `-0.08em`.
 
 **The Mono Discipline Rule.** IBM Plex Mono is for labels, ticks, data cells, and stamps — never for headings or long prose.
 
