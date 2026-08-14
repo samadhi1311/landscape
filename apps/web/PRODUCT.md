@@ -21,7 +21,7 @@ This site is the documentation and marketing surface for **Landscape** (`@hyperr
 
 ## Positioning
 
-Landscape is a dependency, not a destination — comparable to how an ORM relates to a database, not how a SaaS analytics tool relates to an app. Where GA/Segment/Mixpanel/PostHog/Plausible are hosted platforms with their own UI, Landscape has no hosted dashboard, no ingestion service, and no UI of its own: it's the collection/pipeline layer the host application owns and builds its own dashboards on top of. Landscape matches GA-style drop-in autocapture (clicks, forms, navigation, outbound links, downloads, scroll) out of the box — same zero-instrumentation UX, but data never leaves the host application.
+Landscape is a dependency, not a destination — comparable to how an ORM relates to a database, not how a SaaS analytics tool relates to an app. Where GA/Segment/Mixpanel/PostHog/Plausible are hosted platforms with their own UI, Landscape has no hosted dashboard, no ingestion service, and no UI of its own: it's the collection/pipeline layer the host application owns and builds its own dashboards on top of. Landscape matches GA-style drop-in autocapture (clicks, forms, navigation, outbound links, downloads, scroll, rage clicks) out of the box — same zero-instrumentation UX, but data never leaves the host application.
 
 ## Operating Context
 
