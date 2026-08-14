@@ -1,4 +1,4 @@
 {
   "extends": ["../../tools/api-docs/typedoc.base.json"],
-  "entryPoints": ["src/index.ts", "src/typed.ts", "src/react.ts"]
+  "entryPoints": ["src/typed.ts"]
 }

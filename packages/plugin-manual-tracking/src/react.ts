@@ -4,13 +4,11 @@ import type { ManualTracking } from "./index.js";
 
 const ManualTrackingContext = createContext<ManualTracking | null>(null);
 
-/** @deprecated Use `useTrack` from `@hyperreal/landscape-react`. */
 export interface ManualTrackingProviderProps {
   tracking: ManualTracking;
   children: ReactNode;
 }
 
-/** @deprecated Use `useTrack` from `@hyperreal/landscape-react`. */
 export function ManualTrackingProvider({
   tracking,
   children,
@@ -19,7 +17,7 @@ export function ManualTrackingProvider({
 }
 
 /**
- * @deprecated Use `useTrack` from `@hyperreal/landscape-react`.
+ * Bound `track` from {@link ManualTrackingProvider}.
  * @throws If used outside a provider.
  */
 export function useManualTrack(): (

@@ -8,7 +8,7 @@ order: 4
 ## Validate with Valibot
 
 ```bash
-pnpm add @hyperreal/landscape-core @hyperreal/landscape-schema
+pnpm add @hyperreal/landscape-core @hyperreal/landscape-schema @hyperreal/landscape-plugins-manual-tracking
 ```
 
 ```ts
@@ -33,7 +33,7 @@ const contract = generateContract(events);
 
 `defineEvents` lives in `packages/schema/src/index.ts`. `schemaVersion` defaults to `"1"`. Validated events include that version on the payload.
 
-`createTypedTrack` lives on the deprecated `@hyperreal/landscape-plugins-manual-tracking/typed` export. You can also call `track()` from core untyped.
+`createTypedTrack` types `track()` against the registry. Untyped `track()` from core is also valid.
 
 ## Validate with Zod
 

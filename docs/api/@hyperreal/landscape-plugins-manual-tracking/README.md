@@ -6,8 +6,6 @@
 
 # @hyperreal/landscape-plugins-manual-tracking
 
-## Modules
+## Functions
 
-- [index](index/README.md)
-- [react](react/README.md)
-- [typed](typed/README.md)
+- [createTypedTrack](functions/createTypedTrack.md)

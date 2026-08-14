@@ -4,4 +4,4 @@
 
 ### Minor Changes
 
-- Optional `track()` for custom/business events. Register via `init({ plugins: [manual.plugin] })`. Typed helper at `/typed`; React `useManualTrack` at `/react`.
+- `createTypedTrack` types `track()` against a Valibot or Zod event registry (`/typed`).

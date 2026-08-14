@@ -11,6 +11,7 @@
   ],
   "entryPointStrategy": "packages",
   "out": "../../docs/api",
+  "cleanOutputDir": true,
   "plugin": ["typedoc-plugin-markdown"],
   "readme": "none",
   "name": "Landscape API",

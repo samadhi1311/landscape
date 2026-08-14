@@ -1,8 +1,7 @@
 {
   "name": "@hyperreal/landscape-plugins-manual-tracking",
   "version": "0.1.0",
-  "description": "Deprecated compatibility shim. Use track() from @hyperreal/landscape-core.",
-  "deprecated": "Use track() from @hyperreal/landscape-core.",
+  "description": "Typed track() helper (createTypedTrack) for Landscape schema registries.",
   "type": "module",
   "sideEffects": false,
   "exports": {

@@ -40,17 +40,17 @@ describe("metadata", () => {
     const first = getCachedMetadata(true);
     const second = getCachedMetadata(true);
     expect(first).toBe(second);
-    expect(first.viewport).toBeDefined();
-    expect(first.browser).toBeDefined();
-    expect(first.deviceCategory).toBeDefined();
-    expect(first.screen).toBeDefined();
+    expect(first.$viewportWidth).toBeDefined();
+    expect(first.$browser).toBeDefined();
+    expect(first.$deviceCategory).toBeDefined();
+    expect(first.$screenWidth).toBeDefined();
   });
 
   it("includes country when presetCountry is supplied", () => {
     resetMetadataCache();
     const meta = getCachedMetadata(true, "LK");
-    expect(meta.country).toBe("LK");
-    expect(meta.countrySource).toBe("cdn");
+    expect(meta.$country).toBe("LK");
+    expect(meta.$countrySource).toBe("cdn");
   });
 
   it("returns empty when disabled", () => {
@@ -60,32 +60,36 @@ describe("metadata", () => {
 
   it("honors per-collector toggles", () => {
     const meta = getCachedMetadata({ browser: false, viewport: false });
-    expect(meta.browser).toBeUndefined();
-    expect(meta.viewport).toBeUndefined();
-    expect(meta.deviceCategory).toBeDefined();
-    expect(meta.userAgent).toBeDefined();
+    expect(meta.$browser).toBeUndefined();
+    expect(meta.$viewportWidth).toBeUndefined();
+    expect(meta.$deviceCategory).toBeDefined();
+    expect(meta.$userAgent).toBeDefined();
 
     const original = window.location.pathname;
     history.replaceState({}, "", "/only-path");
+    Object.defineProperty(document, "referrer", {
+      configurable: true,
+      value: "https://example.com/",
+    });
     const dynamic = getDynamicMeta({ path: false, referrer: true });
-    expect(dynamic.path).toBeUndefined();
-    expect(dynamic).toHaveProperty("referrer");
+    expect(dynamic.$path).toBeUndefined();
+    expect(dynamic.$referrer).toBe("https://example.com/");
     history.replaceState({}, "", original);
   });
 
   it("recomputes dynamic path on each call", () => {
     const original = window.location.pathname;
     history.replaceState({}, "", "/first");
-    expect(getDynamicMeta(true).path).toBe("/first");
+    expect(getDynamicMeta(true).$path).toBe("/first");
     history.replaceState({}, "", "/second");
-    expect(getDynamicMeta(true).path).toBe("/second");
+    expect(getDynamicMeta(true).$path).toBe("/second");
     history.replaceState({}, "", original);
   });
 
   it("applies redactPath to dynamic path", () => {
     const original = window.location.pathname;
     history.replaceState({}, "", "/users/123");
-    expect(getDynamicMeta(true, redactNumericSegments).path).toBe("/users/:id");
+    expect(getDynamicMeta(true, redactNumericSegments).$path).toBe("/users/:id");
     history.replaceState({}, "", original);
   });
 });

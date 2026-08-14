@@ -1,4 +1,4 @@
-import type { EventProperties, JsonValue, LandscapeEvent } from "../types.js";
+import type { EventProperties, LandscapeEvent } from "../types.js";
 import type { Transport } from "./transport.js";
 
 /** Static per-page-load metadata keys that are safe to hoist into batch context (PRD §15.5). */
@@ -35,7 +35,7 @@ export function splitBatchContext(batch: LandscapeEvent[]): WireEnvelope {
     const first = batch[0]?.properties[key];
     if (first === undefined) continue;
     if (batch.every((e) => Object.is(e.properties[key], first))) {
-      context[key] = first as JsonValue;
+      context[key] = first;
       hoist.add(key);
     }
   }
@@ -72,20 +72,16 @@ export class HttpTransport implements Transport {
 
     if (typeof fetch === "undefined") throw new Error("fetch unavailable");
 
+    const init: RequestInit = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+    };
     let res: Response;
     try {
-      res = await fetch(this.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body,
-        keepalive: true,
-      });
+      res = await fetch(this.endpoint, { ...init, keepalive: true });
     } catch {
-      res = await fetch(this.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body,
-      });
+      res = await fetch(this.endpoint, init);
     }
     if (!res.ok) throw new Error(`transport ${res.status}`);
   }

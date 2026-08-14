@@ -24,7 +24,7 @@ function reset(): void
 
 ## What it clears
 
-- `userId` and stored user traits
+- `userId`
 - visitor id
 - session id
 - durable event queue

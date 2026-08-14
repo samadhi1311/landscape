@@ -13,10 +13,8 @@ export interface ManualTracking {
 }
 
 /**
- * @deprecated Use `track` from `@hyperreal/landscape-core`.
- *
- * Compatibility shim. Register `plugin` in `init({ plugins })`, or skip it —
- * `manual.track` falls back to the singleton client after `init()`.
+ * Returns a `plugin` for `init({ plugins })` and a `track` bound after `onInit`.
+ * Before `onInit`, `track` uses the singleton client when one exists.
  */
 export function manualTrackingPlugin(): ManualTracking {
   let ctxTrack: PluginContext["track"] | undefined;

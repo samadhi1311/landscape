@@ -6,7 +6,7 @@
 
 # Function: webVitalsPlugin()
 
-> **webVitalsPlugin**(`options?`): [`Plugin`](../../landscape-core/interfaces/Plugin.md)
+> **webVitalsPlugin**(`options?`): [`Plugin`](../../landscape-core/index/interfaces/Plugin.md)
 
 Plugin that reports CLS/LCP/INP/FCP/TTFB via `web-vitals`.
 
@@ -20,4 +20,4 @@ Optional event name prefix.
 
 ## Returns
 
-[`Plugin`](../../landscape-core/interfaces/Plugin.md)
+[`Plugin`](../../landscape-core/index/interfaces/Plugin.md)

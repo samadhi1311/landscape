@@ -12,7 +12,7 @@ Per-call context for server-side event emission.
 
 ### headers?
 
-> `optional` **headers?**: [`HeaderLookup`](../../landscape-core/type-aliases/HeaderLookup.md)
+> `optional` **headers?**: [`HeaderLookup`](../../landscape-core/index/type-aliases/HeaderLookup.md)
 
 Request headers used for CDN country resolution.
 

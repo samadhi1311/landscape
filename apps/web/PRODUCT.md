@@ -33,7 +33,7 @@ Landscape is a dependency, not a destination — comparable to how an ORM relate
 ## Capabilities and Constraints
 
 - Must document core verbs (autocapture-first): `init`, `identify`, `page`, `track`, `setUserProperties`, `setConsent`, `flush`, `reset` — the fixed public verb vocabulary (never expand casually).
-- `track` is optional at the call site (not required for autocapture). `@hyperreal/landscape-plugins-manual-tracking` is a deprecated compatibility shim — do not present it as the primary path.
+- `track` is optional at the call site (not required for autocapture). Custom events: core `track()` / React `useTrack()`. Typed `track()`: `createTypedTrack` from `@hyperreal/landscape-plugins-manual-tracking/typed`.
 - Quick-start must credibly demonstrate <5 minute time-to-first-event (autocapture-only; no `track()` calls required).
 - API reference is generated from TSDoc in source, not hand-authored — docs content pipeline should assume this.
 - Must carry migration guides from GA4, Segment, PostHog, Mixpanel.
@@ -41,20 +41,19 @@ Landscape is a dependency, not a destination — comparable to how an ORM relate
 - Must document the enumerated default-collected metadata list (PRD §5.4) accurately — this list is privacy-audited in the library itself, so docs must never imply more or less than what's actually collected.
 - Must document the default autocapture category list (clicks, forms, outbound links, downloads, scroll, rage clicks, page views — PRD §5.1) as accurately and completely as the metadata list — same privacy-audit rigor applies.
 - Constraint: this is a docs/marketing site only — it must not imply Landscape ships a hosted dashboard, ingestion endpoint, or storage layer (explicit non-goal of the product).
-- Currently an unbuilt Astro starter scaffold (`apps/web`) — no content, pages, or visual system yet.
+- Docs site is `apps/web` (Astro): landing page, getting started, API verbs, framework guides, migration guides.
 
 ## Brand Commitments
 
 - Provider: **hyperreal.** Product: **Landscape**.
-- Package naming: `@hyperreal/landscape-core`, `-react`, `-schema`, `-server`, `-plugins-*` (incl. deprecated `-plugins-manual-tracking`, `-plugins-web-vitals`, `-plugins-error-tracking`).
+- Package naming: `@hyperreal/landscape-core`, `-react`, `-schema`, `-server`, `-plugins-web-vitals`, `-plugins-error-tracking`, `-plugins-manual-tracking` (`createTypedTrack`).
 - API naming convention: verb-first functions (`identify`, `page`, `track`), noun-first types (`LandscapeEvent`, `LandscapeSession`).
 
 ## Evidence on Hand
 
-- Full PRD at `.docs/product-requirements.md` and engineering build plan at `.docs/implementation-plan.md` — primary source for all claims above.
-- Working reference implementations exist in-repo: `examples/vanilla` and `examples/react` playgrounds, each demonstrating tracking calls and a dashboard view fed by `examples/server` (mock ingestion server), per root `README.md`.
-- No logo/brand assets beyond a generic Astro favicon (`apps/web/public/favicon.ico`, `favicon.svg`) — no visual identity established yet.
-- No testimonials, customer names, or adoption metrics exist; do not fabricate any (PRD is pre-launch, "Draft for engineering review").
+- Working docs site (`apps/web`), packages under `packages/*`, and runnable examples (`examples/vanilla`, `examples/react`, `examples/server`) per root `README.md`.
+- Visual identity is in progress: hero photography in `apps/web/src/assets/landscape.png`; favicons at `apps/web/public/favicon.ico` and `favicon.svg`.
+- No testimonials, customer names, or adoption metrics exist; do not fabricate any.
 
 ## Product Principles
 

@@ -101,7 +101,7 @@ init({
 Path redaction:
 
 ```ts
-import { combineRedactors, redactNumericSegments, redactUuidSegments } from "@hyperreal/landscape-core";
+import { combineRedactors, redactNumericSegments, redactUuidSegments } from "@hyperreal/landscape-core/redact";
 
 init({
   endpoint: "/api/events",

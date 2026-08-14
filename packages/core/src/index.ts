@@ -50,11 +50,6 @@ export type {
   AutocaptureCollectorName,
   CollectAutocaptureConfig,
 } from "./autocapture/index.js";
-export {
-  combineRedactors,
-  redactNumericSegments,
-  redactUuidSegments,
-} from "./path-redaction.js";
 export type { PathRedactor } from "./path-redaction.js";
 export { resolveCountry } from "./country.js";
 export type {
@@ -131,8 +126,8 @@ export class LandscapeClient {
   }
 
   /**
-   * Updates user traits without changing the user id.
-   * @param traits Traits to merge and emit as `$user_properties`.
+   * Emits `$user_properties`. Does not change the user id.
+   * @param traits Properties on the `$user_properties` event.
    */
   setUserProperties(traits: EventProperties): void {
     isolate(
@@ -245,8 +240,8 @@ export function identify(userId: string, traits?: EventProperties): void {
 }
 
 /**
- * Updates user traits via the active client without changing the user id.
- * @param traits Traits to merge and emit as `$user_properties`.
+ * Emits `$user_properties` via the active client. Does not change the user id.
+ * @param traits Properties on the `$user_properties` event.
  */
 export function setUserProperties(traits: EventProperties): void {
   client?.setUserProperties(traits);

@@ -1,6 +1,7 @@
-import type { CountrySource } from "./country.js";
 import { resolveCountry } from "./country.js";
+import { isEnabled } from "./enabled.js";
 import type { PathRedactor } from "./path-redaction.js";
+import type { EventProperties } from "./types.js";
 
 /** Privacy allow-list — snapshot-tested so collectors never silently grow (PRD §16). */
 export const METADATA_COLLECTORS = [
@@ -35,38 +36,13 @@ export type BrowserName =
 
 export type DeviceCategory = "mobile" | "tablet" | "desktop";
 
-/** Static fields — collected once per page load (PRD §15.2). */
-export interface CachedMetadata {
-  userAgent?: string;
-  browser?: BrowserName;
-  deviceCategory?: DeviceCategory;
-  viewport?: { width: number; height: number };
-  screen?: { width: number; height: number };
-  language?: string;
-  timezone?: string;
-  country?: string;
-  countrySource?: CountrySource;
-}
-
-/** Navigation-dependent fields — recomputed on every emit. */
-export interface DynamicMetadata {
-  path?: string;
-  referrer?: string;
-  utm?: Record<string, string>;
-}
-
 type Nav = Navigator & { brave?: object; maxTouchPoints?: number };
 
-let cache: CachedMetadata | null = null;
+let cache: EventProperties | null = null;
 let cacheKey: string | undefined;
 
-export function isCollectorEnabled(
-  config: CollectMetadataConfig | undefined,
-  name: MetadataCollectorName,
-): boolean {
-  if (config === false) return false;
-  if (config === true || config === undefined) return true;
-  return config[name] !== false;
+function on(config: CollectMetadataConfig | undefined, name: MetadataCollectorName): boolean {
+  return isEnabled(config, name);
 }
 
 function collectorCacheKey(
@@ -76,11 +52,11 @@ function collectorCacheKey(
   return `${JSON.stringify(config ?? true)}:${presetCountry ?? ""}`;
 }
 
-/** Collect static metadata once and cache (PRD §15.2). */
+/** Collect static metadata once and cache (PRD §15.2). Keys are `$`-prefixed. */
 export function getCachedMetadata(
   config: CollectMetadataConfig = true,
   presetCountry?: string,
-): CachedMetadata {
+): EventProperties {
   if (config === false) return {};
   const key = collectorCacheKey(config, presetCountry);
   if (cache && cacheKey === key) return cache;
@@ -89,27 +65,30 @@ export function getCachedMetadata(
   return cache;
 }
 
-/** Fresh path / referrer / utm for the current navigation. */
+/** Fresh `$path` / `$referrer` / `$utm_*` for the current navigation. */
 export function getDynamicMeta(
   config: CollectMetadataConfig = true,
   redactPath?: PathRedactor,
-): DynamicMetadata {
-  if (config === false) return {};
-  if (typeof window === "undefined") return {};
+): EventProperties {
+  if (config === false || typeof window === "undefined") return {};
 
-  const meta: DynamicMetadata = {};
+  const meta: EventProperties = {};
 
-  if (isCollectorEnabled(config, "referrer") && typeof document !== "undefined") {
-    meta.referrer = document.referrer || undefined;
+  if (on(config, "referrer") && typeof document !== "undefined" && document.referrer) {
+    meta.$referrer = document.referrer;
   }
 
   if (typeof location !== "undefined") {
-    if (isCollectorEnabled(config, "path")) {
+    if (on(config, "path")) {
       const raw = location.pathname;
-      meta.path = redactPath ? redactPath(raw) : raw;
+      meta.$path = redactPath ? redactPath(raw) : raw;
     }
-    if (isCollectorEnabled(config, "utm")) {
-      meta.utm = collectUtm(location.search);
+    if (on(config, "utm")) {
+      const params = new URLSearchParams(location.search);
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
+        const value = params.get(key);
+        if (value) meta[`$${key}`] = value;
+      }
     }
   }
 
@@ -147,57 +126,54 @@ export function detectDeviceCategory(nav: Nav): DeviceCategory {
 function collectStatic(
   config: CollectMetadataConfig,
   presetCountry?: string,
-): CachedMetadata {
+): EventProperties {
   if (typeof window === "undefined") return {};
 
-  const meta: CachedMetadata = {};
+  const meta: EventProperties = {};
+  let language: string | undefined;
+  let timezone: string | undefined;
+
   if (typeof navigator !== "undefined") {
     const nav = navigator as Nav;
-    if (isCollectorEnabled(config, "userAgent")) meta.userAgent = nav.userAgent;
-    if (isCollectorEnabled(config, "language")) meta.language = nav.language;
-    if (isCollectorEnabled(config, "browser")) meta.browser = detectBrowser(nav);
-    if (isCollectorEnabled(config, "deviceCategory")) {
-      meta.deviceCategory = detectDeviceCategory(nav);
+    if (on(config, "userAgent")) meta.$userAgent = nav.userAgent;
+    if (on(config, "language")) {
+      language = nav.language;
+      meta.$language = language;
     }
+    if (on(config, "browser")) meta.$browser = detectBrowser(nav);
+    if (on(config, "deviceCategory")) meta.$deviceCategory = detectDeviceCategory(nav);
   }
 
-  if (isCollectorEnabled(config, "viewport")) {
-    meta.viewport = { width: window.innerWidth, height: window.innerHeight };
+  if (on(config, "viewport")) {
+    meta.$viewportWidth = window.innerWidth;
+    meta.$viewportHeight = window.innerHeight;
   }
 
-  if (isCollectorEnabled(config, "screen") && typeof screen !== "undefined") {
-    meta.screen = { width: screen.width, height: screen.height };
+  if (on(config, "screen") && typeof screen !== "undefined") {
+    meta.$screenWidth = screen.width;
+    meta.$screenHeight = screen.height;
   }
 
-  if (isCollectorEnabled(config, "timezone")) {
+  if (on(config, "timezone")) {
     try {
-      meta.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (timezone) meta.$timezone = timezone;
     } catch {
       /* ignore */
     }
   }
 
-  if (isCollectorEnabled(config, "country")) {
+  if (on(config, "country")) {
     const { country, source } = resolveCountry({
       presetCountry,
-      timeZone: meta.timezone,
-      locale: meta.language,
+      timeZone: timezone,
+      locale: language,
     });
     if (country) {
-      meta.country = country;
-      meta.countrySource = source;
+      meta.$country = country;
+      meta.$countrySource = source;
     }
   }
 
   return meta;
-}
-
-function collectUtm(search: string): Record<string, string> | undefined {
-  const params = new URLSearchParams(search);
-  const utm: Record<string, string> = {};
-  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]) {
-    const value = params.get(key);
-    if (value) utm[key] = value;
-  }
-  return Object.keys(utm).length > 0 ? utm : undefined;
 }

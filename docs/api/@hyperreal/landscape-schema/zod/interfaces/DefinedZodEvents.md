@@ -36,4 +36,4 @@ Result of [defineEventsZod](../functions/defineEventsZod.md): schemas, version, 
 
 ### validator
 
-> **validator**: [`Validator`](../../../landscape-core/interfaces/Validator.md)\<\{ `name`: keyof `TSchemas` & `string`; `properties`: [`EventProperties`](../../../landscape-core/type-aliases/EventProperties.md); `schemaVersion`: `string`; \}\>
+> **validator**: [`Validator`](../../../landscape-core/index/interfaces/Validator.md)\<\{ `name`: keyof `TSchemas` & `string`; `properties`: [`EventProperties`](../../../landscape-core/index/type-aliases/EventProperties.md); `schemaVersion`: `string`; \}\>

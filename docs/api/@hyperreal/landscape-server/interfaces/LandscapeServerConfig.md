@@ -28,7 +28,7 @@ Custom CDN/proxy header names for country resolution.
 
 ### defaultProperties?
 
-> `optional` **defaultProperties?**: [`EventProperties`](../../landscape-core/type-aliases/EventProperties.md)
+> `optional` **defaultProperties?**: [`EventProperties`](../../landscape-core/index/type-aliases/EventProperties.md)
 
 Properties merged into every tracked event.
 
@@ -38,7 +38,7 @@ Properties merged into every tracked event.
 
 > `optional` **endpoint?**: `string`
 
-Host ingestion URL. Used by the default [HttpTransport](../../landscape-core/classes/HttpTransport.md).
+Host ingestion URL. Used by the default [HttpTransport](../../landscape-core/index/classes/HttpTransport.md).
 
 ***
 
@@ -72,7 +72,7 @@ Interval flush cadence in ms. Default: `5000`.
 
 ### transport?
 
-> `optional` **transport?**: [`Transport`](../../landscape-core/interfaces/Transport.md)
+> `optional` **transport?**: [`Transport`](../../landscape-core/index/interfaces/Transport.md)
 
 Custom transport. Overrides `endpoint` when provided.
 
@@ -80,6 +80,6 @@ Custom transport. Overrides `endpoint` when provided.
 
 ### validator?
 
-> `optional` **validator?**: [`Validator`](../../landscape-core/interfaces/Validator.md)\<`unknown`\>
+> `optional` **validator?**: [`Validator`](../../landscape-core/index/interfaces/Validator.md)\<`unknown`\>
 
 Optional schema validator for non-`$`-prefixed events.

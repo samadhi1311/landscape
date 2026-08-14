@@ -17,7 +17,7 @@ import { init } from "@hyperreal/landscape-core";
 init({ endpoint: "/api/events" });
 ```
 
-`init()` starts clicks, forms, page views, outbound links, downloads, and scroll capture in the browser. Call `track()` for custom events. See [Getting Started](/docs/getting-started).
+`init()` starts clicks, forms, page views, outbound links, downloads, scroll, and rage-click capture in the browser. Call `track()` for custom events. See [Getting Started](/docs/getting-started).
 
 ## Packages
 
@@ -26,6 +26,7 @@ init({ endpoint: "/api/events" });
 | Browser capture | `@hyperreal/landscape-core` |
 | React, React Router, Next.js | `@hyperreal/landscape-react` |
 | Custom `track()` | `@hyperreal/landscape-core` (`track`) |
+| Typed `track()` | `@hyperreal/landscape-plugins-manual-tracking/typed` (`createTypedTrack`) |
 | Typed event contracts | `@hyperreal/landscape-schema` or `@hyperreal/landscape-schema/zod` |
 | Node / edge emit | `@hyperreal/landscape-server` |
 | Web Vitals / unhandled errors | `@hyperreal/landscape-plugins-web-vitals`, `@hyperreal/landscape-plugins-error-tracking` |

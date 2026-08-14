@@ -2,8 +2,8 @@ import type { EventProperties, LandscapeEvent } from "@hyperreal/landscape-core"
 
 /**
  * Narrows a `track` function to a schema registry's `trackArgs` tuple.
- * Pass a Landscape client or the deprecated manual-tracking shim, plus
- * the result of `defineEvents` / `defineEventsZod`.
+ * Pass a Landscape client (or any `{ track }`) and the result of
+ * `defineEvents` / `defineEventsZod`.
  */
 export function createTypedTrack<T extends { trackArgs: [string, EventProperties?] }>(
   source: {

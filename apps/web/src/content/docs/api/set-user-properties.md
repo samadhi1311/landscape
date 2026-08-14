@@ -1,6 +1,6 @@
 ---
 title: setUserProperties
-description: Merge traits on the current user without changing userId.
+description: Emit a $user_properties event without changing userId.
 section: api
 order: 14
 verb: setUserProperties
@@ -24,7 +24,7 @@ function setUserProperties(traits: EventProperties): void
 
 ## Behavior
 
-Merges `traits` into stored user traits and emits `$user_properties` with those traits. Does not change `userId`.
+Emits `$user_properties` with `traits`. Does not change `userId`.
 
 No-ops when consent is denied.
 

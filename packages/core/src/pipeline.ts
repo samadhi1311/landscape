@@ -55,7 +55,6 @@ export class Pipeline {
   private presetCountry?: string;
   private redactPath?: PathRedactor;
   private userId?: string;
-  private userTraits: EventProperties = {};
   private onError?: (error: unknown, source: string) => void;
   private started = false;
   private pluginContext?: PluginContext;
@@ -92,7 +91,7 @@ export class Pipeline {
     this.batcher = new Batcher(
       config.batchSize ?? 10,
       config.flushIntervalMs ?? 5000,
-      (batch) => this.sendBatch(batch),
+      (batch) => this.deliver(batch, "fresh"),
       this.onError,
     );
 
@@ -158,13 +157,16 @@ export class Pipeline {
 
     const visitor = this.visitor.getOrCreate();
     const session = this.session.touch(visitor.id);
-    const flatMeta = this.flatMeta();
+    const meta = {
+      ...getCachedMetadata(this.collectMetadata, this.presetCountry),
+      ...getDynamicMeta(this.collectMetadata, this.redactPath),
+    };
 
     let event: LandscapeEvent = {
       id: createId(),
       name,
       properties: {
-        ...flatMeta,
+        ...meta,
         ...properties,
       },
       timestamp: Date.now(),
@@ -182,7 +184,7 @@ export class Pipeline {
       if (result.data && typeof result.data === "object") {
         const data = result.data as { properties?: EventProperties; schemaVersion?: string };
         if (data.properties) {
-          event.properties = { ...flatMeta, ...data.properties };
+          event.properties = { ...meta, ...data.properties };
         }
         if (data.schemaVersion) event.schemaVersion = data.schemaVersion;
       }
@@ -208,13 +210,11 @@ export class Pipeline {
   identify(userId: string, traits: EventProperties = {}): void {
     if (!this.consent.isAllowed()) return;
     this.userId = userId;
-    this.userTraits = { ...this.userTraits, ...traits };
     this.emit("$identify", { userId, ...traits });
   }
 
   setUserProperties(traits: EventProperties): void {
     if (!this.consent.isAllowed()) return;
-    this.userTraits = { ...this.userTraits, ...traits };
     this.emit("$user_properties", traits);
   }
 
@@ -238,35 +238,10 @@ export class Pipeline {
 
   async reset(): Promise<void> {
     this.userId = undefined;
-    this.userTraits = {};
     this.session.reset();
     this.visitor.reset();
     await this.queue.clear();
     this.retry.reset();
-  }
-
-  private flatMeta(): EventProperties {
-    return flattenMeta(
-      getCachedMetadata(this.collectMetadata, this.presetCountry),
-      getDynamicMeta(this.collectMetadata, this.redactPath),
-    );
-  }
-
-  private async sendBatch(batch: LandscapeEvent[]): Promise<void> {
-    this.plugins.onFlush(batch);
-    // Persist first so unload/crash does not lose the batch (PRD §7.7).
-    await this.queue.enqueue(batch);
-    try {
-      await this.transport.send(batch);
-      await this.queue.confirm(batch.map((e) => e.id));
-      this.retry.reset();
-    } catch (error) {
-      // Leave events in EventStore; retry-scheduler will drain later.
-      // Do not rethrow — batcher must not re-buffer already-persisted events.
-      this.plugins.notifyError(error, "pipeline.send");
-      this.onError?.(error, "pipeline.send");
-      this.retry.schedule();
-    }
   }
 
   private async uploadPending(): Promise<void> {
@@ -275,53 +250,25 @@ export class Pipeline {
       this.retry.schedule();
       return;
     }
-
     const batch = await this.queue.drain();
-    if (batch.length === 0) return;
+    if (batch.length) await this.deliver(batch, "queued");
+  }
 
+  private async deliver(batch: LandscapeEvent[], mode: "fresh" | "queued"): Promise<void> {
+    if (mode === "fresh") await this.queue.enqueue(batch);
+    const source = mode === "fresh" ? "pipeline.send" : "pipeline.upload";
     try {
       this.plugins.onFlush(batch);
       await this.transport.send(batch);
       await this.queue.confirm(batch.map((e) => e.id));
       this.retry.reset();
-      // Continue draining if more remain
-      const remaining = await this.queue.size();
-      if (remaining > 0) await this.uploadPending();
+      if (mode === "queued" && (await this.queue.size()) > 0) await this.uploadPending();
     } catch (error) {
-      await this.queue.requeue(batch);
-      this.plugins.notifyError(error, "pipeline.upload");
+      if (mode === "queued") await this.queue.requeue(batch);
+      this.plugins.notifyError(error, source);
+      this.onError?.(error, source);
       this.retry.schedule();
-      throw error;
+      if (mode === "queued") throw error;
     }
   }
-}
-
-function flattenMeta(
-  staticMeta: ReturnType<typeof getCachedMetadata>,
-  dynamicMeta: ReturnType<typeof getDynamicMeta>,
-): EventProperties {
-  const out: EventProperties = {};
-  if (staticMeta.userAgent) out.$userAgent = staticMeta.userAgent;
-  if (staticMeta.browser) out.$browser = staticMeta.browser;
-  if (staticMeta.deviceCategory) out.$deviceCategory = staticMeta.deviceCategory;
-  if (staticMeta.language) out.$language = staticMeta.language;
-  if (staticMeta.timezone) out.$timezone = staticMeta.timezone;
-  if (staticMeta.country) out.$country = staticMeta.country;
-  if (staticMeta.countrySource) out.$countrySource = staticMeta.countrySource;
-  if (staticMeta.viewport) {
-    out.$viewportWidth = staticMeta.viewport.width;
-    out.$viewportHeight = staticMeta.viewport.height;
-  }
-  if (staticMeta.screen) {
-    out.$screenWidth = staticMeta.screen.width;
-    out.$screenHeight = staticMeta.screen.height;
-  }
-  if (dynamicMeta.path) out.$path = dynamicMeta.path;
-  if (dynamicMeta.referrer) out.$referrer = dynamicMeta.referrer;
-  if (dynamicMeta.utm) {
-    for (const [key, value] of Object.entries(dynamicMeta.utm)) {
-      out[`$${key}`] = value;
-    }
-  }
-  return out;
 }

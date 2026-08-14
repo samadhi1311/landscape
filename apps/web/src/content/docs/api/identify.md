@@ -25,7 +25,6 @@ function identify(userId: string, traits?: EventProperties): void
 ## Behavior
 
 - Sets `userId` on the client. Later events include that `userId`.
-- Merges `traits` into stored user traits.
 - Emits `$identify` with `{ userId, ...traits }`.
 - No-ops when consent is denied.
 

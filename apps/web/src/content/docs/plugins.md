@@ -66,9 +66,9 @@ getClient()?.registerPlugin(webVitalsPlugin());
 
 `getClient()` returns `null` before `init`.
 
-## Custom `track()`
+## Custom events
 
-`track()` is a core verb. See [track](/docs/api/track). `@hyperreal/landscape-plugins-manual-tracking` is a deprecated compatibility shim.
+Use `track()` from `@hyperreal/landscape-core`. See [track](/docs/api/track).
 
 ## Plugin contract
 

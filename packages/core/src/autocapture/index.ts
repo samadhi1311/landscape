@@ -1,3 +1,4 @@
+import { isEnabled } from "../enabled.js";
 import type { PathRedactor } from "../path-redaction.js";
 import type { EventProperties } from "../types.js";
 import { startClicks } from "./clicks.js";
@@ -35,14 +36,7 @@ export interface AutocaptureHandle {
   resetScroll: () => void;
 }
 
-export function isAutocaptureEnabled(
-  config: CollectAutocaptureConfig | undefined,
-  name: AutocaptureCollectorName,
-): boolean {
-  if (config === false) return false;
-  if (config === true || config === undefined) return true;
-  return config[name] !== false;
-}
+export { isEnabled as isAutocaptureEnabled } from "../enabled.js";
 
 /**
  * Registers DOM listeners. `pageViews` is handled by `LandscapeClient`
@@ -65,10 +59,10 @@ export function startAutocapture(
     : emit;
 
   const stops: Array<() => void> = [];
-  const clicks = isAutocaptureEnabled(config, "clicks");
-  const outboundLinks = isAutocaptureEnabled(config, "outboundLinks");
-  const downloads = isAutocaptureEnabled(config, "downloads");
-  const rageClicks = isAutocaptureEnabled(config, "rageClicks");
+  const clicks = isEnabled(config, "clicks");
+  const outboundLinks = isEnabled(config, "outboundLinks");
+  const downloads = isEnabled(config, "downloads");
+  const rageClicks = isEnabled(config, "rageClicks");
 
   if (clicks || outboundLinks || downloads || rageClicks) {
     stops.push(
@@ -85,12 +79,12 @@ export function startAutocapture(
     );
   }
 
-  if (isAutocaptureEnabled(config, "forms")) {
+  if (isEnabled(config, "forms")) {
     stops.push(startForms(out));
   }
 
   let resetScroll = (): void => {};
-  if (isAutocaptureEnabled(config, "scroll")) {
+  if (isEnabled(config, "scroll")) {
     const scroll = startScroll(out);
     stops.push(scroll.stop);
     resetScroll = scroll.reset;

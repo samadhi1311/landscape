@@ -6,10 +6,10 @@
 
 # Function: LandscapeProvider()
 
-> **LandscapeProvider**(`__namedParameters`): `FunctionComponentElement`\<`ProviderProps`\<[`LandscapeClient`](../../../landscape-core/classes/LandscapeClient.md) \| `null`\>\>
+> **LandscapeProvider**(`__namedParameters`): `FunctionComponentElement`\<`ProviderProps`\<[`LandscapeClient`](../../../landscape-core/index/classes/LandscapeClient.md) \| `null`\>\>
 
-Provides a [LandscapeClient](../../../landscape-core/classes/LandscapeClient.md) to descendant hooks.
-Creates a client via [init](../../../landscape-core/functions/init.md) when `client` is omitted.
+Provides a [LandscapeClient](../../../landscape-core/index/classes/LandscapeClient.md) to descendant hooks.
+Creates a client via [init](../../../landscape-core/index/functions/init.md) when `client` is omitted.
 
 ## Parameters
 
@@ -19,4 +19,4 @@ Creates a client via [init](../../../landscape-core/functions/init.md) when `cli
 
 ## Returns
 
-`FunctionComponentElement`\<`ProviderProps`\<[`LandscapeClient`](../../../landscape-core/classes/LandscapeClient.md) \| `null`\>\>
+`FunctionComponentElement`\<`ProviderProps`\<[`LandscapeClient`](../../../landscape-core/index/classes/LandscapeClient.md) \| `null`\>\>
