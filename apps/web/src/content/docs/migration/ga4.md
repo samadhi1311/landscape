@@ -27,7 +27,12 @@ track("sign_up", { method: "google" });
 
 ## Constraints
 
-- There is no Measurement ID. Set `endpoint` to your ingest route. See [Ingesting Events](/docs/ingest).
-- Enhanced Measurement pageviews do not transfer. Call `page()` or mount a [router tracker](/docs/framework/react). With React, `LandscapeProvider` already disables the initial `$pageview`. Do not set `autocapture: { pageViews: true }` unless you intend two `$pageview` events.
-- GA4 reserved names and parameter limits do not apply. Use [Typed events](/docs/typed-events) if you want a contract.
-- Cross-domain and advertising identity are out of scope. Landscape does not fingerprint or stitch ads identity.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<ul>
+<li>There is no Measurement ID. Set <code>endpoint</code> to your ingest route. See <a href="/docs/ingest">Ingesting Events</a>.</li>
+<li>Enhanced Measurement pageviews do not transfer. Call <code>page()</code> or mount a <a href="/docs/framework/react">router tracker</a>. With React, <code>LandscapeProvider</code> already disables the initial <code>$pageview</code>. Do not set <code>autocapture: { pageViews: true }</code> unless you intend two <code>$pageview</code> events.</li>
+<li>GA4 reserved names and parameter limits do not apply. Use <a href="/docs/typed-events">Typed events</a> if you want a contract.</li>
+<li>Cross-domain and advertising identity are out of scope. Landscape does not fingerprint or stitch ads identity.</li>
+</ul>
+</aside>

@@ -14,7 +14,10 @@ import { flush } from "@hyperreal/landscape-core";
 await flush();
 ```
 
-Call `init` first. Module-level `flush` no-ops when no client exists.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>Call <code>init</code> first. Module-level <code>flush</code> no-ops when no client exists.</p>
+</aside>
 
 ## Signature
 
@@ -35,6 +38,11 @@ Batches also flush when:
 
 ## Transport and failures
 
-`HttpTransport` tries `sendBeacon`, then `fetch` with `keepalive`, then `fetch`. `sendBeacon` reports success when the browser queues the request. It does not read the HTTP status. `fetch` treats non-2xx as a transport error.
+`HttpTransport` tries `sendBeacon`, then `fetch` with `keepalive`, then `fetch`.
+
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<p><code>sendBeacon</code> reports success when the browser queues the request. It does not read the HTTP status. <code>fetch</code> treats non-2xx as a transport error.</p>
+</aside>
 
 Failed sends leave events in the event store. The retry scheduler drains later (`retryBaseMs` default `1000`, `retryMaxMs` default `60000`). Offline (`navigator.onLine === false`) skips upload and schedules retry.

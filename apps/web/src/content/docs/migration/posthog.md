@@ -29,6 +29,11 @@ identify("user_123", { plan: "pro" });
 
 ## Constraints
 
-- Session recording is not provided. Clicks, forms, outbound links, downloads, scroll, and rage clicks are on by default. See [Autocapture](/docs/autocapture).
-- PostHog `$pageview` maps to Landscape `page()` / `$pageview`. Unload flush uses `sendBeacon` via `flush` on hide.
-- Anonymous `visitorId` is managed until `identify`. Pass that id as `distinctId` equivalent.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<ul>
+<li>Session recording is not provided. Clicks, forms, outbound links, downloads, scroll, and rage clicks are on by default. See <a href="/docs/autocapture">Autocapture</a>.</li>
+<li>PostHog <code>$pageview</code> maps to Landscape <code>page()</code> / <code>$pageview</code>. Unload flush uses <code>sendBeacon</code> via <code>flush</code> on hide.</li>
+<li>Anonymous <code>visitorId</code> is managed until <code>identify</code>. Pass that id as <code>distinctId</code> equivalent.</li>
+</ul>
+</aside>

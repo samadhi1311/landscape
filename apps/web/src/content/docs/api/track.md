@@ -15,7 +15,10 @@ init({ endpoint: "/api/events" });
 track("button_clicked", { id: "cta", source: "hero" });
 ```
 
-Call `init` first. Module-level `track` no-ops when no client exists.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>Call <code>init</code> first. Module-level <code>track</code> no-ops when no client exists.</p>
+</aside>
 
 ## Signature
 

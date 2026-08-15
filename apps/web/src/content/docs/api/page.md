@@ -14,7 +14,10 @@ import { page } from "@hyperreal/landscape-core";
 page({ path: "/pricing", title: "Pricing" });
 ```
 
-Call `init` first. Module-level `page` no-ops when no client exists.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>Call <code>init</code> first. Module-level <code>page</code> no-ops when no client exists.</p>
+</aside>
 
 ## Signature
 
@@ -34,6 +37,9 @@ No-ops when consent is denied.
 
 `init` already emits one `$pageview` in the browser. Set `autocapture: { pageViews: false }` to skip it.
 
-`LandscapeProvider` defaults `autocapture.pageViews` to `false` so a router tracker owns page views. See [React](/docs/framework/react).
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p><code>LandscapeProvider</code> defaults <code>autocapture.pageViews</code> to <code>false</code> so a router tracker owns page views. See <a href="/docs/framework/react">React</a>.</p>
+</aside>
 
 `$path`, `$referrer`, and UTM metadata are recomputed on each emit.

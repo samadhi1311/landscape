@@ -14,7 +14,10 @@ import { reset } from "@hyperreal/landscape-core";
 reset();
 ```
 
-Call this on logout. Call `init` first. Module-level `reset` no-ops when no client exists.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>Call this on logout. Call <code>init</code> first. Module-level <code>reset</code> no-ops when no client exists.</p>
+</aside>
 
 ## Signature
 
@@ -36,4 +39,7 @@ function reset(): void
 - timers and autocapture listeners (the client keeps running)
 - `endpoint` / config
 
-To tear down a client, call instance `destroy()`. `destroy()` stops timers and listeners and does not clear stored identity. A second `init` calls `destroy()` on the previous singleton first.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>To tear down a client, call instance <code>destroy()</code>. It stops timers and listeners and does not clear stored identity. A second <code>init</code> calls <code>destroy()</code> on the previous singleton first.</p>
+</aside>

@@ -27,7 +27,10 @@ init({
 webVitalsPlugin({ eventPrefix: "app_" }); // event name: app_web_vital
 ```
 
-No-op without `window`.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>No-op without <code>window</code>.</p>
+</aside>
 
 ## Capture unhandled errors
 
@@ -54,7 +57,10 @@ init({
 
 `$error` properties: `message`, `filename`, `lineno`, `colno`, and `stack` when present. `$unhandled_rejection` properties: `reason`, and `stack` when the rejection is an `Error`.
 
-No-op without `window`. Off unless you register the plugin.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>No-op without <code>window</code>. Off unless you register the plugin.</p>
+</aside>
 
 ## Register after init
 
@@ -64,7 +70,10 @@ import { getClient } from "@hyperreal/landscape-core";
 getClient()?.registerPlugin(webVitalsPlugin());
 ```
 
-`getClient()` returns `null` before `init`.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p><code>getClient()</code> returns <code>null</code> before <code>init</code>.</p>
+</aside>
 
 ## Custom events
 

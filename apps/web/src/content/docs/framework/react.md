@@ -25,7 +25,10 @@ export function App({ children }: { children: React.ReactNode }) {
 }
 ```
 
-`LandscapeProvider` (`packages/react/src/index.ts`) calls `init()` when you omit `client`. It defaults `autocapture.pageViews` to `false` so a router tracker owns `$pageview`. Pass `autocapture: { pageViews: true }` in `config` to override.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p><code>LandscapeProvider</code> (<code>packages/react/src/index.ts</code>) calls <code>init()</code> when you omit <code>client</code>. It defaults <code>autocapture.pageViews</code> to <code>false</code> so a router tracker owns <code>$pageview</code>. Pass <code>autocapture: { pageViews: true }</code> in <code>config</code> to override.</p>
+</aside>
 
 Pass `client` to share one instance across roots. The provider does not destroy an external client on unmount. A provider-created client is destroyed on unmount.
 
@@ -132,10 +135,18 @@ export default function App({ Component, pageProps }: AppProps) {
 }
 ```
 
-`NextPagesRouterTracker` (`packages/react/src/next-pages.ts`) listens to `routeChangeComplete` only. It does not emit the first page. Call `page()` once, or set `autocapture: { pageViews: true }` in `config`.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<p><code>NextPagesRouterTracker</code> (<code>packages/react/src/next-pages.ts</code>) listens to <code>routeChangeComplete</code> only. It does not emit the first page. Call <code>page()</code> once, or set <code>autocapture: { pageViews: true }</code> in <code>config</code>.</p>
+</aside>
 
 ## Constraints
 
-- `init` and `page` no-op without `window`. Autocapture listeners are browser-only.
-- Do not mount two trackers on the same tree.
-- Do not also call `page()` on every mount during hydration if a tracker is already emitting.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<ul>
+<li><code>init</code> and <code>page</code> no-op without <code>window</code>. Autocapture listeners are browser-only.</li>
+<li>Do not mount two trackers on the same tree.</li>
+<li>Do not also call <code>page()</code> on every mount during hydration if a tracker is already emitting.</li>
+</ul>
+</aside>

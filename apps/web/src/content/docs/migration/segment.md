@@ -29,6 +29,11 @@ identify("user_123", { email: "a@b.co" });
 
 ## Constraints
 
-- There is no write key and no Segment destinations. Your server must accept `{ events, context? }`, or you supply a custom `transport`. See [Ingesting Events](/docs/ingest).
-- `group` is not a core verb.
-- Landscape does not load third-party tags. If you still need client-side destination fan-out, you own that code.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<ul>
+<li>There is no write key and no Segment destinations. Your server must accept <code>{ events, context? }</code>, or you supply a custom <code>transport</code>. See <a href="/docs/ingest">Ingesting Events</a>.</li>
+<li><code>group</code> is not a core verb.</li>
+<li>Landscape does not load third-party tags. If you still need client-side destination fan-out, you own that code.</li>
+</ul>
+</aside>

@@ -20,7 +20,10 @@ landscape.track("invoice_paid", { amount: 49 }, { userId: "user_123" });
 await landscape.flush();
 ```
 
-`createServerClient` (`packages/server/src/index.ts`) batches in memory and POSTs via `HttpTransport`. It does not receive browser batches. Handle those on [Ingesting Events](/docs/ingest).
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p><code>createServerClient</code> (<code>packages/server/src/index.ts</code>) batches in memory and POSTs via <code>HttpTransport</code>. It does not receive browser batches. Handle those on <a href="/docs/ingest">Ingesting Events</a>.</p>
+</aside>
 
 ## Per-request context
 
@@ -53,7 +56,10 @@ Country is resolved from CDN headers (`CF-IPCountry`, `x-vercel-ip-country`, `Cl
 | Persistence | in-memory buffer only |
 | Autocapture / consent | not included |
 
-Without `endpoint` or `transport`, sends are no-ops.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<p>Without <code>endpoint</code> or <code>transport</code>, sends are no-ops.</p>
+</aside>
 
 ## Shut down
 

@@ -14,7 +14,12 @@ import { init } from "@hyperreal/landscape-core";
 init({ endpoint: "/api/events" });
 ```
 
-`init` (`packages/core/src/index.ts`) creates the singleton. Module-level `identify`, `page`, `track`, `setUserProperties`, `setConsent`, `flush`, and `reset` call through this instance. A second `init` destroys the previous client and replaces it.
+`init` (`packages/core/src/index.ts`) creates the singleton. Module-level `identify`, `page`, `track`, `setUserProperties`, `setConsent`, `flush`, and `reset` call through this instance.
+
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<p>A second <code>init</code> destroys the previous client and replaces it.</p>
+</aside>
 
 Returns the active `LandscapeClient`.
 
@@ -30,7 +35,10 @@ function init(config?: LandscapeConfig): LandscapeClient
 
 In the browser, `init()` starts autocapture and emits one `$pageview` unless `autocapture.pageViews` is `false`.
 
-Without `endpoint` or `transport`, sends are no-ops. Events are not delivered.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<p>Without <code>endpoint</code> or <code>transport</code>, sends are no-ops. Events are not delivered.</p>
+</aside>
 
 Public methods never throw into the host app. Pass `onError` to observe failures.
 
@@ -69,7 +77,10 @@ Public methods never throw into the host app. Pass `onError` to observe failures
 | `eventStore` | IndexedDB (`landscape` / `events`) with memory fallback |
 | `enrichers` | `[]` |
 
-`storage` holds visitor, session, and consent only. The event queue uses `eventStore`, never `storage`.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p><code>storage</code> holds visitor, session, and consent only. The event queue uses <code>eventStore</code>, never <code>storage</code>.</p>
+</aside>
 
 ## Metadata collectors
 
@@ -89,7 +100,10 @@ Default `collectMetadata: true` attaches:
 | `referrer` | `$referrer` | `document.referrer` when present |
 | `utm` | `$utm_source`, `$utm_medium`, `$utm_campaign`, `$utm_term`, `$utm_content` | query string; omitted when absent |
 
-Not collected: IP address, coordinates, device fingerprints, canvas or audio signals, cross-site identifiers.
+<aside class="docs-note">
+<i class="ph ph-shield-check" aria-hidden="true"></i>
+<p>Not collected: IP address, coordinates, device fingerprints, canvas or audio signals, cross-site identifiers.</p>
+</aside>
 
 ```ts
 init({

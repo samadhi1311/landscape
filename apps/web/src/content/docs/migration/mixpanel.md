@@ -30,6 +30,11 @@ setUserProperties({ plan: "pro" });
 
 ## Constraints
 
-- There is no project token. Auth and rate limits belong on your ingest route. See [Ingesting Events](/docs/ingest).
-- Super properties are not a global register. Attach shared fields per event, via `enrichers` on [init](/docs/api/init), or server `defaultProperties`.
-- People and cohort queries run against your store, not a Mixpanel UI.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<ul>
+<li>There is no project token. Auth and rate limits belong on your ingest route. See <a href="/docs/ingest">Ingesting Events</a>.</li>
+<li>Super properties are not a global register. Attach shared fields per event, via <code>enrichers</code> on <a href="/docs/api/init">init</a>, or server <code>defaultProperties</code>.</li>
+<li>People and cohort queries run against your store, not a Mixpanel UI.</li>
+</ul>
+</aside>

@@ -14,7 +14,10 @@ import { setUserProperties } from "@hyperreal/landscape-core";
 setUserProperties({ plan: "enterprise", seats: 10 });
 ```
 
-Call `init` first. Module-level `setUserProperties` no-ops when no client exists.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>Call <code>init</code> first. Module-level <code>setUserProperties</code> no-ops when no client exists.</p>
+</aside>
 
 ## Signature
 

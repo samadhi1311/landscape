@@ -15,7 +15,10 @@ setConsent({ analytics: false });
 setConsent({ analytics: true });
 ```
 
-Call `init` first. Module-level `setConsent` no-ops when no client exists.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>Call <code>init</code> first. Module-level <code>setConsent</code> no-ops when no client exists.</p>
+</aside>
 
 ## Signature
 
@@ -29,7 +32,10 @@ interface ConsentState {
 
 ## Defaults
 
-`defaultConsent` on `init` is `true`. That value is used until consent is stored.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p><code>defaultConsent</code> on <code>init</code> is <code>true</code>. That value is used until consent is stored.</p>
+</aside>
 
 Consent is persisted in config storage under the key `consent` (`packages/core/src/consent.ts`).
 

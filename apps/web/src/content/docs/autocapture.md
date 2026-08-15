@@ -15,7 +15,10 @@ init({ endpoint: "/api/events" });
 
 Autocapture registers DOM listeners in the browser when `init()` runs. Categories live in `AUTOCAPTURE_COLLECTORS` (`packages/core/src/autocapture/index.ts`). Omitted keys default to enabled.
 
-Listeners do not run without `window` (SSR is a no-op).
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>Listeners do not run without <code>window</code>. SSR is a no-op.</p>
+</aside>
 
 ## Categories
 
@@ -50,7 +53,10 @@ init({
 | `downloadExtensions` | `pdf`, `zip`, `doc`, `docx`, `xls`, `xlsx`, `csv`, `dmg`, `exe`, `pkg` | extensions treated as `$file_download`; the `download` attribute also counts |
 | `debug` | `false` | set `true` to `console.debug` each autocapture event |
 
-`autocapture: { pageViews: false }` suppresses the initial `$pageview`. Explicit `page()` calls still emit.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p><code>autocapture: { pageViews: false }</code> suppresses the initial <code>$pageview</code>. Explicit <code>page()</code> calls still emit.</p>
+</aside>
 
 ## Limitations
 

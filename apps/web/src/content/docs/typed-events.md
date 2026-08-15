@@ -55,9 +55,10 @@ Pass `events.validator` to `init`. Use `generateContractZod` for the JSON Schema
 | Validator target | custom (non-`$`) event names only |
 | Invalid event | dropped; `onError` called with the parse error; public API does not throw |
 
-`$pageview`, `$click`, `$identify`, and other `$` events skip the validator.
-
-Unknown custom names fail validation when a registry is installed. Without a `validator`, any custom name is accepted.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p><code>$pageview</code>, <code>$click</code>, <code>$identify</code>, and other <code>$</code> events skip the validator. Unknown custom names fail when a registry is installed. Without a <code>validator</code>, any custom name is accepted.</p>
+</aside>
 
 ## Generate a contract
 

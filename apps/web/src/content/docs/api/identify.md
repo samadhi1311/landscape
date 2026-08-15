@@ -14,7 +14,10 @@ import { identify } from "@hyperreal/landscape-core";
 identify("user_123", { plan: "pro", role: "admin" });
 ```
 
-Call `init` first. Module-level `identify` no-ops when no client exists.
+<aside class="docs-note">
+<i class="ph ph-info" aria-hidden="true"></i>
+<p>Call <code>init</code> first. Module-level <code>identify</code> no-ops when no client exists.</p>
+</aside>
 
 ## Signature
 
@@ -28,4 +31,7 @@ function identify(userId: string, traits?: EventProperties): void
 - Emits `$identify` with `{ userId, ...traits }`.
 - No-ops when consent is denied.
 
-`userId` is a stable identifier you own. Treat it as untrusted once it reaches your ingest route.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<p><code>userId</code> is a stable identifier you own. Treat it as untrusted once it reaches your ingest route.</p>
+</aside>

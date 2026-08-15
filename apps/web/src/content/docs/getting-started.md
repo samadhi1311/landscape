@@ -21,7 +21,10 @@ init({ endpoint: "/api/events" });
 
 `endpoint` is your ingest route. Landscape POSTs JSON `{ events, context? }` to it.
 
-Without `endpoint` or a custom `transport`, sends are no-ops. Events are not delivered.
+<aside class="docs-note">
+<i class="ph ph-warning-circle" aria-hidden="true"></i>
+<p>Without <code>endpoint</code> or a custom <code>transport</code>, sends are no-ops. Events are not delivered.</p>
+</aside>
 
 ## What starts by default
 
@@ -54,6 +57,7 @@ Handle POST `/api/events` (or your `endpoint`) and return 2xx. Merge `context` i
 | Task | Page |
 |---|---|
 | Toggle autocapture categories | [Autocapture](/docs/autocapture) |
+| Store and query events | [Ingesting Events](/docs/ingest) |
 | React / Next.js | [React](/docs/framework/react) |
 | Validate custom events | [Typed events](/docs/typed-events) |
 | Web Vitals and errors | [Plugins](/docs/plugins) |

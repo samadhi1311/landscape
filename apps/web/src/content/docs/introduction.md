@@ -7,7 +7,10 @@ order: 0
 
 Call `init()` to start autocapture. Landscape sends event batches to the URL you set as `endpoint`. You store and query the data yourself.
 
-Landscape does not host a dashboard, ingestion service, or warehouse.
+<aside class="docs-note">
+<i class="ph ph-package" aria-hidden="true"></i>
+<p>Landscape does not host a dashboard, ingestion service, or warehouse.</p>
+</aside>
 
 ## Install and capture
 
